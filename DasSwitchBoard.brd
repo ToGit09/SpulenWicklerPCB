@@ -756,6 +756,68 @@
 <text x="-5.9" y="6.3" size="1" layer="25" font="vector" ratio="10">&gt;NAME</text>
 <text x="1.5" y="6.4" size="1" layer="27" font="vector" ratio="10">&gt;VALUE</text>
 </package>
+<package name="XT60UPB-M" urn="urn:adsk.eagle:footprint:26685149/3">
+<description>&lt;B&gt;XT60&lt;/B&gt;&lt;p&gt;
+&lt;a href="https://r.fipsi.me/DkFWf"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<pad name="-" x="3.6" y="0" drill="4.5" diameter="6.2" rot="R180"/>
+<pad name="+" x="-3.6" y="0" drill="4.5" diameter="6.2" rot="R180"/>
+<text x="-7.5" y="4.6" size="1" layer="25" font="vector" ratio="10">&gt;NAME</text>
+<text x="-7.5" y="-4.6" size="1" layer="27" font="vector" ratio="10" align="top-left">&gt;VALUE</text>
+<wire x1="8.1" y1="4.4" x2="8.1" y2="-4.4" width="0" layer="39"/>
+<wire x1="8.1" y1="-4.4" x2="-8.1" y2="-4.4" width="0" layer="39"/>
+<wire x1="-8.1" y1="-4.4" x2="-8.1" y2="4.4" width="0" layer="39"/>
+<wire x1="-8.1" y1="4.4" x2="8.1" y2="4.4" width="0" layer="39"/>
+<wire x1="-7.7" y1="4" x2="5" y2="4" width="0.2" layer="21"/>
+<wire x1="5" y1="4" x2="7.7" y2="1.3" width="0.2" layer="21"/>
+<wire x1="7.7" y1="1.3" x2="7.7" y2="-1.3" width="0.2" layer="21"/>
+<wire x1="7.7" y1="-1.3" x2="5" y2="-4" width="0.2" layer="21"/>
+<wire x1="5" y1="-4" x2="-7.7" y2="-4" width="0.2" layer="21"/>
+<wire x1="-7.7" y1="-4" x2="-7.7" y2="4" width="0.2" layer="21"/>
+<wire x1="8.5" y1="0" x2="10" y2="0" width="0.3" layer="21"/>
+<wire x1="-8.5" y1="0" x2="-10" y2="0" width="0.3" layer="21"/>
+<wire x1="-9.25" y1="0.75" x2="-9.25" y2="-0.75" width="0.3" layer="21"/>
+<wire x1="-0.5" y1="-3.5" x2="-0.5" y2="-3" width="0.127" layer="51"/>
+<wire x1="-0.5" y1="-3" x2="0.5" y2="-3" width="0.127" layer="51"/>
+<wire x1="0.5" y1="-3" x2="0.5" y2="-3.5" width="0.127" layer="51"/>
+<wire x1="-7.2" y1="3.5" x2="-0.5" y2="3.5" width="0.1" layer="51"/>
+<wire x1="-0.5" y1="3.5" x2="0.5" y2="3.5" width="0.1" layer="51"/>
+<wire x1="0.5" y1="3.5" x2="4.8" y2="3.5" width="0.1" layer="51"/>
+<wire x1="4.8" y1="3.5" x2="7.2" y2="1.1" width="0.1" layer="51"/>
+<wire x1="7.2" y1="1.1" x2="7.2" y2="-1" width="0.1" layer="51"/>
+<wire x1="7.2" y1="-1" x2="4.7" y2="-3.5" width="0.1" layer="51"/>
+<wire x1="4.7" y1="-3.5" x2="-7.2" y2="-3.5" width="0.1" layer="51"/>
+<wire x1="-7.2" y1="-3.5" x2="-7.2" y2="3.5" width="0.1" layer="51"/>
+<wire x1="-0.5" y1="-3" x2="-0.5" y2="3.5" width="0.1" layer="51"/>
+<wire x1="0.5" y1="-3" x2="0.5" y2="3.5" width="0.1" layer="51"/>
+<circle x="-3.6" y="0" radius="2.15" width="0" layer="51"/>
+<circle x="3.6" y="0" radius="2.15" width="0" layer="51"/>
+</package>
+<package name="LP_1MM" urn="urn:adsk.eagle:footprint:26779387/3">
+<description>&lt;b&gt;SOLDER PAD&lt;/b&gt;&lt;p&gt;
+drill 1.0 mm&lt;br&gt;
+&lt;a href="https://ragm.cc/XtYEl"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<circle x="0" y="0" radius="0.762" width="0.1524" layer="51"/>
+<circle x="0" y="0" radius="0.381" width="0.254" layer="51"/>
+<wire x1="-1.397" y1="0.508" x2="-1.397" y2="-0.508" width="0.1524" layer="21"/>
+<wire x1="0.508" y1="-1.397" x2="1.397" y2="-0.508" width="0.1524" layer="21"/>
+<wire x1="0.508" y1="1.397" x2="1.397" y2="0.508" width="0.1524" layer="21"/>
+<wire x1="1.397" y1="0.508" x2="1.397" y2="-0.508" width="0.1524" layer="21"/>
+<wire x1="-1.397" y1="0.508" x2="-0.508" y2="1.397" width="0.1524" layer="21"/>
+<wire x1="-0.508" y1="1.397" x2="0.508" y2="1.397" width="0.1524" layer="21"/>
+<wire x1="-0.508" y1="-1.397" x2="-1.397" y2="-0.508" width="0.1524" layer="21"/>
+<wire x1="0.508" y1="-1.397" x2="-0.508" y2="-1.397" width="0.1524" layer="21"/>
+<wire x1="-0.7" y1="1.8" x2="0.7" y2="1.8" width="0" layer="39"/>
+<wire x1="0.7" y1="1.8" x2="1.8" y2="0.7" width="0" layer="39"/>
+<wire x1="1.8" y1="0.7" x2="1.8" y2="-0.7" width="0" layer="39"/>
+<wire x1="1.8" y1="-0.7" x2="0.7" y2="-1.8" width="0" layer="39"/>
+<wire x1="0.7" y1="-1.8" x2="-0.7" y2="-1.8" width="0" layer="39"/>
+<wire x1="-0.7" y1="-1.8" x2="-1.8" y2="-0.7" width="0" layer="39"/>
+<wire x1="-1.8" y1="-0.7" x2="-1.8" y2="0.7" width="0" layer="39"/>
+<wire x1="-1.8" y1="0.7" x2="-0.7" y2="1.8" width="0" layer="39"/>
+<pad name="LP" x="0" y="0" drill="1" diameter="2.159" shape="octagon"/>
+<text x="0" y="2" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
+<text x="0" y="-2" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
+</package>
 </packages>
 <packages3d>
 <package3d name="PSS-04W" urn="urn:adsk.eagle:package:26685195/20" type="model">
@@ -779,6 +841,21 @@
 <packageinstance name="USB-BW"/>
 </packageinstances>
 </package3d>
+<package3d name="XT60UPB-M" urn="urn:adsk.eagle:package:26685200/5" type="model">
+<description>&lt;B&gt;XT60&lt;/B&gt;&lt;p&gt;
+&lt;a href="https://r.fipsi.me/DkFWf"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="XT60UPB-M"/>
+</packageinstances>
+</package3d>
+<package3d name="LP_1MM" urn="urn:adsk.eagle:package:26779404/4" type="empty">
+<description>&lt;b&gt;SOLDER PAD&lt;/b&gt;&lt;p&gt;
+drill 1.0 mm&lt;br&gt;
+&lt;a href="https://ragm.cc/XtYEl"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="LP_1MM"/>
+</packageinstances>
+</package3d>
 </packages3d>
 </library>
 <library name="1_Robo-Passiv">
@@ -786,9 +863,9 @@
 &lt;author&gt;Created by Bodenseefische and extended by various other Teams&lt;/author&gt;
 &lt;p&gt;&lt;a href="https://ragm.cc/43rh3"&gt;Datasheets&lt;/a&gt; for all Devices in this libraray&lt;/p&gt;</description>
 <packages>
-<package name="C1206" urn="urn:adsk.eagle:footprint:26767770/3">
+<package name="C1206" urn="urn:adsk.eagle:footprint:26767770/2">
 <description>&lt;b&gt;Chip CAPACITOR 1206 EIA (3216 Metric)&lt;/b&gt;&lt;br&gt;
-&lt;a href="https://ragm.cc/1aljj"&gt;PAC-Datasheet&lt;/a&gt;</description>
+&lt;a href="https://r.fipsi.me/1aljj"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <wire x1="-2.5" y1="1.2" x2="2.5" y2="1.2" width="0" layer="39"/>
 <wire x1="2.5" y1="-1.2" x2="-2.5" y2="-1.2" width="0" layer="39"/>
 <wire x1="-2.5" y1="-1.2" x2="-2.5" y2="1.2" width="0" layer="39"/>
@@ -805,9 +882,9 @@
 <text x="0" y="1.4" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
 <text x="0" y="-1.4" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
 </package>
-<package name="R1206" urn="urn:adsk.eagle:footprint:26767764/3">
+<package name="R1206" urn="urn:adsk.eagle:footprint:26767764/2">
 <description>&lt;b&gt;Chip RESISTOR 1206 EIA (3216 Metric)&lt;/b&gt;&lt;br&gt;
-&lt;a href="https://ragm.cc/y54Ej"&gt;PAC-Datasheet&lt;/a&gt;</description>
+&lt;a href="https://r.fipsi.me/y54Ej"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <wire x1="0.9525" y1="-0.8128" x2="-0.9652" y2="-0.8128" width="0.2" layer="51"/>
 <wire x1="0.9525" y1="0.8128" x2="-0.9652" y2="0.8128" width="0.2" layer="51"/>
 <wire x1="-2.5" y1="1.2" x2="2.5" y2="1.2" width="0" layer="39"/>
@@ -824,20 +901,84 @@
 <text x="0" y="1.4" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
 <text x="0" y="-1.4" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
 </package>
+<package name="E2-5" urn="urn:adsk.eagle:footprint:26767767/2">
+<description>&lt;b&gt;ELECTROLYTIC CAPACITOR&lt;/b&gt;&lt;p&gt;
+grid 2 mm, diameter 5 mm&lt;br&gt;
+&lt;a href="https://r.fipsi.me/QlnjQ"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<wire x1="-1.832" y1="1.27" x2="-1.451" y2="1.27" width="0.1524" layer="21"/>
+<wire x1="-1.451" y1="0.889" x2="-1.451" y2="1.27" width="0.1524" layer="21"/>
+<wire x1="-1.451" y1="1.27" x2="-1.07" y2="1.27" width="0.1524" layer="21"/>
+<wire x1="-1.451" y1="1.27" x2="-1.451" y2="1.651" width="0.1524" layer="21"/>
+<wire x1="-1.651" y1="0" x2="-0.762" y2="0" width="0.1524" layer="51"/>
+<wire x1="-0.762" y1="0" x2="-0.762" y2="-1.27" width="0.1524" layer="51"/>
+<wire x1="-0.762" y1="-1.27" x2="-0.254" y2="-1.27" width="0.1524" layer="51"/>
+<wire x1="-0.254" y1="-1.27" x2="-0.254" y2="1.27" width="0.1524" layer="51"/>
+<wire x1="-0.254" y1="1.27" x2="-0.762" y2="1.27" width="0.1524" layer="51"/>
+<wire x1="-0.762" y1="1.27" x2="-0.762" y2="0" width="0.1524" layer="51"/>
+<wire x1="0.635" y1="0" x2="1.651" y2="0" width="0.1524" layer="51"/>
+<wire x1="0" y1="2.9" x2="0" y2="-2.9" width="0" layer="39" curve="180"/>
+<wire x1="0" y1="-2.9" x2="0" y2="2.9" width="0" layer="39" curve="180"/>
+<circle x="0" y="0" radius="2.5" width="0.15" layer="21"/>
+<pad name="-" x="1" y="0" drill="0.6" diameter="1.4" shape="octagon"/>
+<pad name="+" x="-1" y="0" drill="0.6" diameter="1.4"/>
+<text x="0" y="3.1" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
+<text x="0" y="-3.1" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
+<rectangle x1="0.254" y1="-1.27" x2="0.762" y2="1.27" layer="51"/>
+</package>
+<package name="E2,5-6,3" urn="urn:adsk.eagle:footprint:26767768/2">
+<description>&lt;b&gt;ELECTROLYTIC CAPACITOR&lt;/b&gt;&lt;p&gt;
+grid 2.54 mm, diameter 6.3 mm&lt;br&gt;
+&lt;a href="https://r.fipsi.me/ZOK6Z"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<wire x1="-2.032" y1="1.27" x2="-1.651" y2="1.27" width="0.1524" layer="21"/>
+<wire x1="-1.651" y1="0.889" x2="-1.651" y2="1.27" width="0.1524" layer="21"/>
+<wire x1="-1.651" y1="1.27" x2="-1.27" y2="1.27" width="0.1524" layer="21"/>
+<wire x1="-1.651" y1="1.27" x2="-1.651" y2="1.651" width="0.1524" layer="21"/>
+<wire x1="-1.651" y1="0" x2="-0.762" y2="0" width="0.1524" layer="51"/>
+<wire x1="-0.762" y1="0" x2="-0.762" y2="-1.27" width="0.1524" layer="51"/>
+<wire x1="-0.762" y1="-1.27" x2="-0.254" y2="-1.27" width="0.1524" layer="51"/>
+<wire x1="-0.254" y1="-1.27" x2="-0.254" y2="1.27" width="0.1524" layer="51"/>
+<wire x1="-0.254" y1="1.27" x2="-0.762" y2="1.27" width="0.1524" layer="51"/>
+<wire x1="-0.762" y1="1.27" x2="-0.762" y2="0" width="0.1524" layer="51"/>
+<wire x1="0.635" y1="0" x2="1.651" y2="0" width="0.1524" layer="51"/>
+<wire x1="-0.1" y1="3.6" x2="0.1" y2="-3.6" width="0" layer="39" curve="-180"/>
+<wire x1="0.1" y1="-3.6" x2="-0.1" y2="3.6" width="0" layer="39" curve="-180"/>
+<circle x="0" y="0" radius="3.15" width="0.15" layer="21"/>
+<pad name="-" x="1.27" y="0" drill="0.6" diameter="1.4" shape="octagon"/>
+<pad name="+" x="-1.27" y="0" drill="0.6" diameter="1.4"/>
+<text x="0" y="3.8" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
+<text x="0" y="-3.8" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
+<rectangle x1="0.254" y1="-1.27" x2="0.762" y2="1.27" layer="51"/>
+</package>
 </packages>
 <packages3d>
-<package3d name="C1206" urn="urn:adsk.eagle:package:26767789/4" type="model">
+<package3d name="C1206" urn="urn:adsk.eagle:package:26767789/3" type="model">
 <description>&lt;b&gt;Chip CAPACITOR 1206 EIA (3216 Metric)&lt;/b&gt;&lt;br&gt;
-&lt;a href="https://ragm.cc/1aljj"&gt;PAC-Datasheet&lt;/a&gt;</description>
+&lt;a href="https://r.fipsi.me/1aljj"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <packageinstances>
 <packageinstance name="C1206"/>
 </packageinstances>
 </package3d>
-<package3d name="R1206" urn="urn:adsk.eagle:package:26767783/4" type="model">
+<package3d name="R1206" urn="urn:adsk.eagle:package:26767783/3" type="model">
 <description>&lt;b&gt;Chip RESISTOR 1206 EIA (3216 Metric)&lt;/b&gt;&lt;br&gt;
-&lt;a href="https://ragm.cc/y54Ej"&gt;PAC-Datasheet&lt;/a&gt;</description>
+&lt;a href="https://r.fipsi.me/y54Ej"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <packageinstances>
 <packageinstance name="R1206"/>
+</packageinstances>
+</package3d>
+<package3d name="E2-5" urn="urn:adsk.eagle:package:26767786/4" type="model">
+<description>&lt;b&gt;ELECTROLYTIC CAPACITOR&lt;/b&gt;&lt;p&gt;
+grid 2 mm, diameter 5 mm&lt;br&gt;
+&lt;a href="https://r.fipsi.me/QlnjQ"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="E2-5"/>
+</packageinstances>
+</package3d>
+<package3d name="E2,5-6,3" urn="urn:adsk.eagle:package:26767787/4" type="model">
+<description>&lt;b&gt;ELECTROLYTIC CAPACITOR&lt;/b&gt;&lt;p&gt;
+grid 2.54 mm, diameter 6.3 mm&lt;br&gt;
+&lt;a href="https://r.fipsi.me/ZOK6Z"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="E2,5-6,3"/>
 </packageinstances>
 </package3d>
 </packages3d>
@@ -956,7 +1097,7 @@
 <description>&lt;b&gt;Roboter-AG BZM Markdorf Components library - Diode&lt;/b&gt;&lt;br&gt;
 &lt;author&gt;Created by Bodenseefische and extended by various other Teams&lt;/author&gt;</description>
 <packages>
-<package name="CHIPLED_0805" urn="urn:adsk.eagle:footprint:26712323/2">
+<package name="CHIPLED_0805@1" urn="urn:adsk.eagle:footprint:26712323/2">
 <description>&lt;b&gt;CHIPLED&lt;/b&gt;&lt;p&gt;
 &lt;a href="https://ragm.cc/TAmua"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <wire x1="-0.925" y1="-0.35" x2="-0.925" y2="0.35" width="0.1016" layer="51" curve="162.394521"/>
@@ -985,13 +1126,47 @@
 <rectangle x1="-0.8" y1="-0.6" x2="-0.5" y2="-0.3" layer="51" rot="R90"/>
 <rectangle x1="-1.125" y1="-0.5" x2="-0.8" y2="-0.425" layer="51" rot="R90"/>
 </package>
+<package name="CHIPLED_1206" urn="urn:adsk.eagle:footprint:26712332/2">
+<description>&lt;b&gt;CHIPLED&lt;/b&gt;&lt;p&gt;
+&lt;a href="https://r.fipsi.me/ieD4i"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<wire x1="-1.6" y1="-0.4" x2="-1.6" y2="0.4" width="0.1016" layer="51" curve="172.619069"/>
+<wire x1="0.95" y1="-0.8" x2="-0.95" y2="-0.8" width="0.1016" layer="51"/>
+<wire x1="-0.95" y1="0.8" x2="0.95" y2="0.8" width="0.1016" layer="51"/>
+<wire x1="3.1" y1="-1.2" x2="3.1" y2="1.2" width="0" layer="39"/>
+<wire x1="3.1" y1="1.2" x2="-3.1" y2="1.2" width="0" layer="39"/>
+<wire x1="-3.1" y1="1.2" x2="-3.1" y2="-1.2" width="0" layer="39"/>
+<wire x1="-3.1" y1="-1.2" x2="3.1" y2="-1.2" width="0" layer="39"/>
+<circle x="-1.425" y="-0.55" radius="0.1" width="0.1016" layer="51"/>
+<smd name="C" x="-1.9" y="0" dx="1.5" dy="1.75" layer="1" rot="R90"/>
+<smd name="A" x="1.9" y="0" dx="1.5" dy="1.75" layer="1" rot="R90"/>
+<text x="0" y="1.4" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
+<text x="0" y="-1.4" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
+<rectangle x1="-1.8375" y1="-0.6625" x2="-1.3375" y2="-0.5375" layer="51" rot="R90"/>
+<rectangle x1="-1.5" y1="-0.9" x2="-1.275" y2="-0.575" layer="51" rot="R90"/>
+<rectangle x1="-1.4" y1="-0.5" x2="-1.275" y2="-0.275" layer="51" rot="R90"/>
+<rectangle x1="-1.5" y1="-0.5" x2="-1.075" y2="-0.375" layer="51" rot="R90"/>
+<rectangle x1="-1.725" y1="0.425" x2="-1.225" y2="0.775" layer="51" rot="R90"/>
+<rectangle x1="-1.5875" y1="0.4875" x2="-0.9875" y2="0.6125" layer="51" rot="R90"/>
+<rectangle x1="-1.95" y1="-0.15" x2="-0.25" y2="0.15" layer="51" rot="R90"/>
+<rectangle x1="0.45" y1="-0.35" x2="2.15" y2="0.35" layer="51" rot="R90"/>
+<rectangle x1="-0.725" y1="-0.9" x2="-0.4" y2="-0.475" layer="21" rot="R90"/>
+<rectangle x1="-0.725" y1="0.475" x2="-0.4" y2="0.9" layer="21" rot="R90"/>
+<rectangle x1="-0.35" y1="-0.175" x2="0" y2="0.175" layer="21" rot="R90"/>
+</package>
 </packages>
 <packages3d>
-<package3d name="CHIPLED_0805" urn="urn:adsk.eagle:package:26712340/4" type="model">
+<package3d name="CHIPLED_0805" urn="urn:adsk.eagle:package:26712340@1/4" type="model">
 <description>&lt;b&gt;CHIPLED&lt;/b&gt;&lt;p&gt;
 &lt;a href="https://ragm.cc/TAmua"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <packageinstances>
-<packageinstance name="CHIPLED_0805"/>
+<packageinstance name="CHIPLED_0805@1"/>
+</packageinstances>
+</package3d>
+<package3d name="CHIPLED_1206" urn="urn:adsk.eagle:package:26712349/4" type="model">
+<description>&lt;b&gt;CHIPLED&lt;/b&gt;&lt;p&gt;
+&lt;a href="https://r.fipsi.me/ieD4i"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="CHIPLED_1206"/>
 </packageinstances>
 </package3d>
 </packages3d>
@@ -1027,6 +1202,45 @@
 &lt;a href="https://ragm.cc/68V8Q"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <packageinstances>
 <packageinstance name="R0603"/>
+</packageinstances>
+</package3d>
+</packages3d>
+</library>
+<library name="1_Robo-IC">
+<description>&lt;b&gt;Roboter-AG BZM Markdorf Components library - IC&lt;/b&gt;&lt;br&gt;
+&lt;author&gt;Created by Bodenseefische and extended by various other Teams&lt;/author&gt;</description>
+<packages>
+<package name="TSR-1" urn="urn:adsk.eagle:footprint:26714391/2">
+<description>&lt;p&gt;&lt;b&gt;Traco TSR-1&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Source: www.tracopower.com&lt;/i&gt;&lt;/p&gt;
+&lt;a href="https://r.fipsi.me/Azhy3"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<circle x="-5" y="-1.2" radius="0.44" width="0" layer="21"/>
+<circle x="-6.6" y="-1.9" radius="0.2" width="0" layer="21"/>
+<wire x1="-5.85" y1="-2" x2="-5.85" y2="5.6" width="0.2032" layer="21"/>
+<wire x1="-5.85" y1="5.6" x2="5.85" y2="5.6" width="0.2032" layer="21"/>
+<wire x1="5.85" y1="5.6" x2="5.85" y2="-2" width="0.2032" layer="21"/>
+<wire x1="5.85" y1="-2" x2="-5.85" y2="-2" width="0.2032" layer="21"/>
+<wire x1="6.3" y1="6" x2="6.3" y2="-2.4" width="0" layer="39"/>
+<wire x1="6.3" y1="-2.4" x2="-6.3" y2="-2.4" width="0" layer="39"/>
+<wire x1="-6.3" y1="-2.4" x2="-6.3" y2="6" width="0" layer="39"/>
+<wire x1="-6.3" y1="6" x2="6.3" y2="6" width="0" layer="39"/>
+<rectangle x1="-0.25" y1="-0.15" x2="0.25" y2="0.15" layer="51"/>
+<rectangle x1="-2.79" y1="-0.15" x2="-2.29" y2="0.15" layer="51"/>
+<rectangle x1="2.29" y1="-0.15" x2="2.79" y2="0.15" layer="51"/>
+<pad name="1" x="-2.54" y="0" drill="0.8" diameter="1.6764"/>
+<pad name="2" x="0" y="0" drill="0.8" diameter="1.6764"/>
+<pad name="3" x="2.54" y="0" drill="0.8" diameter="1.6764"/>
+<text x="-5.8" y="6.2" size="1" layer="25" font="vector" ratio="10">&gt;NAME</text>
+<text x="-5.8" y="-2.6" size="1" layer="27" font="vector" ratio="10" align="top-left">&gt;VALUE</text>
+</package>
+</packages>
+<packages3d>
+<package3d name="TSR-1" urn="urn:adsk.eagle:package:26714421/3" type="model">
+<description>&lt;p&gt;&lt;b&gt;Traco TSR-1&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Source: www.tracopower.com&lt;/i&gt;&lt;/p&gt;
+&lt;a href="https://r.fipsi.me/Azhy3"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="TSR-1"/>
 </packageinstances>
 </package3d>
 </packages3d>
@@ -1323,7 +1537,7 @@ Your Eurocircuits Team
 </element>
 <element name="IC2" library="pololu-stepper-driver" package="A4988" value="1182-A4988" x="25" y="17" smashed="yes" rot="MR90">
 <attribute name="NAME" x="12.3" y="11.92" size="1.778" layer="26" rot="MR90"/>
-<attribute name="VALUE" x="35.795" y="11.285" size="1.778" layer="28" rot="MR90"/>
+<attribute name="VALUE" x="32.215" y="16.795" size="1.778" layer="28" rot="MR0"/>
 </element>
 <element name="J1" library="1_Robo-Connect" package="PSS-04W" package3d_urn="urn:adsk.eagle:package:26685195/20" value="" x="-4.5" y="26.5" smashed="yes" rot="MR0">
 <attribute name="BOM_FORCEGROUP" value="1" x="-4.5" y="26.5" size="3" layer="28" ratio="10" rot="MR0" display="off"/>
@@ -1339,71 +1553,68 @@ Your Eurocircuits Team
 <attribute name="OC_REICHELT" value="PSS 254/4W" x="25" y="26.5" size="3" layer="28" ratio="10" rot="MR0" display="off"/>
 <attribute name="VALUE" x="29.9" y="23.3" size="1" layer="28" font="vector" ratio="10" rot="MR0" align="top-left"/>
 </element>
-<element name="C1" library="1_Robo-Passiv" package="C1206" package3d_urn="urn:adsk.eagle:package:26767789/4" value="100n" x="-12" y="20.5" smashed="yes" rot="R180">
-<attribute name="DATASHEET" value="https://ragm.cc/bi0DA" x="-12" y="20.5" size="3" layer="27" ratio="10" rot="R180" display="off"/>
+<element name="C1" library="1_Robo-Passiv" package="C1206" package3d_urn="urn:adsk.eagle:package:26767789/3" value="100n" x="-12" y="20.5" smashed="yes" rot="R180">
+<attribute name="DATASHEET" value="https://r.fipsi.me/bi0DA" x="-12" y="20.5" size="3" layer="27" ratio="10" rot="R180" display="off"/>
 <attribute name="NAME" x="-12" y="19.1" size="1" layer="25" font="vector" ratio="10" rot="R180" align="bottom-center"/>
 <attribute name="OC_CONRAD" value="445273 - 62" x="-12" y="20.5" size="3" layer="27" ratio="10" rot="R180" display="off"/>
 <attribute name="OC_FARNELL" value="718646" x="-12" y="20.5" size="3" layer="27" ratio="10" rot="R180" display="off"/>
 <attribute name="OC_MOUSER" value="603-CC206KRX7R9BB104" x="-12" y="20.5" size="3" layer="27" ratio="10" rot="R180" display="off"/>
 <attribute name="OC_REICHELT" value="X7R-G1206 100N" x="-12" y="20.5" size="3" layer="27" ratio="10" rot="R180" display="off"/>
-<attribute name="SPICEPREFIX" value="C" x="-12" y="20.5" size="1.778" layer="27" rot="R180" display="off"/>
 <attribute name="VALUE" x="-12" y="21.9" size="1" layer="27" font="vector" ratio="10" rot="R180" align="top-center"/>
 </element>
-<element name="C2" library="1_Robo-Passiv" package="C1206" package3d_urn="urn:adsk.eagle:package:26767789/4" value="100n" x="17.5" y="20.5" smashed="yes" rot="R180">
-<attribute name="DATASHEET" value="https://ragm.cc/bi0DA" x="17.5" y="20.5" size="3" layer="27" ratio="10" rot="R180" display="off"/>
+<element name="C2" library="1_Robo-Passiv" package="C1206" package3d_urn="urn:adsk.eagle:package:26767789/3" value="100n" x="17.5" y="20.5" smashed="yes" rot="R180">
+<attribute name="DATASHEET" value="https://r.fipsi.me/bi0DA" x="17.5" y="20.5" size="3" layer="27" ratio="10" rot="R180" display="off"/>
 <attribute name="NAME" x="17.5" y="19.1" size="1" layer="25" font="vector" ratio="10" rot="R180" align="bottom-center"/>
 <attribute name="OC_CONRAD" value="445273 - 62" x="17.5" y="20.5" size="3" layer="27" ratio="10" rot="R180" display="off"/>
 <attribute name="OC_FARNELL" value="718646" x="17.5" y="20.5" size="3" layer="27" ratio="10" rot="R180" display="off"/>
 <attribute name="OC_MOUSER" value="603-CC206KRX7R9BB104" x="17.5" y="20.5" size="3" layer="27" ratio="10" rot="R180" display="off"/>
 <attribute name="OC_REICHELT" value="X7R-G1206 100N" x="17.5" y="20.5" size="3" layer="27" ratio="10" rot="R180" display="off"/>
-<attribute name="SPICEPREFIX" value="C" x="17.5" y="20.5" size="1.778" layer="27" rot="R180" display="off"/>
 <attribute name="VALUE" x="17.5" y="21.9" size="1" layer="27" font="vector" ratio="10" rot="R180" align="top-center"/>
 </element>
-<element name="C3" library="1_Robo-Passiv" package="C1206" package3d_urn="urn:adsk.eagle:package:26767789/4" value="100n" x="-25.5" y="24.5" smashed="yes" rot="R270">
-<attribute name="DATASHEET" value="https://ragm.cc/bi0DA" x="-25.5" y="24.5" size="3" layer="27" ratio="10" rot="R270" display="off"/>
+<element name="C3" library="1_Robo-Passiv" package="C1206" package3d_urn="urn:adsk.eagle:package:26767789/3" value="100n" x="-25.5" y="24.5" smashed="yes" rot="R270">
+<attribute name="DATASHEET" value="https://r.fipsi.me/bi0DA" x="-25.5" y="24.5" size="3" layer="27" ratio="10" rot="R270" display="off"/>
 <attribute name="NAME" x="-24.1" y="24.5" size="1" layer="25" font="vector" ratio="10" rot="R270" align="bottom-center"/>
 <attribute name="OC_CONRAD" value="445273 - 62" x="-25.5" y="24.5" size="3" layer="27" ratio="10" rot="R270" display="off"/>
 <attribute name="OC_FARNELL" value="718646" x="-25.5" y="24.5" size="3" layer="27" ratio="10" rot="R270" display="off"/>
 <attribute name="OC_MOUSER" value="603-CC206KRX7R9BB104" x="-25.5" y="24.5" size="3" layer="27" ratio="10" rot="R270" display="off"/>
 <attribute name="OC_REICHELT" value="X7R-G1206 100N" x="-25.5" y="24.5" size="3" layer="27" ratio="10" rot="R270" display="off"/>
-<attribute name="SPICEPREFIX" value="C" x="-25.5" y="24.5" size="1.778" layer="27" rot="R270" display="off"/>
 <attribute name="VALUE" x="-26.9" y="24.5" size="1" layer="27" font="vector" ratio="10" rot="R270" align="top-center"/>
 </element>
-<element name="SW1" library="1_Robo-Switch" package="TACTILE-SMD" package3d_urn="urn:adsk.eagle:package:26768761/2" value="BTN1" x="33.5" y="-11.5" smashed="yes">
-<attribute name="BOM_FORCEGROUP" value="1" x="33.5" y="-11.5" size="3" layer="27" ratio="10" display="off"/>
-<attribute name="DATASHEET" value="https://r.fipsi.me/VmKnB" x="33.5" y="-11.5" size="3" layer="27" ratio="10" display="off"/>
-<attribute name="NAME" x="28" y="-7.9" size="1" layer="25" font="vector" ratio="10"/>
-<attribute name="OC_CONRAD" value="705181 - 62" x="33.5" y="-11.5" size="3" layer="27" ratio="10" display="off"/>
-<attribute name="OC_MOUSER" value="642-MJTP1138" x="33.5" y="-11.5" size="3" layer="27" ratio="10" display="off"/>
-<attribute name="OC_REICHELT" value="TASTER 9314" x="33.5" y="-11.5" size="3" layer="27" ratio="10" display="off"/>
-<attribute name="VALUE" x="28" y="-15.1" size="1" layer="27" font="vector" ratio="10" align="top-left"/>
+<element name="SW1" library="1_Robo-Switch" package="TACTILE-SMD" package3d_urn="urn:adsk.eagle:package:26768761/2" value="BTN1" x="40.5" y="7.5" smashed="yes" rot="R90">
+<attribute name="BOM_FORCEGROUP" value="1" x="40.5" y="7.5" size="3" layer="27" ratio="10" rot="R90" display="off"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/VmKnB" x="40.5" y="7.5" size="3" layer="27" ratio="10" rot="R90" display="off"/>
+<attribute name="NAME" x="36.4" y="6.5" size="1" layer="25" font="vector" ratio="10" rot="R90"/>
+<attribute name="OC_CONRAD" value="705181 - 62" x="40.5" y="7.5" size="3" layer="27" ratio="10" rot="R90" display="off"/>
+<attribute name="OC_MOUSER" value="642-MJTP1138" x="40.5" y="7.5" size="3" layer="27" ratio="10" rot="R90" display="off"/>
+<attribute name="OC_REICHELT" value="TASTER 9314" x="40.5" y="7.5" size="3" layer="27" ratio="10" rot="R90" display="off"/>
+<attribute name="VALUE" x="44.1" y="2" size="1" layer="27" font="vector" ratio="10" rot="R90" align="top-left"/>
 </element>
-<element name="R1" library="1_Robo-Passiv" package="R1206" package3d_urn="urn:adsk.eagle:package:26767783/4" value="10k" x="33.5" y="-11.5" smashed="yes" rot="MR0">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" x="33" y="-11.5" size="3" layer="28" ratio="10" rot="MR0" display="off"/>
-<attribute name="NAME" x="33.5" y="-10.1" size="1" layer="26" font="vector" ratio="10" rot="MR0" align="bottom-center"/>
-<attribute name="OC_CONRAD" value="1585388 - 62" x="33" y="-11.5" size="3" layer="28" ratio="10" rot="MR0" display="off"/>
-<attribute name="OC_FARNELL" value="9240640" x="33" y="-11.5" size="3" layer="28" ratio="10" rot="MR0" display="off"/>
-<attribute name="OC_MOUSER" value="603-RC1206JR-0710KL" x="33" y="-11.5" size="3" layer="28" ratio="10" rot="MR0" display="off"/>
-<attribute name="OC_REICHELT" value="SMD 1/4W 10k" x="33" y="-11.5" size="3" layer="28" ratio="10" rot="MR0" display="off"/>
-<attribute name="VALUE" x="33.5" y="-12.9" size="1" layer="28" font="vector" ratio="10" rot="MR0" align="top-center"/>
+<element name="R1" library="1_Robo-Passiv" package="R1206" package3d_urn="urn:adsk.eagle:package:26767783/3" value="10k" x="40.5" y="7.5" smashed="yes" rot="MR270">
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" x="40.5" y="7" size="3" layer="28" ratio="10" rot="MR270" display="off"/>
+<attribute name="NAME" x="39.1" y="7.5" size="1" layer="26" font="vector" ratio="10" rot="MR270" align="bottom-center"/>
+<attribute name="OC_CONRAD" value="1585388 - 62" x="40.5" y="7" size="3" layer="28" ratio="10" rot="MR270" display="off"/>
+<attribute name="OC_FARNELL" value="9240640" x="40.5" y="7" size="3" layer="28" ratio="10" rot="MR270" display="off"/>
+<attribute name="OC_MOUSER" value="603-RC1206JR-0710KL" x="40.5" y="7" size="3" layer="28" ratio="10" rot="MR270" display="off"/>
+<attribute name="OC_REICHELT" value="SMD 1/4W 10k" x="40.5" y="7" size="3" layer="28" ratio="10" rot="MR270" display="off"/>
+<attribute name="VALUE" x="41.9" y="7.5" size="1" layer="28" font="vector" ratio="10" rot="MR270" align="top-center"/>
 </element>
-<element name="SW2" library="1_Robo-Switch" package="TACTILE-SMD" package3d_urn="urn:adsk.eagle:package:26768761/2" value="BTN2" x="34" y="-26" smashed="yes">
-<attribute name="BOM_FORCEGROUP" value="1" x="34" y="-26" size="3" layer="27" ratio="10" display="off"/>
-<attribute name="DATASHEET" value="https://r.fipsi.me/VmKnB" x="34" y="-26" size="3" layer="27" ratio="10" display="off"/>
-<attribute name="NAME" x="28.5" y="-22.4" size="1" layer="25" font="vector" ratio="10"/>
-<attribute name="OC_CONRAD" value="705181 - 62" x="34" y="-26" size="3" layer="27" ratio="10" display="off"/>
-<attribute name="OC_MOUSER" value="642-MJTP1138" x="34" y="-26" size="3" layer="27" ratio="10" display="off"/>
-<attribute name="OC_REICHELT" value="TASTER 9314" x="34" y="-26" size="3" layer="27" ratio="10" display="off"/>
-<attribute name="VALUE" x="28.5" y="-29.6" size="1" layer="27" font="vector" ratio="10" align="top-left"/>
+<element name="SW2" library="1_Robo-Switch" package="TACTILE-SMD" package3d_urn="urn:adsk.eagle:package:26768761/2" value="BTN2" x="40.5" y="22" smashed="yes" rot="R90">
+<attribute name="BOM_FORCEGROUP" value="1" x="40.5" y="22" size="3" layer="27" ratio="10" rot="R90" display="off"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/VmKnB" x="40.5" y="22" size="3" layer="27" ratio="10" rot="R90" display="off"/>
+<attribute name="NAME" x="41.5" y="12.4" size="1" layer="25" font="vector" ratio="10" rot="R180"/>
+<attribute name="OC_CONRAD" value="705181 - 62" x="40.5" y="22" size="3" layer="27" ratio="10" rot="R90" display="off"/>
+<attribute name="OC_MOUSER" value="642-MJTP1138" x="40.5" y="22" size="3" layer="27" ratio="10" rot="R90" display="off"/>
+<attribute name="OC_REICHELT" value="TASTER 9314" x="40.5" y="22" size="3" layer="27" ratio="10" rot="R90" display="off"/>
+<attribute name="VALUE" x="44.1" y="16.5" size="1" layer="27" font="vector" ratio="10" rot="R90" align="top-left"/>
 </element>
-<element name="R2" library="1_Robo-Passiv" package="R1206" package3d_urn="urn:adsk.eagle:package:26767783/4" value="10k" x="34" y="-26" smashed="yes" rot="MR0">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" x="33.5" y="-26" size="3" layer="28" ratio="10" rot="MR0" display="off"/>
-<attribute name="NAME" x="34" y="-24.6" size="1" layer="26" font="vector" ratio="10" rot="MR0" align="bottom-center"/>
-<attribute name="OC_CONRAD" value="1585388 - 62" x="33.5" y="-26" size="3" layer="28" ratio="10" rot="MR0" display="off"/>
-<attribute name="OC_FARNELL" value="9240640" x="33.5" y="-26" size="3" layer="28" ratio="10" rot="MR0" display="off"/>
-<attribute name="OC_MOUSER" value="603-RC1206JR-0710KL" x="33.5" y="-26" size="3" layer="28" ratio="10" rot="MR0" display="off"/>
-<attribute name="OC_REICHELT" value="SMD 1/4W 10k" x="33.5" y="-26" size="3" layer="28" ratio="10" rot="MR0" display="off"/>
-<attribute name="VALUE" x="34" y="-27.4" size="1" layer="28" font="vector" ratio="10" rot="MR0" align="top-center"/>
+<element name="R2" library="1_Robo-Passiv" package="R1206" package3d_urn="urn:adsk.eagle:package:26767783/3" value="10k" x="40.5" y="22" smashed="yes" rot="MR270">
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" x="40.5" y="21.5" size="3" layer="28" ratio="10" rot="MR270" display="off"/>
+<attribute name="NAME" x="39.1" y="22" size="1" layer="26" font="vector" ratio="10" rot="MR270" align="bottom-center"/>
+<attribute name="OC_CONRAD" value="1585388 - 62" x="40.5" y="21.5" size="3" layer="28" ratio="10" rot="MR270" display="off"/>
+<attribute name="OC_FARNELL" value="9240640" x="40.5" y="21.5" size="3" layer="28" ratio="10" rot="MR270" display="off"/>
+<attribute name="OC_MOUSER" value="603-RC1206JR-0710KL" x="40.5" y="21.5" size="3" layer="28" ratio="10" rot="MR270" display="off"/>
+<attribute name="OC_REICHELT" value="SMD 1/4W 10k" x="40.5" y="21.5" size="3" layer="28" ratio="10" rot="MR270" display="off"/>
+<attribute name="VALUE" x="41.9" y="22" size="1" layer="28" font="vector" ratio="10" rot="MR270" align="top-center"/>
 </element>
 <element name="J3" library="1_Robo-Connect" package="PSS-02G" package3d_urn="urn:adsk.eagle:package:26685192/3" value="ENDMAX" x="-29.5" y="33.5" smashed="yes" rot="MR0">
 <attribute name="BOM_FORCEGROUP" value="1" x="-29.5" y="33.5" size="3" layer="28" ratio="10" rot="MR0" display="off"/>
@@ -1419,8 +1630,8 @@ Your Eurocircuits Team
 <attribute name="OC_REICHELT" value="PS 25/2G WS" x="-35.5" y="33.5" size="3" layer="28" ratio="10" rot="MR0" display="off"/>
 <attribute name="VALUE" x="-33.1" y="29.9" size="1" layer="28" font="vector" ratio="10" rot="MR0" align="top-left"/>
 </element>
-<element name="R4" library="1_Robo-Passiv" package="R1206" package3d_urn="urn:adsk.eagle:package:26767783/4" value="10k" x="-29.5" y="30" smashed="yes">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" x="-29.5" y="30" size="3" layer="27" ratio="10" display="off"/>
+<element name="R4" library="1_Robo-Passiv" package="R1206" package3d_urn="urn:adsk.eagle:package:26767783/3" value="10k" x="-29.5" y="30" smashed="yes">
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" x="-29.5" y="30" size="3" layer="27" ratio="10" display="off"/>
 <attribute name="NAME" x="-29.5" y="27.4" size="1" layer="25" font="vector" ratio="10" align="bottom-center"/>
 <attribute name="OC_CONRAD" value="1585388 - 62" x="-29.5" y="30" size="3" layer="27" ratio="10" display="off"/>
 <attribute name="OC_FARNELL" value="9240640" x="-29.5" y="30" size="3" layer="27" ratio="10" display="off"/>
@@ -1428,8 +1639,8 @@ Your Eurocircuits Team
 <attribute name="OC_REICHELT" value="SMD 1/4W 10k" x="-29.5" y="30" size="3" layer="27" ratio="10" display="off"/>
 <attribute name="VALUE" x="-29.5" y="28.6" size="1" layer="27" font="vector" ratio="10" align="top-center"/>
 </element>
-<element name="R5" library="1_Robo-Passiv" package="R1206" package3d_urn="urn:adsk.eagle:package:26767783/4" value="10k" x="-35.5" y="30" smashed="yes">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" x="-35.5" y="30" size="3" layer="27" ratio="10" display="off"/>
+<element name="R5" library="1_Robo-Passiv" package="R1206" package3d_urn="urn:adsk.eagle:package:26767783/3" value="10k" x="-35.5" y="30" smashed="yes">
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" x="-35.5" y="30" size="3" layer="27" ratio="10" display="off"/>
 <attribute name="NAME" x="-35.5" y="27.4" size="1" layer="25" font="vector" ratio="10" align="bottom-center"/>
 <attribute name="OC_CONRAD" value="1585388 - 62" x="-35.5" y="30" size="3" layer="27" ratio="10" display="off"/>
 <attribute name="OC_FARNELL" value="9240640" x="-35.5" y="30" size="3" layer="27" ratio="10" display="off"/>
@@ -1437,64 +1648,218 @@ Your Eurocircuits Team
 <attribute name="OC_REICHELT" value="SMD 1/4W 10k" x="-35.5" y="30" size="3" layer="27" ratio="10" display="off"/>
 <attribute name="VALUE" x="-35.5" y="28.6" size="1" layer="27" font="vector" ratio="10" align="top-center"/>
 </element>
-<element name="LED11" library="1_Robo-Diode" package="CHIPLED_0805" package3d_urn="urn:adsk.eagle:package:26712340/4" value="WHITE" x="-50.5" y="-56.5" smashed="yes">
-<attribute name="DATASHEET" value="https://ragm.cc/FuP01" x="-50" y="-46.5" size="1.778" layer="27" display="off"/>
-<attribute name="NAME" x="-50.5" y="-55.4" size="1" layer="25" font="vector" ratio="10" align="bottom-center"/>
-<attribute name="OC_CONRAD" value="" x="-50" y="-46.5" size="1.778" layer="27" display="off"/>
-<attribute name="OC_FARNELL" value="1716764" x="-50" y="-46.5" size="1.778" layer="27" display="off"/>
-<attribute name="OC_MOUSER" value="" x="-50" y="-46.5" size="1.778" layer="27" display="off"/>
-<attribute name="OC_REICHELT" value="LED EL 0805 KW" x="-50" y="-46.5" size="1.778" layer="27" display="off"/>
-<attribute name="VALUE" x="-50.5" y="-57.6" size="1" layer="27" font="vector" ratio="10" align="top-center"/>
+<element name="LED11" library="1_Robo-Diode" package="CHIPLED_0805@1" package3d_urn="urn:adsk.eagle:package:26712340@1/4" value="WHITE" x="31.5" y="-1.5" smashed="yes">
+<attribute name="DATASHEET" value="https://ragm.cc/FuP01" x="32" y="8.5" size="1.778" layer="27" display="off"/>
+<attribute name="NAME" x="31.5" y="-0.4" size="1" layer="25" font="vector" ratio="10" align="bottom-center"/>
+<attribute name="OC_CONRAD" value="" x="32" y="8.5" size="1.778" layer="27" display="off"/>
+<attribute name="OC_FARNELL" value="1716764" x="32" y="8.5" size="1.778" layer="27" display="off"/>
+<attribute name="OC_MOUSER" value="" x="32" y="8.5" size="1.778" layer="27" display="off"/>
+<attribute name="OC_REICHELT" value="LED EL 0805 KW" x="32" y="8.5" size="1.778" layer="27" display="off"/>
+<attribute name="VALUE" x="31.5" y="-2.6" size="1" layer="27" font="vector" ratio="10" align="top-center"/>
 </element>
-<element name="SW4" library="1_Robo-Switch" package="MS-611A-H" package3d_urn="urn:adsk.eagle:package:26768764/4" value="S1" x="-48" y="-49" smashed="yes">
-<attribute name="BOM_FORCEGROUP" value="1" x="-58.5" y="-44" size="1.778" layer="27" display="off"/>
-<attribute name="DATASHEET" value="https://ragm.cc/9RdHq" x="-58.5" y="-44" size="1.778" layer="27" display="off"/>
-<attribute name="NAME" x="-52.5" y="-45.4" size="1" layer="25" font="vector" ratio="10"/>
-<attribute name="OC_CONRAD" value="1566114 - 62" x="-58.5" y="-44" size="1.778" layer="27" display="off"/>
-<attribute name="VALUE" x="-52.5" y="-52.6" size="1" layer="27" font="vector" ratio="10" align="top-left"/>
+<element name="SW4" library="1_Robo-Switch" package="MS-611A-H" package3d_urn="urn:adsk.eagle:package:26768764/4" value="S1" x="34" y="-6" smashed="yes" rot="R180">
+<attribute name="BOM_FORCEGROUP" value="1" x="44.5" y="-11" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="DATASHEET" value="https://ragm.cc/9RdHq" x="44.5" y="-11" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="NAME" x="38.5" y="-9.6" size="1" layer="25" font="vector" ratio="10" rot="R180"/>
+<attribute name="OC_CONRAD" value="1566114 - 62" x="44.5" y="-11" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="VALUE" x="38.5" y="-2.4" size="1" layer="27" font="vector" ratio="10" rot="R180" align="top-left"/>
 </element>
-<element name="R78" library="1_Robo-Passiv" library_urn="urn:adsk.wipprod:fs.file:vf.398Wr2WWQuOik7ckK9PCnw" package="R0603" package3d_urn="urn:adsk.eagle:package:52434165/1" value="22k" x="-46.5" y="-56.5" smashed="yes">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" x="-60.5" y="-51.5" size="1.778" layer="27" display="off"/>
-<attribute name="NAME" x="-46.5" y="-55.5" size="1" layer="25" font="vector" ratio="10" align="bottom-center"/>
-<attribute name="OC_CONRAD" value="" x="-60.5" y="-51.5" size="1.778" layer="27" display="off"/>
-<attribute name="OC_FARNELL" value="" x="-60.5" y="-51.5" size="1.778" layer="27" display="off"/>
-<attribute name="OC_MOUSER" value="603-RC0603JR-0722KL" x="-60.5" y="-51.5" size="1.778" layer="27" display="off"/>
-<attribute name="OC_REICHELT" value="SMD-0603 22K" x="-60.5" y="-51.5" size="1.778" layer="27" display="off"/>
-<attribute name="VALUE" x="-46.5" y="-57.5" size="1" layer="27" font="vector" ratio="10" align="top-center"/>
+<element name="R78" library="1_Robo-Passiv" library_urn="urn:adsk.wipprod:fs.file:vf.398Wr2WWQuOik7ckK9PCnw" package="R0603" package3d_urn="urn:adsk.eagle:package:52434165/1" value="22k" x="32" y="-1.5" smashed="yes" rot="MR180">
+<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" x="18" y="-6.5" size="1.778" layer="28" rot="MR180" display="off"/>
+<attribute name="NAME" x="32" y="-2.5" size="1" layer="26" font="vector" ratio="10" rot="MR180" align="bottom-center"/>
+<attribute name="OC_CONRAD" value="" x="18" y="-6.5" size="1.778" layer="28" rot="MR180" display="off"/>
+<attribute name="OC_FARNELL" value="" x="18" y="-6.5" size="1.778" layer="28" rot="MR180" display="off"/>
+<attribute name="OC_MOUSER" value="603-RC0603JR-0722KL" x="18" y="-6.5" size="1.778" layer="28" rot="MR180" display="off"/>
+<attribute name="OC_REICHELT" value="SMD-0603 22K" x="18" y="-6.5" size="1.778" layer="28" rot="MR180" display="off"/>
+<attribute name="VALUE" x="32" y="-0.5" size="1" layer="28" font="vector" ratio="10" rot="MR180" align="top-center"/>
 </element>
-<element name="J5" library="1_Robo-Connect" package="USB-BW" package3d_urn="urn:adsk.eagle:package:26685210/5" value="USB-PROG" x="-45" y="-67" smashed="yes">
-<attribute name="BOM_FORCEGROUP" value="1" x="-61.5" y="-48" size="1.778" layer="27" display="off"/>
-<attribute name="DATASHEET" value="https://ragm.cc/t5oHo" x="-61.5" y="-48" size="1.778" layer="27" display="off"/>
-<attribute name="NAME" x="-50.9" y="-60.7" size="1" layer="25" font="vector" ratio="10"/>
-<attribute name="OC_REICHELT" value="USB BW" x="-61.5" y="-48" size="1.778" layer="27" display="off"/>
-<attribute name="VALUE" x="-43.5" y="-60.6" size="1" layer="27" font="vector" ratio="10"/>
+<element name="J5" library="1_Robo-Connect" package="USB-BW" package3d_urn="urn:adsk.eagle:package:26685210/5" value="USB-PROG" x="47.5" y="-21" smashed="yes" rot="R90">
+<attribute name="BOM_FORCEGROUP" value="1" x="28.5" y="-37.5" size="1.778" layer="27" rot="R90" display="off"/>
+<attribute name="DATASHEET" value="https://ragm.cc/t5oHo" x="28.5" y="-37.5" size="1.778" layer="27" rot="R90" display="off"/>
+<attribute name="NAME" x="41.2" y="-26.9" size="1" layer="25" font="vector" ratio="10" rot="R90"/>
+<attribute name="OC_REICHELT" value="USB BW" x="28.5" y="-37.5" size="1.778" layer="27" rot="R90" display="off"/>
+<attribute name="VALUE" x="41.1" y="-19.5" size="1" layer="27" font="vector" ratio="10" rot="R90"/>
 </element>
-<element name="J6" library="1_Robo-Connect" package="PSS-02G" package3d_urn="urn:adsk.eagle:package:26685192/3" value="TNS-USB" x="-50" y="-83" smashed="yes">
-<attribute name="BOM_FORCEGROUP" value="1" x="-72.5" y="-54" size="1.778" layer="27" display="off"/>
-<attribute name="DATASHEET" value="https://ragm.cc/S04Zo" x="-72.5" y="-54" size="1.778" layer="27" display="off"/>
-<attribute name="NAME" x="-52.4" y="-79.4" size="1" layer="25" font="vector" ratio="10"/>
-<attribute name="OC_REICHELT" value="PS 25/2G WS" x="-72.5" y="-54" size="1.778" layer="27" display="off"/>
-<attribute name="VALUE" x="-52.4" y="-86.6" size="1" layer="27" font="vector" ratio="10" align="top-left"/>
+<element name="J6" library="1_Robo-Connect" package="PSS-02G" package3d_urn="urn:adsk.eagle:package:26685192/3" value="TNS-USB" x="43.5" y="-9" smashed="yes">
+<attribute name="BOM_FORCEGROUP" value="1" x="21" y="20" size="1.778" layer="27" display="off"/>
+<attribute name="DATASHEET" value="https://ragm.cc/S04Zo" x="21" y="20" size="1.778" layer="27" display="off"/>
+<attribute name="NAME" x="41.1" y="-5.4" size="1" layer="25" font="vector" ratio="10"/>
+<attribute name="OC_REICHELT" value="PS 25/2G WS" x="21" y="20" size="1.778" layer="27" display="off"/>
+<attribute name="VALUE" x="41.1" y="-12.6" size="1" layer="27" font="vector" ratio="10" align="top-left"/>
 </element>
-<element name="C4" library="1_Robo-Passiv" package="C1206" package3d_urn="urn:adsk.eagle:package:26767789/4" value="100n" x="-50" y="-91" smashed="yes">
-<attribute name="DATASHEET" value="https://ragm.cc/bi0DA" x="-50" y="-91" size="1.778" layer="27" display="off"/>
-<attribute name="NAME" x="-50" y="-89.6" size="1" layer="25" font="vector" ratio="10" align="bottom-center"/>
-<attribute name="OC_CONRAD" value="445273 - 62" x="-50" y="-91" size="1.778" layer="27" display="off"/>
-<attribute name="OC_FARNELL" value="718646" x="-50" y="-91" size="1.778" layer="27" display="off"/>
-<attribute name="OC_MOUSER" value="603-CC206KRX7R9BB104" x="-50" y="-91" size="1.778" layer="27" display="off"/>
-<attribute name="OC_REICHELT" value="X7R-G1206 100N" x="-50" y="-91" size="1.778" layer="27" display="off"/>
-<attribute name="SPICEPREFIX" value="C" x="-50" y="-91" size="1.778" layer="27" display="off"/>
-<attribute name="VALUE" x="-50" y="-92.4" size="1" layer="27" font="vector" ratio="10" align="top-center"/>
+<element name="C4" library="1_Robo-Passiv" package="C1206" package3d_urn="urn:adsk.eagle:package:26767789/3" value="100n" x="-44.5" y="-28" smashed="yes" rot="R270">
+<attribute name="DATASHEET" value="https://r.fipsi.me/bi0DA" x="-44.5" y="-28" size="1.778" layer="27" rot="R270" display="off"/>
+<attribute name="NAME" x="-43.1" y="-28" size="1" layer="25" font="vector" ratio="10" rot="R270" align="bottom-center"/>
+<attribute name="OC_CONRAD" value="445273 - 62" x="-44.5" y="-28" size="1.778" layer="27" rot="R270" display="off"/>
+<attribute name="OC_FARNELL" value="718646" x="-44.5" y="-28" size="1.778" layer="27" rot="R270" display="off"/>
+<attribute name="OC_MOUSER" value="603-CC206KRX7R9BB104" x="-44.5" y="-28" size="1.778" layer="27" rot="R270" display="off"/>
+<attribute name="OC_REICHELT" value="X7R-G1206 100N" x="-44.5" y="-28" size="1.778" layer="27" rot="R270" display="off"/>
+<attribute name="VALUE" x="-45.9" y="-28" size="1" layer="27" font="vector" ratio="10" rot="R270" align="top-center"/>
 </element>
-<element name="C5" library="1_Robo-Passiv" package="C1206" package3d_urn="urn:adsk.eagle:package:26767789/4" value="100n" x="-50" y="-97" smashed="yes">
-<attribute name="DATASHEET" value="https://ragm.cc/bi0DA" x="-50" y="-97" size="1.778" layer="27" display="off"/>
-<attribute name="NAME" x="-50" y="-95.6" size="1" layer="25" font="vector" ratio="10" align="bottom-center"/>
-<attribute name="OC_CONRAD" value="445273 - 62" x="-50" y="-97" size="1.778" layer="27" display="off"/>
-<attribute name="OC_FARNELL" value="718646" x="-50" y="-97" size="1.778" layer="27" display="off"/>
-<attribute name="OC_MOUSER" value="603-CC206KRX7R9BB104" x="-50" y="-97" size="1.778" layer="27" display="off"/>
-<attribute name="OC_REICHELT" value="X7R-G1206 100N" x="-50" y="-97" size="1.778" layer="27" display="off"/>
-<attribute name="SPICEPREFIX" value="C" x="-50" y="-97" size="1.778" layer="27" display="off"/>
-<attribute name="VALUE" x="-50" y="-98.4" size="1" layer="27" font="vector" ratio="10" align="top-center"/>
+<element name="C5" library="1_Robo-Passiv" package="C1206" package3d_urn="urn:adsk.eagle:package:26767789/3" value="100n" x="-14.5" y="-32.5" smashed="yes" rot="R180">
+<attribute name="DATASHEET" value="https://r.fipsi.me/bi0DA" x="-14.5" y="-32.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="NAME" x="-14.5" y="-33.9" size="1" layer="25" font="vector" ratio="10" rot="R180" align="bottom-center"/>
+<attribute name="OC_CONRAD" value="445273 - 62" x="-14.5" y="-32.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="OC_FARNELL" value="718646" x="-14.5" y="-32.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="OC_MOUSER" value="603-CC206KRX7R9BB104" x="-14.5" y="-32.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="OC_REICHELT" value="X7R-G1206 100N" x="-14.5" y="-32.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="VALUE" x="-14.5" y="-31.1" size="1" layer="27" font="vector" ratio="10" rot="R180" align="top-center"/>
+</element>
+<element name="J7" library="1_Robo-Connect" package="XT60UPB-M" package3d_urn="urn:adsk.eagle:package:26685200/5" value="AKKU" x="39.5" y="-34.5" smashed="yes">
+<attribute name="BOM_FORCEGROUP" value="1" x="39.5" y="-34.5" size="1.778" layer="27" display="off"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/njzOS" x="39.5" y="-34.5" size="1.778" layer="27" display="off"/>
+<attribute name="NAME" x="32" y="-29.9" size="1" layer="25" font="vector" ratio="10"/>
+<attribute name="OC_TME" value="XT60UPB-M" x="39.5" y="-34.5" size="1.778" layer="27" display="off"/>
+<attribute name="VALUE" x="32" y="-39.1" size="1" layer="27" font="vector" ratio="10" align="top-left"/>
+</element>
+<element name="R10" library="1_Robo-Passiv" package="R1206" package3d_urn="urn:adsk.eagle:package:26767783/3" value="10k" x="23.3" y="-26.3" smashed="yes" rot="MR90">
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" x="29.3" y="-25.8" size="1.778" layer="28" rot="MR90" display="off"/>
+<attribute name="NAME" x="24.7" y="-26.3" size="1" layer="26" font="vector" ratio="10" rot="MR90" align="bottom-center"/>
+<attribute name="OC_CONRAD" value="1585388 - 62" x="29.3" y="-25.8" size="1.778" layer="28" rot="MR90" display="off"/>
+<attribute name="OC_FARNELL" value="9240640" x="29.3" y="-25.8" size="1.778" layer="28" rot="MR90" display="off"/>
+<attribute name="OC_MOUSER" value="603-RC1206JR-0710KL" x="29.3" y="-25.8" size="1.778" layer="28" rot="MR90" display="off"/>
+<attribute name="OC_REICHELT" value="SMD 1/4W 10k" x="29.3" y="-25.8" size="1.778" layer="28" rot="MR90" display="off"/>
+<attribute name="VALUE" x="21.9" y="-26.3" size="1" layer="28" font="vector" ratio="10" rot="MR90" align="top-center"/>
+</element>
+<element name="LED1" library="1_Robo-Diode" package="CHIPLED_1206" package3d_urn="urn:adsk.eagle:package:26712349/4" value="ORANGE" x="23.8" y="-26.3" smashed="yes" rot="R270">
+<attribute name="DATASHEET" value="https://r.fipsi.me/FuP01" x="17.8" y="-26.3" size="1.778" layer="27" rot="R270" display="off"/>
+<attribute name="NAME" x="25.2" y="-26.3" size="1" layer="25" font="vector" ratio="10" rot="R270" align="bottom-center"/>
+<attribute name="OC_REICHELT" value="LED EL 1206 OR" x="17.8" y="-26.3" size="1.778" layer="27" rot="R270" display="off"/>
+<attribute name="VALUE" x="22.4" y="-26.3" size="1" layer="27" font="vector" ratio="10" rot="R270" align="top-center"/>
+</element>
+<element name="C9" library="1_Robo-Passiv" package="E2,5-6,3" package3d_urn="urn:adsk.eagle:package:26767787/4" value="100µ/25V" x="27" y="-33.5" smashed="yes">
+<attribute name="DATASHEET" value="https://r.fipsi.me/6vz9Y" x="-1.5" y="-23" size="1.778" layer="27" display="off"/>
+<attribute name="NAME" x="27" y="-29.7" size="1" layer="25" font="vector" ratio="10" align="bottom-center"/>
+<attribute name="OC_CONRAD" value="1471106 - 62" x="-1.5" y="-23" size="1.778" layer="27" display="off"/>
+<attribute name="OC_FARNELL" value="9692827" x="-1.5" y="-23" size="1.778" layer="27" display="off"/>
+<attribute name="OC_MOUSER" value="667-ECA-1EHG101" x="-1.5" y="-23" size="1.778" layer="27" display="off"/>
+<attribute name="OC_REICHELT" value="NHG-A 100U 25" x="-1.5" y="-23" size="1.778" layer="27" display="off"/>
+<attribute name="VALUE" x="27" y="-37.3" size="1" layer="27" font="vector" ratio="10" align="top-center"/>
+</element>
+<element name="C11" library="1_Robo-Passiv" package="C1206" package3d_urn="urn:adsk.eagle:package:26767789/3" value="100n" x="34" y="-24" smashed="yes" rot="MR0">
+<attribute name="DATASHEET" value="https://r.fipsi.me/bi0DA" x="53" y="-3.5" size="1.778" layer="28" rot="MR0" display="off"/>
+<attribute name="NAME" x="34" y="-22.6" size="1" layer="26" font="vector" ratio="10" rot="MR0" align="bottom-center"/>
+<attribute name="OC_CONRAD" value="445273 - 62" x="53" y="-3.5" size="1.778" layer="28" rot="MR0" display="off"/>
+<attribute name="OC_FARNELL" value="718646" x="53" y="-3.5" size="1.778" layer="28" rot="MR0" display="off"/>
+<attribute name="OC_MOUSER" value="603-CC206KRX7R9BB104" x="53" y="-3.5" size="1.778" layer="28" rot="MR0" display="off"/>
+<attribute name="OC_REICHELT" value="X7R-G1206 100N" x="53" y="-3.5" size="1.778" layer="28" rot="MR0" display="off"/>
+<attribute name="VALUE" x="34" y="-25.4" size="1" layer="28" font="vector" ratio="10" rot="MR0" align="top-center"/>
+</element>
+<element name="C10" library="1_Robo-Passiv" package="C1206" package3d_urn="urn:adsk.eagle:package:26767789/3" value="100n" x="28.5" y="-24" smashed="yes" rot="MR180">
+<attribute name="DATASHEET" value="https://r.fipsi.me/bi0DA" x="14.5" y="-38.5" size="1.778" layer="28" rot="MR180" display="off"/>
+<attribute name="NAME" x="28.5" y="-25.4" size="1" layer="26" font="vector" ratio="10" rot="MR180" align="bottom-center"/>
+<attribute name="OC_CONRAD" value="445273 - 62" x="14.5" y="-38.5" size="1.778" layer="28" rot="MR180" display="off"/>
+<attribute name="OC_FARNELL" value="718646" x="14.5" y="-38.5" size="1.778" layer="28" rot="MR180" display="off"/>
+<attribute name="OC_MOUSER" value="603-CC206KRX7R9BB104" x="14.5" y="-38.5" size="1.778" layer="28" rot="MR180" display="off"/>
+<attribute name="OC_REICHELT" value="X7R-G1206 100N" x="14.5" y="-38.5" size="1.778" layer="28" rot="MR180" display="off"/>
+<attribute name="VALUE" x="28.5" y="-22.6" size="1" layer="28" font="vector" ratio="10" rot="MR180" align="top-center"/>
+</element>
+<element name="IC3" library="1_Robo-IC" package="TSR-1" package3d_urn="urn:adsk.eagle:package:26714421/3" value="TSR_1-2450" x="31.5" y="-27" smashed="yes">
+<attribute name="DATASHEET" value="https://r.fipsi.me/Kw6Aw" x="17" y="-39" size="1.778" layer="27" display="off"/>
+<attribute name="NAME" x="25.7" y="-20.8" size="1" layer="25" font="vector" ratio="10"/>
+<attribute name="OC_CONRAD" value="156673 - 62" x="17" y="-39" size="1.778" layer="27" display="off"/>
+<attribute name="OC_DIGIKEY" value="1951-2747-ND" x="17" y="-39" size="1.778" layer="27" display="off"/>
+<attribute name="OC_FARNELL" value="1696320" x="17" y="-39" size="1.778" layer="27" display="off"/>
+<attribute name="OC_MOUSER" value="495-TSR-1-2450" x="17" y="-39" size="1.778" layer="27" display="off"/>
+<attribute name="OC_REICHELT" value="TSR 1-2450" x="17" y="-39" size="1.778" layer="27" display="off"/>
+<attribute name="VALUE" x="25.7" y="-29.6" size="1" layer="27" font="vector" ratio="10" align="top-left"/>
+</element>
+<element name="C12" library="1_Robo-Passiv" package="E2-5" package3d_urn="urn:adsk.eagle:package:26767786/4" value="100µ/16V" x="34.5" y="-18" smashed="yes" rot="R180">
+<attribute name="DATASHEET" value="https://r.fipsi.me/6vz9Y" x="62" y="-9.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="NAME" x="34.5" y="-21.1" size="1" layer="25" font="vector" ratio="10" rot="R180" align="bottom-center"/>
+<attribute name="OC_CONRAD" value="1471024 - 62" x="62" y="-9.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="OC_FARNELL" value="1848536" x="62" y="-9.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="OC_MOUSER" value="667-ECA-1CHG101" x="62" y="-9.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="OC_REICHELT" value="NHG-A 100U 16" x="62" y="-9.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="VALUE" x="34.5" y="-14.9" size="1" layer="27" font="vector" ratio="10" rot="R180" align="top-center"/>
+</element>
+<element name="LP1" library="1_Robo-Connect" package="LP_1MM" package3d_urn="urn:adsk.eagle:package:26779404/4" value="" x="-9.6" y="-31.5" smashed="yes" rot="R180">
+<attribute name="BOM_FORCEGROUP" value="1" x="-9.6" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="BOM_IGNORE" value="1" x="-9.6" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="DATASHEET" value="" x="-9.6" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="NAME" x="-9.6" y="-33.5" size="1" layer="25" font="vector" ratio="10" rot="R180" align="bottom-center"/>
+<attribute name="SPICEPREFIX" value="X" x="-9.6" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="VALUE" x="-9.6" y="-29.5" size="1" layer="27" font="vector" ratio="10" rot="R180" align="top-center"/>
+</element>
+<element name="LP2" library="1_Robo-Connect" package="LP_1MM" package3d_urn="urn:adsk.eagle:package:26779404/4" value="" x="-5.9" y="-31.5" smashed="yes" rot="R180">
+<attribute name="BOM_FORCEGROUP" value="1" x="-5.9" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="BOM_IGNORE" value="1" x="-5.9" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="DATASHEET" value="" x="-5.9" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="NAME" x="-5.9" y="-33.5" size="1" layer="25" font="vector" ratio="10" rot="R180" align="bottom-center"/>
+<attribute name="SPICEPREFIX" value="X" x="-5.9" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="VALUE" x="-5.9" y="-29.5" size="1" layer="27" font="vector" ratio="10" rot="R180" align="top-center"/>
+</element>
+<element name="LP3" library="1_Robo-Connect" package="LP_1MM" package3d_urn="urn:adsk.eagle:package:26779404/4" value="" x="-2.1" y="-31.5" smashed="yes" rot="R180">
+<attribute name="BOM_FORCEGROUP" value="1" x="-2.1" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="BOM_IGNORE" value="1" x="-2.1" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="DATASHEET" value="" x="-2.1" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="NAME" x="-2.1" y="-33.5" size="1" layer="25" font="vector" ratio="10" rot="R180" align="bottom-center"/>
+<attribute name="SPICEPREFIX" value="X" x="-2.1" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="VALUE" x="-2.1" y="-29.5" size="1" layer="27" font="vector" ratio="10" rot="R180" align="top-center"/>
+</element>
+<element name="LP4" library="1_Robo-Connect" package="LP_1MM" package3d_urn="urn:adsk.eagle:package:26779404/4" value="" x="1.6" y="-31.5" smashed="yes" rot="R180">
+<attribute name="BOM_FORCEGROUP" value="1" x="1.6" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="BOM_IGNORE" value="1" x="1.6" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="DATASHEET" value="" x="1.6" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="NAME" x="1.6" y="-33.5" size="1" layer="25" font="vector" ratio="10" rot="R180" align="bottom-center"/>
+<attribute name="SPICEPREFIX" value="X" x="1.6" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="VALUE" x="1.6" y="-29.5" size="1" layer="27" font="vector" ratio="10" rot="R180" align="top-center"/>
+</element>
+<element name="LP5" library="1_Robo-Connect" package="LP_1MM" package3d_urn="urn:adsk.eagle:package:26779404/4" value="" x="5.3" y="-31.5" smashed="yes" rot="R180">
+<attribute name="BOM_FORCEGROUP" value="1" x="5.3" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="BOM_IGNORE" value="1" x="5.3" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="DATASHEET" value="" x="5.3" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="NAME" x="5.3" y="-33.5" size="1" layer="25" font="vector" ratio="10" rot="R180" align="bottom-center"/>
+<attribute name="SPICEPREFIX" value="X" x="5.3" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="VALUE" x="5.3" y="-29.5" size="1" layer="27" font="vector" ratio="10" rot="R180" align="top-center"/>
+</element>
+<element name="LP6" library="1_Robo-Connect" package="LP_1MM" package3d_urn="urn:adsk.eagle:package:26779404/4" value="" x="9" y="-31.5" smashed="yes" rot="R180">
+<attribute name="BOM_FORCEGROUP" value="1" x="9" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="BOM_IGNORE" value="1" x="9" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="DATASHEET" value="" x="9" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="NAME" x="9" y="-33.5" size="1" layer="25" font="vector" ratio="10" rot="R180" align="bottom-center"/>
+<attribute name="SPICEPREFIX" value="X" x="9" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="VALUE" x="9" y="-29.5" size="1" layer="27" font="vector" ratio="10" rot="R180" align="top-center"/>
+</element>
+<element name="LP7" library="1_Robo-Connect" package="LP_1MM" package3d_urn="urn:adsk.eagle:package:26779404/4" value="" x="12.7" y="-31.5" smashed="yes" rot="R180">
+<attribute name="BOM_FORCEGROUP" value="1" x="12.7" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="BOM_IGNORE" value="1" x="12.7" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="DATASHEET" value="" x="12.7" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="NAME" x="12.7" y="-33.5" size="1" layer="25" font="vector" ratio="10" rot="R180" align="bottom-center"/>
+<attribute name="SPICEPREFIX" value="X" x="12.7" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="VALUE" x="12.7" y="-29.5" size="1" layer="27" font="vector" ratio="10" rot="R180" align="top-center"/>
+</element>
+<element name="LP8" library="1_Robo-Connect" package="LP_1MM" package3d_urn="urn:adsk.eagle:package:26779404/4" value="" x="16.4" y="-31.5" smashed="yes" rot="R180">
+<attribute name="BOM_FORCEGROUP" value="1" x="16.4" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="BOM_IGNORE" value="1" x="16.4" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="DATASHEET" value="" x="16.4" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="NAME" x="16.4" y="-33.5" size="1" layer="25" font="vector" ratio="10" rot="R180" align="bottom-center"/>
+<attribute name="SPICEPREFIX" value="X" x="16.4" y="-31.5" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="VALUE" x="16.4" y="-29.5" size="1" layer="27" font="vector" ratio="10" rot="R180" align="top-center"/>
+</element>
+<element name="LP9" library="1_Robo-Connect" package="LP_1MM" package3d_urn="urn:adsk.eagle:package:26779404/4" value="" x="18" y="-35.6" smashed="yes" rot="R180">
+<attribute name="BOM_FORCEGROUP" value="1" x="18" y="-35.6" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="BOM_IGNORE" value="1" x="18" y="-35.6" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="DATASHEET" value="" x="18" y="-35.6" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="NAME" x="18" y="-37.6" size="1" layer="25" font="vector" ratio="10" rot="R180" align="bottom-center"/>
+<attribute name="SPICEPREFIX" value="X" x="18" y="-35.6" size="1.778" layer="27" rot="R180" display="off"/>
+<attribute name="VALUE" x="18" y="-33.6" size="1" layer="27" font="vector" ratio="10" rot="R180" align="top-center"/>
+</element>
+<element name="LP10" library="1_Robo-Connect" package="LP_1MM" package3d_urn="urn:adsk.eagle:package:26779404/4" value="" x="15.5" y="-24.1" smashed="yes">
+<attribute name="BOM_FORCEGROUP" value="1" x="15.5" y="-24.1" size="1.778" layer="27" display="off"/>
+<attribute name="BOM_IGNORE" value="1" x="15.5" y="-24.1" size="1.778" layer="27" display="off"/>
+<attribute name="DATASHEET" value="" x="15.5" y="-24.1" size="1.778" layer="27" display="off"/>
+<attribute name="NAME" x="15.5" y="-22.1" size="1" layer="25" font="vector" ratio="10" align="bottom-center"/>
+<attribute name="SPICEPREFIX" value="X" x="15.5" y="-24.1" size="1.778" layer="27" display="off"/>
+<attribute name="VALUE" x="15.5" y="-26.1" size="1" layer="27" font="vector" ratio="10" align="top-center"/>
+</element>
+<element name="LP11" library="1_Robo-Connect" package="LP_1MM" package3d_urn="urn:adsk.eagle:package:26779404/4" value="" x="11.7" y="-24.1" smashed="yes">
+<attribute name="BOM_FORCEGROUP" value="1" x="11.7" y="-24.1" size="1.778" layer="27" display="off"/>
+<attribute name="BOM_IGNORE" value="1" x="11.7" y="-24.1" size="1.778" layer="27" display="off"/>
+<attribute name="DATASHEET" value="" x="11.7" y="-24.1" size="1.778" layer="27" display="off"/>
+<attribute name="NAME" x="11.7" y="-22.1" size="1" layer="25" font="vector" ratio="10" align="bottom-center"/>
+<attribute name="SPICEPREFIX" value="X" x="11.7" y="-24.1" size="1.778" layer="27" display="off"/>
+<attribute name="VALUE" x="11.7" y="-26.1" size="1" layer="27" font="vector" ratio="10" align="top-center"/>
 </element>
 </elements>
 <signals>
@@ -1533,27 +1898,16 @@ Your Eurocircuits Team
 <contactref element="MOD1" pad="GND"/>
 <contactref element="C4" pad="2"/>
 <contactref element="C5" pad="2"/>
-<wire x1="-48.6" y1="-91" x2="-48.6" y2="-97" width="0" layer="19" extent="1-1"/>
-<wire x1="-51.02" y1="-67" x2="-48.6" y2="-91" width="0" layer="19" extent="1-1"/>
-<wire x1="-43.75" y1="-64.29" x2="-51.02" y2="-67" width="0" layer="19" extent="1-1"/>
-<wire x1="-38.98" y1="-67" x2="-43.75" y2="-64.29" width="0" layer="19" extent="1-1"/>
-<wire x1="-51.7" y1="-56.5" x2="-51.02" y2="-67" width="0" layer="19" extent="1-1"/>
-<wire x1="-45.46" y1="-49" x2="-51.7" y2="-56.5" width="0" layer="19" extent="1-1"/>
-<wire x1="-44.21" y1="-35.62" x2="-45.46" y2="-49" width="0" layer="19" extent="1-1"/>
-<wire x1="-8.65" y1="-20.38" x2="-44.21" y2="-35.62" width="0" layer="19" extent="1-1"/>
-<wire x1="29.4" y1="-23.75" x2="-8.65" y2="-20.38" width="0" layer="19" extent="1-1"/>
-<wire x1="38.1" y1="-9.25" x2="38.6" y2="-23.75" width="0" layer="19" extent="1-1"/>
-<wire x1="16.1" y1="20.5" x2="28.9" y2="-9.25" width="0" layer="19" extent="1-1"/>
-<wire x1="16.11" y1="23.35" x2="16.1" y2="20.5" width="0" layer="19" extent="1-1"/>
-<wire x1="1.85" y1="23.35" x2="16.11" y2="23.35" width="0" layer="19" extent="1-1"/>
-<wire x1="31.35" y1="23.35" x2="16.11" y2="23.35" width="0" layer="19" extent="1-1"/>
-<wire x1="-13.39" y1="23.35" x2="1.85" y2="23.35" width="0" layer="19" extent="1-1"/>
-<wire x1="-13.4" y1="20.5" x2="-13.39" y2="23.35" width="0" layer="19" extent="1-1"/>
-<wire x1="-19.23" y1="23.43" x2="-13.39" y2="23.35" width="0" layer="19" extent="1-1"/>
-<wire x1="-21.77" y1="23.43" x2="-19.23" y2="23.43" width="0" layer="19" extent="1-1"/>
-<wire x1="-25.5" y1="23.1" x2="-21.77" y2="23.43" width="0" layer="19" extent="1-1"/>
-<wire x1="-30.77" y1="33.5" x2="-25.5" y2="23.1" width="0" layer="19" extent="1-1"/>
-<wire x1="-36.77" y1="33.5" x2="-30.77" y2="33.5" width="0" layer="19" extent="1-1"/>
+<contactref element="J7" pad="-"/>
+<contactref element="R10" pad="1"/>
+<contactref element="C9" pad="-"/>
+<contactref element="C11" pad="2"/>
+<contactref element="C10" pad="2"/>
+<contactref element="IC3" pad="2"/>
+<contactref element="C12" pad="-"/>
+<wire x1="29.9" y1="-24" x2="32.6" y2="-24" width="0" layer="19" extent="16-16"/>
+<wire x1="31.5" y1="-27" x2="32.6" y2="-24" width="0" layer="19" extent="16-16"/>
+<wire x1="23.3" y1="-27.722" x2="29.9" y2="-24" width="0" layer="19" extent="16-16"/>
 </signal>
 <signal name="AGND">
 <contactref element="MOD1" pad="AGND"/>
@@ -1643,26 +1997,9 @@ Your Eurocircuits Team
 <contactref element="MOD1" pad="3V3" route="any" routetag="-BASE.3V3"/>
 <contactref element="MOD1" pad="3V3_1" route="any" routetag="-BASE.3V3"/>
 <contactref element="C5" pad="1"/>
-<wire x1="-50.54" y1="-49" x2="-51.4" y2="-97" width="0" layer="19" extent="1-1"/>
-<wire x1="-39.13" y1="-20.38" x2="-50.54" y2="-49" width="0" layer="19" extent="1-1"/>
-<wire x1="32.578" y1="-26" x2="-8.65" y2="-35.62" width="0" layer="19" extent="16-16"/>
-<wire x1="32.078" y1="-11.5" x2="32.578" y2="-26" width="0" layer="19" extent="16-16"/>
-<wire x1="31.35" y1="10.65" x2="32.078" y2="-11.5" width="0" layer="19" extent="16-16"/>
-<wire x1="28.81" y1="10.65" x2="31.35" y2="10.65" width="0" layer="19" extent="1-1"/>
-<wire x1="26.27" y1="10.65" x2="28.81" y2="10.65" width="0" layer="19" extent="1-1"/>
-<wire x1="23.73" y1="10.65" x2="26.27" y2="10.65" width="0" layer="19" extent="1-1"/>
-<wire x1="21.19" y1="10.65" x2="23.73" y2="10.65" width="0" layer="19" extent="1-1"/>
-<wire x1="18.9" y1="20.5" x2="21.19" y2="10.65" width="0" layer="19" extent="1-1"/>
-<wire x1="18.65" y1="23.35" x2="18.9" y2="20.5" width="0" layer="19" extent="1-1"/>
-<wire x1="1.85" y1="10.65" x2="21.19" y2="10.65" width="0" layer="19" extent="1-1"/>
-<wire x1="-0.69" y1="10.65" x2="1.85" y2="10.65" width="0" layer="19" extent="1-1"/>
-<wire x1="-3.23" y1="10.65" x2="-0.69" y2="10.65" width="0" layer="19" extent="1-1"/>
-<wire x1="-5.77" y1="10.65" x2="-3.23" y2="10.65" width="0" layer="19" extent="1-1"/>
-<wire x1="-8.31" y1="10.65" x2="-5.77" y2="10.65" width="0" layer="19" extent="1-1"/>
-<wire x1="-10.6" y1="20.5" x2="-8.31" y2="10.65" width="0" layer="19" extent="1-1"/>
-<wire x1="-10.85" y1="23.35" x2="-10.6" y2="20.5" width="0" layer="19" extent="1-1"/>
-<wire x1="-19.23" y1="28.51" x2="-10.85" y2="23.35" width="0" layer="19" extent="1-1"/>
-<wire x1="-21.77" y1="28.51" x2="-19.23" y2="28.51" width="0" layer="19" extent="1-1"/>
+<wire x1="-8.65" y1="-35.62" x2="-13.1" y2="-32.5" width="0" layer="19" extent="1-1"/>
+<wire x1="18.9" y1="20.5" x2="18.65" y2="23.35" width="0" layer="19" extent="1-1"/>
+<wire x1="-10.6" y1="20.5" x2="-10.85" y2="23.35" width="0" layer="19" extent="1-1"/>
 <wire x1="-25.5" y1="25.9" x2="-21.77" y2="28.51" width="0" layer="19" extent="1-1"/>
 <wire x1="-30.922" y1="30" x2="-25.5" y2="25.9" width="0" layer="19" extent="1-1"/>
 <wire x1="-36.922" y1="30" x2="-30.922" y2="30" width="0" layer="19" extent="1-1"/>
@@ -1714,11 +2051,6 @@ Your Eurocircuits Team
 <contactref element="J1" pad="1"/>
 <wire x1="-0.69" y1="23.35" x2="-0.69" y2="26.5" width="0" layer="19" extent="1-1"/>
 </signal>
-<signal name="VMOT">
-<contactref element="IC1" pad="16"/>
-<contactref element="IC2" pad="16"/>
-<wire x1="4.39" y1="23.35" x2="33.89" y2="23.35" width="0" layer="19" extent="1-1"/>
-</signal>
 <signal name="STEP1">
 <contactref element="IC2" pad="7"/>
 <contactref element="MOD1" pad="14"/>
@@ -1744,23 +2076,23 @@ Your Eurocircuits Team
 <contactref element="SW1" pad="4" route="any" routetag="G$1.NO"/>
 <contactref element="R1" pad="1"/>
 <contactref element="MOD1" pad="2"/>
-<wire x1="28.9" y1="-13.75" x2="-36.59" y2="-35.62" width="0" layer="19" extent="1-1"/>
-<wire x1="34.922" y1="-11.5" x2="38.1" y2="-13.75" width="0" layer="19" extent="1-16"/>
+<wire x1="42.75" y1="2.9" x2="-36.59" y2="-35.62" width="0" layer="19" extent="1-1"/>
+<wire x1="40.5" y1="8.922" x2="42.75" y2="12.1" width="0" layer="19" extent="1-16"/>
 </signal>
 <signal name="BTN2">
 <contactref element="SW2" pad="3" route="any" routetag="G$1.NO"/>
 <contactref element="SW2" pad="4" route="any" routetag="G$1.NO"/>
 <contactref element="R2" pad="1"/>
 <contactref element="MOD1" pad="3"/>
-<wire x1="29.4" y1="-28.25" x2="-34.05" y2="-35.62" width="0" layer="19" extent="1-1"/>
-<wire x1="35.422" y1="-26" x2="38.6" y2="-28.25" width="0" layer="19" extent="1-16"/>
+<wire x1="42.75" y1="17.4" x2="-34.05" y2="-35.62" width="0" layer="19" extent="1-1"/>
+<wire x1="40.5" y1="23.422" x2="42.75" y2="26.6" width="0" layer="19" extent="1-16"/>
 </signal>
 <signal name="SWI1">
 <contactref element="MOD1" pad="4"/>
 <contactref element="SW4" pad="2"/>
 <contactref element="R78" pad="1"/>
-<wire x1="-48" y1="-49" x2="-47.35" y2="-56.5" width="0" layer="19" extent="1-1"/>
-<wire x1="-31.51" y1="-35.62" x2="-48" y2="-49" width="0" layer="19" extent="1-1"/>
+<wire x1="31.15" y1="-1.5" x2="-31.51" y2="-35.62" width="0" layer="19" extent="16-16"/>
+<wire x1="34" y1="-6" x2="31.15" y2="-1.5" width="0" layer="19" extent="16-16"/>
 </signal>
 <signal name="ENDMIN">
 <contactref element="R5" pad="2"/>
@@ -1779,22 +2111,103 @@ Your Eurocircuits Team
 <signal name="N$148">
 <contactref element="LED11" pad="A"/>
 <contactref element="R78" pad="2"/>
-<wire x1="-45.65" y1="-56.5" x2="-49.3" y2="-56.5" width="0" layer="19" extent="1-1"/>
+<wire x1="32.85" y1="-1.5" x2="32.7" y2="-1.5" width="0" layer="19" extent="1-16"/>
 </signal>
 <signal name="USB-">
 <contactref element="J5" pad="2"/>
 <contactref element="J6" pad="1"/>
-<wire x1="-46.25" y1="-62.29" x2="-51.27" y2="-83" width="0" layer="19" extent="1-1"/>
+<wire x1="42.79" y1="-22.25" x2="42.23" y2="-9" width="0" layer="19" extent="1-1"/>
 </signal>
 <signal name="USB+">
 <contactref element="J5" pad="3"/>
 <contactref element="J6" pad="2"/>
-<wire x1="-46.25" y1="-64.29" x2="-48.73" y2="-83" width="0" layer="19" extent="1-1"/>
+<wire x1="44.79" y1="-22.25" x2="44.77" y2="-9" width="0" layer="19" extent="1-1"/>
 </signal>
 <signal name="+5V">
 <contactref element="MOD1" pad="VIN"/>
 <contactref element="C4" pad="1"/>
-<wire x1="-44.21" y1="-20.38" x2="-51.4" y2="-91" width="0" layer="19" extent="1-1"/>
+<contactref element="C11" pad="1"/>
+<contactref element="IC3" pad="3"/>
+<contactref element="C12" pad="+"/>
+<wire x1="-44.21" y1="-20.38" x2="-44.5" y2="-26.6" width="0" layer="19" extent="1-1"/>
+<wire x1="34.04" y1="-27" x2="-44.21" y2="-20.38" width="0" layer="19" extent="1-1"/>
+<wire x1="35.4" y1="-24" x2="34.04" y2="-27" width="0" layer="19" extent="16-16"/>
+<wire x1="35.5" y1="-18" x2="35.4" y2="-24" width="0" layer="19" extent="16-16"/>
+</signal>
+<signal name="VBAT-3S">
+<contactref element="J7" pad="+"/>
+<contactref element="LED1" pad="A"/>
+<contactref element="C9" pad="+"/>
+<contactref element="C10" pad="1"/>
+<contactref element="IC3" pad="1"/>
+<contactref element="IC1" pad="16"/>
+<contactref element="IC2" pad="16"/>
+<wire x1="4.39" y1="23.35" x2="33.89" y2="23.35" width="0" layer="19" extent="1-1"/>
+<wire x1="27.1" y1="-24" x2="33.89" y2="23.35" width="0" layer="19" extent="16-16"/>
+<wire x1="28.96" y1="-27" x2="27.1" y2="-24" width="0" layer="19" extent="16-16"/>
+<wire x1="23.8" y1="-28.2" x2="28.96" y2="-27" width="0" layer="19" extent="1-1"/>
+<wire x1="25.73" y1="-33.5" x2="23.8" y2="-28.2" width="0" layer="19" extent="1-1"/>
+<wire x1="35.9" y1="-34.5" x2="28.96" y2="-27" width="0" layer="19" extent="1-1"/>
+</signal>
+<signal name="N$19">
+<contactref element="LED1" pad="C"/>
+<contactref element="R10" pad="2"/>
+<wire x1="23.3" y1="-24.878" x2="23.8" y2="-24.4" width="0" layer="19" extent="1-16"/>
+</signal>
+<signal name="N$9">
+<contactref element="LP1" pad="LP"/>
+<contactref element="MOD1" pad="24"/>
+<wire x1="-9.6" y1="-31.5" x2="-6.11" y2="-35.62" width="0" layer="19" extent="1-1"/>
+</signal>
+<signal name="N$10">
+<contactref element="MOD1" pad="25"/>
+<contactref element="LP2" pad="LP"/>
+<wire x1="-5.9" y1="-31.5" x2="-3.57" y2="-35.62" width="0" layer="19" extent="1-1"/>
+</signal>
+<signal name="N$11">
+<contactref element="MOD1" pad="26"/>
+<contactref element="LP3" pad="LP"/>
+<wire x1="-2.1" y1="-31.5" x2="-1.03" y2="-35.62" width="0" layer="19" extent="1-1"/>
+</signal>
+<signal name="N$12">
+<contactref element="MOD1" pad="27"/>
+<contactref element="LP4" pad="LP"/>
+<wire x1="1.6" y1="-31.5" x2="1.51" y2="-35.62" width="0" layer="19" extent="1-1"/>
+</signal>
+<signal name="N$13">
+<contactref element="MOD1" pad="28"/>
+<contactref element="LP5" pad="LP"/>
+<wire x1="5.3" y1="-31.5" x2="4.05" y2="-35.62" width="0" layer="19" extent="1-1"/>
+</signal>
+<signal name="N$14">
+<contactref element="MOD1" pad="29"/>
+<contactref element="LP6" pad="LP"/>
+<wire x1="9" y1="-31.5" x2="6.59" y2="-35.62" width="0" layer="19" extent="1-1"/>
+</signal>
+<signal name="N$15">
+<contactref element="MOD1" pad="30"/>
+<contactref element="LP7" pad="LP"/>
+<wire x1="12.7" y1="-31.5" x2="9.13" y2="-35.62" width="0" layer="19" extent="1-1"/>
+</signal>
+<signal name="N$16">
+<contactref element="MOD1" pad="31"/>
+<contactref element="LP8" pad="LP"/>
+<wire x1="16.4" y1="-31.5" x2="11.67" y2="-35.62" width="0" layer="19" extent="1-1"/>
+</signal>
+<signal name="N$17">
+<contactref element="MOD1" pad="32"/>
+<contactref element="LP9" pad="LP"/>
+<wire x1="18" y1="-35.6" x2="14.21" y2="-35.62" width="0" layer="19" extent="1-1"/>
+</signal>
+<signal name="N$18">
+<contactref element="LP10" pad="LP"/>
+<contactref element="MOD1" pad="33"/>
+<wire x1="14.21" y1="-20.38" x2="15.5" y2="-24.1" width="0" layer="19" extent="1-1"/>
+</signal>
+<signal name="N$20">
+<contactref element="LP11" pad="LP"/>
+<contactref element="MOD1" pad="34"/>
+<wire x1="11.67" y1="-20.38" x2="11.7" y2="-24.1" width="0" layer="19" extent="1-1"/>
 </signal>
 </signals>
 <mfgpreviewcolors>

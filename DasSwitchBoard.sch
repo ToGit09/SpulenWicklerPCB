@@ -1824,6 +1824,19 @@ Bodenseekrokodile, L.o.C. Robotics</description>
 <text x="0" y="3.175" size="1.778" layer="96" align="bottom-center">&gt;VALUE</text>
 <pin name="+5V" x="0" y="-2.54" visible="off" length="short" direction="sup" rot="R90"/>
 </symbol>
+<symbol name="VBAT-3S">
+<wire x1="-0.635" y1="1.27" x2="0.635" y2="1.27" width="0.1524" layer="94"/>
+<wire x1="0" y1="0.635" x2="0" y2="1.905" width="0.1524" layer="94"/>
+<text x="0" y="5.715" size="1.778" layer="96" align="bottom-center">&gt;VALUE</text>
+<pin name="VBAT-3S" x="0" y="-2.54" visible="off" length="short" direction="sup" rot="R90"/>
+<wire x1="-1.27" y1="3.81" x2="1.27" y2="3.81" width="0.254" layer="94" curve="-180" cap="flat"/>
+<wire x1="1.27" y1="1.27" x2="-1.27" y2="1.27" width="0.254" layer="94" curve="-180" cap="flat"/>
+<text x="0" y="4.826" size="0.9144" layer="94" distance="0" align="top-center">B
+A
+T</text>
+<wire x1="-1.27" y1="3.81" x2="-1.27" y2="1.27" width="0.254" layer="94"/>
+<wire x1="1.27" y1="3.81" x2="1.27" y2="1.27" width="0.254" layer="94"/>
+</symbol>
 </symbols>
 <devicesets>
 <deviceset name="+3V3" prefix="SUPPLY">
@@ -1849,29 +1862,30 @@ Bodenseekrokodile, L.o.C. Robotics</description>
 <devices>
 <device name="">
 <technologies>
-<technology name="">
-<attribute name="SPICEMODEL" value="SIM_GNDPIN" constant="no"/>
-<attribute name="SPICEPREFIX" value="X" constant="no"/>
-</technology>
+<technology name=""/>
 </technologies>
 </device>
 </devices>
-<spice>
-<pinmapping spiceprefix="X">
-<pinmap gate="GND" pin="GND" pinorder="1"/>
-</pinmapping>
-<model name="SIM_GNDPIN">
-* Versorgungs-Symbol GND -&gt; SPICE-Knoten 0 (Sim-only)
-.SUBCKT SIM_GNDPIN 1
-R1 1 0 0
-.ENDS SIM_GNDPIN</model>
-</spice>
 </deviceset>
 <deviceset name="+5V" prefix="SUPPLY">
 <description>&lt;check-lbr error-datasheet="skip"/&gt;
 &lt;b&gt;SUPPLY SYMBOL&lt;/b&gt;</description>
 <gates>
 <gate name="+5V" symbol="+05V" x="0" y="0"/>
+</gates>
+<devices>
+<device name="">
+<technologies>
+<technology name=""/>
+</technologies>
+</device>
+</devices>
+</deviceset>
+<deviceset name="VBAT-3S" prefix="SUPPLY">
+<description>&lt;check-lbr error-datasheet="skip"/&gt;
+&lt;b&gt;SUPPLY SYMBOL&lt;/b&gt;</description>
+<gates>
+<gate name="G$1" symbol="VBAT-3S" x="0" y="0"/>
 </gates>
 <devices>
 <device name="">
@@ -1885,7 +1899,7 @@ R1 1 0 0
 </devices>
 <spice>
 <pinmapping spiceprefix="X">
-<pinmap gate="+5V" pin="+5V" pinorder="1"/>
+<pinmap gate="G$1" pin="VBAT-3S" pinorder="1"/>
 </pinmapping>
 <model name="SIM_TIE1G">
 * Versorgungs-/Label-Symbol: hochohmiger Bezug gegen Masse (Sim-only, elektrisch neutral)
@@ -2315,6 +2329,284 @@ Source: Sibalco Kycon KUSBVX-BS1N-xxx.pdf&lt;br&gt;
 <rectangle x1="-1.7632" y1="-1.5113" x2="-0.7053" y2="-0.3023" layer="51"/>
 <rectangle x1="0.7557" y1="-1.5113" x2="1.8136" y2="-0.3023" layer="51"/>
 </package>
+<package name="XT60PW-M" urn="urn:adsk.eagle:footprint:26685158/19">
+<description>&lt;B&gt;XT60&lt;/B&gt;&lt;p&gt;
+&lt;a href="https://r.fipsi.me/NADot"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<pad name="-" x="3.6" y="0" drill="2.7" rot="R180"/>
+<pad name="+" x="-3.6" y="0" drill="2.7" rot="R180"/>
+<pad name="S1" x="-6.75" y="-6" drill="0.6" diameter="1.3" shape="long" rot="R90"/>
+<pad name="S2" x="6.75" y="-6" drill="0.6" diameter="1.3" shape="long" rot="R90"/>
+<text x="-5.7" y="2.5" size="1" layer="25" font="vector" ratio="10">&gt;NAME</text>
+<text x="-7.7" y="-17" size="1" layer="27" font="vector" ratio="10" align="top-left">&gt;VALUE</text>
+<wire x1="8.2" y1="2.3" x2="8.2" y2="-16.8" width="0" layer="39"/>
+<wire x1="8.2" y1="-16.8" x2="-8.2" y2="-16.8" width="0" layer="39"/>
+<wire x1="-8.2" y1="-16.8" x2="-8.2" y2="2.3" width="0" layer="39"/>
+<wire x1="-8.2" y1="2.3" x2="8.2" y2="2.3" width="0" layer="39"/>
+<wire x1="7.75" y1="-16.35" x2="-7.75" y2="-16.35" width="0.2" layer="21"/>
+<wire x1="-7.75" y1="-16.35" x2="-7.75" y2="-0.25" width="0.2" layer="21"/>
+<wire x1="-7.75" y1="-0.25" x2="-5.65" y2="1.85" width="0.2" layer="21"/>
+<wire x1="-5.65" y1="1.85" x2="-5" y2="1.85" width="0.2" layer="21"/>
+<wire x1="-5" y1="1.85" x2="-2" y2="1.85" width="0.2" layer="51"/>
+<wire x1="-2" y1="1.85" x2="2" y2="1.85" width="0.2" layer="21"/>
+<wire x1="2" y1="1.85" x2="5" y2="1.85" width="0.2" layer="51"/>
+<wire x1="5" y1="1.85" x2="5.65" y2="1.85" width="0.2" layer="21"/>
+<wire x1="5.65" y1="1.85" x2="7.75" y2="-0.25" width="0.2" layer="21"/>
+<wire x1="7.75" y1="-0.25" x2="7.75" y2="-16.35" width="0.2" layer="21"/>
+<wire x1="8.5" y1="0" x2="10" y2="0" width="0.3" layer="21"/>
+<wire x1="-8.5" y1="0" x2="-10" y2="0" width="0.3" layer="21"/>
+<wire x1="-9.25" y1="0.75" x2="-9.25" y2="-0.75" width="0.3" layer="21"/>
+<wire x1="-2" y1="-13.5" x2="-2" y2="-15.5" width="0.1" layer="51"/>
+<wire x1="-2" y1="-15.5" x2="1.3" y2="-15.5" width="0.1" layer="51"/>
+<wire x1="1.3" y1="-15.5" x2="2" y2="-14.8" width="0.1" layer="51"/>
+<wire x1="2" y1="-14.8" x2="2" y2="-14.2" width="0.1" layer="51"/>
+<wire x1="2" y1="-14.2" x2="1.3" y2="-13.5" width="0.1" layer="51"/>
+<wire x1="1.3" y1="-13.5" x2="-2" y2="-13.5" width="0.1" layer="51"/>
+<wire x1="5.5" y1="-16.35" x2="5.5" y2="1.85" width="0.1" layer="51"/>
+<wire x1="-7.1" y1="-5.1" x2="-6.4" y2="-5.1" width="0" layer="46"/>
+<wire x1="-6.4" y1="-5.1" x2="-6.4" y2="-6.9" width="0" layer="46"/>
+<wire x1="-6.4" y1="-6.9" x2="-7.1" y2="-6.9" width="0" layer="46"/>
+<wire x1="-7.1" y1="-6.9" x2="-7.1" y2="-5.1" width="0" layer="46"/>
+<wire x1="6.4" y1="-5.1" x2="7.1" y2="-5.1" width="0" layer="46"/>
+<wire x1="7.1" y1="-5.1" x2="7.1" y2="-6.9" width="0" layer="46"/>
+<wire x1="7.1" y1="-6.9" x2="6.4" y2="-6.9" width="0" layer="46"/>
+<wire x1="6.4" y1="-6.9" x2="6.4" y2="-5.1" width="0" layer="46"/>
+<polygon width="0.2" layer="51">
+<vertex x="2.6" y="-15"/>
+<vertex x="4.6" y="-15"/>
+<vertex x="4.6" y="0.000021875"/>
+<vertex x="4.58480625" y="0.17365625"/>
+<vertex x="4.539696875" y="0.3420125"/>
+<vertex x="4.466034375" y="0.4999875"/>
+<vertex x="4.366040625" y="0.642790625"/>
+<vertex x="4.242790625" y="0.766040625"/>
+<vertex x="4.0999875" y="0.866034375"/>
+<vertex x="3.9420125" y="0.939696875"/>
+<vertex x="3.773659375" y="0.98480625"/>
+<vertex x="3.6" y="1"/>
+<vertex x="3.426340625" y="0.98480625"/>
+<vertex x="3.2579875" y="0.939696875"/>
+<vertex x="3.1000125" y="0.866034375"/>
+<vertex x="2.957209375" y="0.766040625"/>
+<vertex x="2.833959375" y="0.642790625"/>
+<vertex x="2.733965625" y="0.4999875"/>
+<vertex x="2.660303125" y="0.3420125"/>
+<vertex x="2.61519375" y="0.17365625"/>
+<vertex x="2.6" y="0.000021875"/>
+</polygon>
+<polygon width="0.2" layer="51">
+<vertex x="-4.6" y="-15"/>
+<vertex x="-2.6" y="-15"/>
+<vertex x="-2.6" y="0.000021875"/>
+<vertex x="-2.61519375" y="0.17365625"/>
+<vertex x="-2.660303125" y="0.3420125"/>
+<vertex x="-2.733965625" y="0.4999875"/>
+<vertex x="-2.833959375" y="0.642790625"/>
+<vertex x="-2.957209375" y="0.766040625"/>
+<vertex x="-3.1000125" y="0.866034375"/>
+<vertex x="-3.2579875" y="0.939696875"/>
+<vertex x="-3.426340625" y="0.98480625"/>
+<vertex x="-3.6" y="1"/>
+<vertex x="-3.773659375" y="0.98480625"/>
+<vertex x="-3.9420125" y="0.939696875"/>
+<vertex x="-4.0999875" y="0.866034375"/>
+<vertex x="-4.242790625" y="0.766040625"/>
+<vertex x="-4.366040625" y="0.642790625"/>
+<vertex x="-4.466034375" y="0.4999875"/>
+<vertex x="-4.539696875" y="0.3420125"/>
+<vertex x="-4.58480625" y="0.17365625"/>
+<vertex x="-4.6" y="0.000021875"/>
+</polygon>
+<polygon width="0.4" layer="39">
+<vertex x="-8" y="-46.6"/>
+<vertex x="8" y="-46.6"/>
+<vertex x="8" y="-17"/>
+<vertex x="-8" y="-17"/>
+</polygon>
+<circle x="-0.8" y="-14.5" radius="0.5" width="0" layer="51"/>
+<circle x="0.8" y="-14.5" radius="0.5" width="0" layer="51"/>
+</package>
+<package name="XT60UPB-M" urn="urn:adsk.eagle:footprint:26685149/3">
+<description>&lt;B&gt;XT60&lt;/B&gt;&lt;p&gt;
+&lt;a href="https://r.fipsi.me/DkFWf"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<pad name="-" x="3.6" y="0" drill="4.5" diameter="6.2" rot="R180"/>
+<pad name="+" x="-3.6" y="0" drill="4.5" diameter="6.2" rot="R180"/>
+<text x="-7.5" y="4.6" size="1" layer="25" font="vector" ratio="10">&gt;NAME</text>
+<text x="-7.5" y="-4.6" size="1" layer="27" font="vector" ratio="10" align="top-left">&gt;VALUE</text>
+<wire x1="8.1" y1="4.4" x2="8.1" y2="-4.4" width="0" layer="39"/>
+<wire x1="8.1" y1="-4.4" x2="-8.1" y2="-4.4" width="0" layer="39"/>
+<wire x1="-8.1" y1="-4.4" x2="-8.1" y2="4.4" width="0" layer="39"/>
+<wire x1="-8.1" y1="4.4" x2="8.1" y2="4.4" width="0" layer="39"/>
+<wire x1="-7.7" y1="4" x2="5" y2="4" width="0.2" layer="21"/>
+<wire x1="5" y1="4" x2="7.7" y2="1.3" width="0.2" layer="21"/>
+<wire x1="7.7" y1="1.3" x2="7.7" y2="-1.3" width="0.2" layer="21"/>
+<wire x1="7.7" y1="-1.3" x2="5" y2="-4" width="0.2" layer="21"/>
+<wire x1="5" y1="-4" x2="-7.7" y2="-4" width="0.2" layer="21"/>
+<wire x1="-7.7" y1="-4" x2="-7.7" y2="4" width="0.2" layer="21"/>
+<wire x1="8.5" y1="0" x2="10" y2="0" width="0.3" layer="21"/>
+<wire x1="-8.5" y1="0" x2="-10" y2="0" width="0.3" layer="21"/>
+<wire x1="-9.25" y1="0.75" x2="-9.25" y2="-0.75" width="0.3" layer="21"/>
+<wire x1="-0.5" y1="-3.5" x2="-0.5" y2="-3" width="0.127" layer="51"/>
+<wire x1="-0.5" y1="-3" x2="0.5" y2="-3" width="0.127" layer="51"/>
+<wire x1="0.5" y1="-3" x2="0.5" y2="-3.5" width="0.127" layer="51"/>
+<wire x1="-7.2" y1="3.5" x2="-0.5" y2="3.5" width="0.1" layer="51"/>
+<wire x1="-0.5" y1="3.5" x2="0.5" y2="3.5" width="0.1" layer="51"/>
+<wire x1="0.5" y1="3.5" x2="4.8" y2="3.5" width="0.1" layer="51"/>
+<wire x1="4.8" y1="3.5" x2="7.2" y2="1.1" width="0.1" layer="51"/>
+<wire x1="7.2" y1="1.1" x2="7.2" y2="-1" width="0.1" layer="51"/>
+<wire x1="7.2" y1="-1" x2="4.7" y2="-3.5" width="0.1" layer="51"/>
+<wire x1="4.7" y1="-3.5" x2="-7.2" y2="-3.5" width="0.1" layer="51"/>
+<wire x1="-7.2" y1="-3.5" x2="-7.2" y2="3.5" width="0.1" layer="51"/>
+<wire x1="-0.5" y1="-3" x2="-0.5" y2="3.5" width="0.1" layer="51"/>
+<wire x1="0.5" y1="-3" x2="0.5" y2="3.5" width="0.1" layer="51"/>
+<circle x="-3.6" y="0" radius="2.15" width="0" layer="51"/>
+<circle x="3.6" y="0" radius="2.15" width="0" layer="51"/>
+</package>
+<package name="XT60PT-M" urn="urn:adsk.eagle:footprint:34200275/5">
+<description>&lt;B&gt;XT60&lt;/B&gt;&lt;p&gt;
+&lt;a href="https://r.fipsi.me/kIKhT"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<pad name="S1" x="-6.75" y="-6" drill="0.6" diameter="1.3" shape="long" rot="R90"/>
+<pad name="S2" x="6.75" y="-6" drill="0.6" diameter="1.3" shape="long" rot="R90"/>
+<text x="-5.7" y="7" size="1" layer="25" font="vector" ratio="10">&gt;NAME</text>
+<text x="-7.7" y="-17" size="1" layer="27" font="vector" ratio="10" align="top-left">&gt;VALUE</text>
+<wire x1="8.2" y1="6.8" x2="8.2" y2="-16.8" width="0" layer="39"/>
+<wire x1="8.2" y1="-16.8" x2="-8.2" y2="-16.8" width="0" layer="39"/>
+<wire x1="-8.2" y1="-16.8" x2="-8.2" y2="6.8" width="0" layer="39"/>
+<wire x1="-8.2" y1="6.8" x2="8.2" y2="6.8" width="0" layer="39"/>
+<wire x1="7.75" y1="-16.35" x2="-7.75" y2="-16.35" width="0.2" layer="21"/>
+<wire x1="-7.75" y1="-16.35" x2="-7.75" y2="5.75" width="0.2" layer="21"/>
+<wire x1="-7.75" y1="5.75" x2="-7.15" y2="6.35" width="0.2" layer="21"/>
+<wire x1="-7.15" y1="6.35" x2="7.15" y2="6.35" width="0.2" layer="21"/>
+<wire x1="7.15" y1="6.35" x2="7.75" y2="5.75" width="0.2" layer="21"/>
+<wire x1="7.75" y1="5.75" x2="7.75" y2="-16.35" width="0.2" layer="21"/>
+<wire x1="8.5" y1="4.5" x2="10" y2="4.5" width="0.3" layer="21"/>
+<wire x1="-8.5" y1="4.5" x2="-10" y2="4.5" width="0.3" layer="21"/>
+<wire x1="-9.25" y1="5.25" x2="-9.25" y2="3.75" width="0.3" layer="21"/>
+<wire x1="-2" y1="-13.5" x2="-2" y2="-15.5" width="0.1" layer="51"/>
+<wire x1="-2" y1="-15.5" x2="1.3" y2="-15.5" width="0.1" layer="51"/>
+<wire x1="1.3" y1="-15.5" x2="2" y2="-14.8" width="0.1" layer="51"/>
+<wire x1="2" y1="-14.8" x2="2" y2="-14.2" width="0.1" layer="51"/>
+<wire x1="2" y1="-14.2" x2="1.3" y2="-13.5" width="0.1" layer="51"/>
+<wire x1="1.3" y1="-13.5" x2="-2" y2="-13.5" width="0.1" layer="51"/>
+<wire x1="5.5" y1="-16.35" x2="5.5" y2="6.35" width="0.1" layer="51"/>
+<wire x1="-7.1" y1="-5.1" x2="-6.4" y2="-5.1" width="0" layer="46"/>
+<wire x1="-6.4" y1="-5.1" x2="-6.4" y2="-6.9" width="0" layer="46"/>
+<wire x1="-6.4" y1="-6.9" x2="-7.1" y2="-6.9" width="0" layer="46"/>
+<wire x1="-7.1" y1="-6.9" x2="-7.1" y2="-5.1" width="0" layer="46"/>
+<wire x1="6.4" y1="-5.1" x2="7.1" y2="-5.1" width="0" layer="46"/>
+<wire x1="7.1" y1="-5.1" x2="7.1" y2="-6.9" width="0" layer="46"/>
+<wire x1="7.1" y1="-6.9" x2="6.4" y2="-6.9" width="0" layer="46"/>
+<wire x1="6.4" y1="-6.9" x2="6.4" y2="-5.1" width="0" layer="46"/>
+<polygon width="0.2" layer="51">
+<vertex x="2.6" y="-15"/>
+<vertex x="4.6" y="-15"/>
+<vertex x="4.6" y="3.500028125"/>
+<vertex x="4.58480625" y="3.673659375"/>
+<vertex x="4.539696875" y="3.842015625"/>
+<vertex x="4.466040625" y="3.999978125"/>
+<vertex x="4.3660375" y="4.14279375"/>
+<vertex x="4.24279375" y="4.2660375"/>
+<vertex x="4.099978125" y="4.366040625"/>
+<vertex x="3.942015625" y="4.439696875"/>
+<vertex x="3.7736625" y="4.48480625"/>
+<vertex x="3.6" y="4.5"/>
+<vertex x="3.4263375" y="4.48480625"/>
+<vertex x="3.257984375" y="4.439696875"/>
+<vertex x="3.100021875" y="4.366040625"/>
+<vertex x="2.95720625" y="4.2660375"/>
+<vertex x="2.8339625" y="4.14279375"/>
+<vertex x="2.733959375" y="3.999978125"/>
+<vertex x="2.660303125" y="3.842015625"/>
+<vertex x="2.61519375" y="3.673659375"/>
+<vertex x="2.6" y="3.500028125"/>
+</polygon>
+<polygon width="0.2" layer="51">
+<vertex x="-4.6" y="-15"/>
+<vertex x="-2.6" y="-15"/>
+<vertex x="-2.6" y="3.500028125"/>
+<vertex x="-2.61519375" y="3.673659375"/>
+<vertex x="-2.660303125" y="3.842015625"/>
+<vertex x="-2.733959375" y="3.999978125"/>
+<vertex x="-2.8339625" y="4.14279375"/>
+<vertex x="-2.95720625" y="4.2660375"/>
+<vertex x="-3.100021875" y="4.366040625"/>
+<vertex x="-3.257984375" y="4.439696875"/>
+<vertex x="-3.4263375" y="4.48480625"/>
+<vertex x="-3.6" y="4.5"/>
+<vertex x="-3.7736625" y="4.48480625"/>
+<vertex x="-3.942015625" y="4.439696875"/>
+<vertex x="-4.099978125" y="4.366040625"/>
+<vertex x="-4.24279375" y="4.2660375"/>
+<vertex x="-4.3660375" y="4.14279375"/>
+<vertex x="-4.466040625" y="3.999978125"/>
+<vertex x="-4.539696875" y="3.842015625"/>
+<vertex x="-4.58480625" y="3.673659375"/>
+<vertex x="-4.6" y="3.500028125"/>
+</polygon>
+<polygon width="0.4" layer="39">
+<vertex x="-8" y="-46.6"/>
+<vertex x="8" y="-46.6"/>
+<vertex x="8" y="-17"/>
+<vertex x="-8" y="-17"/>
+</polygon>
+<circle x="-0.8" y="-14.5" radius="0.5" width="0" layer="51"/>
+<circle x="0.8" y="-14.5" radius="0.5" width="0" layer="51"/>
+<smd name="+" x="-3.6" y="2.7" dx="4.5" dy="5.5" layer="1"/>
+<smd name="-" x="3.6" y="2.7" dx="4.5" dy="5.5" layer="1"/>
+</package>
+<package name="LP_1MM" urn="urn:adsk.eagle:footprint:26779387/3">
+<description>&lt;b&gt;SOLDER PAD&lt;/b&gt;&lt;p&gt;
+drill 1.0 mm&lt;br&gt;
+&lt;a href="https://ragm.cc/XtYEl"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<circle x="0" y="0" radius="0.762" width="0.1524" layer="51"/>
+<circle x="0" y="0" radius="0.381" width="0.254" layer="51"/>
+<wire x1="-1.397" y1="0.508" x2="-1.397" y2="-0.508" width="0.1524" layer="21"/>
+<wire x1="0.508" y1="-1.397" x2="1.397" y2="-0.508" width="0.1524" layer="21"/>
+<wire x1="0.508" y1="1.397" x2="1.397" y2="0.508" width="0.1524" layer="21"/>
+<wire x1="1.397" y1="0.508" x2="1.397" y2="-0.508" width="0.1524" layer="21"/>
+<wire x1="-1.397" y1="0.508" x2="-0.508" y2="1.397" width="0.1524" layer="21"/>
+<wire x1="-0.508" y1="1.397" x2="0.508" y2="1.397" width="0.1524" layer="21"/>
+<wire x1="-0.508" y1="-1.397" x2="-1.397" y2="-0.508" width="0.1524" layer="21"/>
+<wire x1="0.508" y1="-1.397" x2="-0.508" y2="-1.397" width="0.1524" layer="21"/>
+<wire x1="-0.7" y1="1.8" x2="0.7" y2="1.8" width="0" layer="39"/>
+<wire x1="0.7" y1="1.8" x2="1.8" y2="0.7" width="0" layer="39"/>
+<wire x1="1.8" y1="0.7" x2="1.8" y2="-0.7" width="0" layer="39"/>
+<wire x1="1.8" y1="-0.7" x2="0.7" y2="-1.8" width="0" layer="39"/>
+<wire x1="0.7" y1="-1.8" x2="-0.7" y2="-1.8" width="0" layer="39"/>
+<wire x1="-0.7" y1="-1.8" x2="-1.8" y2="-0.7" width="0" layer="39"/>
+<wire x1="-1.8" y1="-0.7" x2="-1.8" y2="0.7" width="0" layer="39"/>
+<wire x1="-1.8" y1="0.7" x2="-0.7" y2="1.8" width="0" layer="39"/>
+<pad name="LP" x="0" y="0" drill="1" diameter="2.159" shape="octagon"/>
+<text x="0" y="2" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
+<text x="0" y="-2" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
+</package>
+<package name="LP_SMD" urn="urn:adsk.eagle:footprint:26779388/3">
+<description>&lt;b&gt;SOLDER PAD&lt;/b&gt;&lt;p&gt;
+drill 1.0 mm&lt;br&gt;
+&lt;a href="https://ragm.cc/5sXvQ"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<text x="0" y="1.5" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
+<text x="0" y="-1.5" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
+<smd name="LP" x="0" y="0" dx="3" dy="1.5" layer="1"/>
+<wire x1="-1.65" y1="0.9" x2="1.65" y2="0.9" width="0.2" layer="21"/>
+<wire x1="1.65" y1="0.9" x2="1.65" y2="-0.9" width="0.2" layer="21"/>
+<wire x1="1.65" y1="-0.9" x2="-1.65" y2="-0.9" width="0.2" layer="21"/>
+<wire x1="-1.65" y1="-0.9" x2="-1.65" y2="0.9" width="0.2" layer="21"/>
+<wire x1="-2.1" y1="1.3" x2="2.1" y2="1.3" width="0" layer="39"/>
+<wire x1="2.1" y1="1.3" x2="2.1" y2="-1.3" width="0" layer="39"/>
+<wire x1="2.1" y1="-1.3" x2="-2.1" y2="-1.3" width="0" layer="39"/>
+<wire x1="-2.1" y1="-1.3" x2="-2.1" y2="1.3" width="0" layer="39"/>
+<pad name="AS2" x="0" y="0" drill="0.4" stop="no"/>
+<pad name="AS3" x="1" y="0" drill="0.4" stop="no"/>
+<pad name="AS1" x="-1" y="0" drill="0.4" stop="no"/>
+</package>
+<package name="LP_2,5" urn="urn:adsk.eagle:footprint:38651063/2">
+<description>&lt;b&gt;SOLDER PAD&lt;/b&gt;&lt;br&gt;
+&lt;a href="https://ragm.cc/cXsSE"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<wire x1="-1.6" y1="0" x2="1.6" y2="0" width="0" layer="39" curve="-180"/>
+<wire x1="1.6" y1="0" x2="-1.6" y2="0" width="0" layer="39" curve="-180"/>
+<smd name="LP" x="0" y="0" dx="2.5" dy="2.5" layer="1" roundness="100" cream="no"/>
+<text x="0" y="1.8" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
+<text x="0" y="-1.8" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
+</package>
 </packages>
 <packages3d>
 <package3d name="PSS-04G" urn="urn:adsk.eagle:package:26685173/4" type="model">
@@ -2358,6 +2650,50 @@ Source: Sibalco Kycon KUSBVX-BS1N-xxx.pdf&lt;br&gt;
 &lt;a href="https://ragm.cc/W51J4"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <packageinstances>
 <packageinstance name="USB-BG"/>
+</packageinstances>
+</package3d>
+<package3d name="XT60PW-M" urn="urn:adsk.eagle:package:26685209/22" type="model">
+<description>&lt;B&gt;XT60&lt;/B&gt;&lt;p&gt;
+&lt;a href="https://r.fipsi.me/NADot"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="XT60PW-M"/>
+</packageinstances>
+</package3d>
+<package3d name="XT60UPB-M" urn="urn:adsk.eagle:package:26685200/5" type="model">
+<description>&lt;B&gt;XT60&lt;/B&gt;&lt;p&gt;
+&lt;a href="https://r.fipsi.me/DkFWf"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="XT60UPB-M"/>
+</packageinstances>
+</package3d>
+<package3d name="XT60PT-M" urn="urn:adsk.eagle:package:34200286/7" type="model">
+<description>&lt;B&gt;XT60&lt;/B&gt;&lt;p&gt;
+&lt;a href="https://r.fipsi.me/kIKhT"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="XT60PT-M"/>
+</packageinstances>
+</package3d>
+<package3d name="LP_1MM" urn="urn:adsk.eagle:package:26779404/4" type="empty">
+<description>&lt;b&gt;SOLDER PAD&lt;/b&gt;&lt;p&gt;
+drill 1.0 mm&lt;br&gt;
+&lt;a href="https://ragm.cc/XtYEl"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="LP_1MM"/>
+</packageinstances>
+</package3d>
+<package3d name="LP_SMD" urn="urn:adsk.eagle:package:26779405/4" type="empty">
+<description>&lt;b&gt;SOLDER PAD&lt;/b&gt;&lt;p&gt;
+drill 1.0 mm&lt;br&gt;
+&lt;a href="https://ragm.cc/5sXvQ"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="LP_SMD"/>
+</packageinstances>
+</package3d>
+<package3d name="LP_2,5" urn="urn:adsk.eagle:package:38651064/3" type="empty">
+<description>&lt;b&gt;SOLDER PAD&lt;/b&gt;&lt;br&gt;
+&lt;a href="https://ragm.cc/cXsSE"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="LP_2,5"/>
 </packageinstances>
 </package3d>
 </packages3d>
@@ -2425,6 +2761,30 @@ Source: Sibalco Kycon KUSBVX-BS1N-xxx.pdf&lt;br&gt;
 <text x="0.508" y="2.54" size="0.8128" layer="94" align="center-left">D-</text>
 <text x="0.508" y="-0.254" size="0.8128" layer="94" align="center-left">D+</text>
 <text x="0.508" y="-2.54" size="0.8128" layer="94" align="center-left">GND</text>
+</symbol>
+<symbol name="XT60-M">
+<wire x1="-2.54" y1="4.826" x2="3.81" y2="4.826" width="0.254" layer="94"/>
+<wire x1="3.81" y1="4.826" x2="3.81" y2="-3.556" width="0.254" layer="94"/>
+<wire x1="3.81" y1="-3.556" x2="2.032" y2="-5.334" width="0.254" layer="94"/>
+<wire x1="2.032" y1="-5.334" x2="-0.762" y2="-5.334" width="0.254" layer="94"/>
+<wire x1="-0.762" y1="-5.334" x2="-2.54" y2="-3.556" width="0.254" layer="94"/>
+<wire x1="-2.54" y1="-3.556" x2="-2.54" y2="4.826" width="0.254" layer="94"/>
+<text x="-2.54745" y="5.46938125" size="1.778" layer="95">&gt;NAME</text>
+<text x="-2.5482" y="-7.886290625" size="1.778" layer="96">&gt;VALUE</text>
+<pin name="+" x="-5.08" y="2.54" visible="off" length="middle" direction="pas"/>
+<pin name="-" x="-5.08" y="-2.54" visible="off" length="middle" direction="pas"/>
+<wire x1="-1.27" y1="-2.54" x2="0" y2="-2.54" width="0.6096" layer="94"/>
+<wire x1="-1.27" y1="2.54" x2="0" y2="2.54" width="0.6096" layer="94"/>
+<text x="1.27" y="1.651" size="2.1844" layer="94" font="vector">+</text>
+<text x="1.27" y="-3.429" size="2.1844" layer="94" font="vector">-</text>
+</symbol>
+<symbol name="LSP">
+<circle x="0" y="1.016" radius="1.016" width="0.4064" layer="94"/>
+<wire x1="-1.016" y1="2.032" x2="1.016" y2="0" width="0.254" layer="94"/>
+<wire x1="-1.016" y1="0" x2="1.016" y2="2.032" width="0.254" layer="94"/>
+<pin name="MP" x="0" y="-2.54" visible="off" length="short" direction="pas" rot="R90"/>
+<text x="0" y="5.461" size="1.778" layer="95" align="bottom-center">&gt;NAME</text>
+<text x="0" y="2.921" size="1.778" layer="96" align="bottom-center">&gt;VALUE</text>
 </symbol>
 </symbols>
 <devicesets>
@@ -2558,6 +2918,153 @@ Source: Sibalco Kycon KUSBVX-BS1N-xxx.pdf&lt;br&gt;
 </device>
 </devices>
 </deviceset>
+<deviceset name="XT60?-M" prefix="J" uservalue="yes">
+<description>&lt;b&gt;AMASS Akku-Connector&lt;/b&gt;
+&lt;p&gt;Datasheets: &lt;a href="https://r.fipsi.me/qu7Q7"&gt;https://r.fipsi.me/qu7Q7&lt;/a&gt;&lt;/p&gt;</description>
+<gates>
+<gate name="G$1" symbol="XT60-M" x="0" y="0"/>
+</gates>
+<devices>
+<device name="PW" package="XT60PW-M">
+<connects>
+<connect gate="G$1" pin="+" pad="+"/>
+<connect gate="G$1" pin="-" pad="-"/>
+</connects>
+<package3dinstances>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26685209/22"/>
+</package3dinstances>
+<technologies>
+<technology name="">
+<attribute name="BOM_FORCEGROUP" value="1"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/7ErfI" constant="no"/>
+<attribute name="OC_TME" value="XT60PW-M" constant="no"/>
+</technology>
+</technologies>
+</device>
+<device name="UPB" package="XT60UPB-M">
+<connects>
+<connect gate="G$1" pin="+" pad="+"/>
+<connect gate="G$1" pin="-" pad="-"/>
+</connects>
+<package3dinstances>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26685200/5"/>
+</package3dinstances>
+<technologies>
+<technology name="">
+<attribute name="BOM_FORCEGROUP" value="1"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/njzOS" constant="no"/>
+<attribute name="OC_TME" value="XT60UPB-M" constant="no"/>
+</technology>
+</technologies>
+</device>
+<device name="PT" package="XT60PT-M">
+<connects>
+<connect gate="G$1" pin="+" pad="+"/>
+<connect gate="G$1" pin="-" pad="-"/>
+</connects>
+<package3dinstances>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:34200286/7"/>
+</package3dinstances>
+<technologies>
+<technology name="">
+<attribute name="BOM_FORCEGROUP" value="1"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/qcs1m" constant="no"/>
+<attribute name="OC_TME" value="XT60PT-M"/>
+</technology>
+</technologies>
+</device>
+</devices>
+</deviceset>
+<deviceset name="SOLDER-PAD" prefix="LP" uservalue="yes">
+<description>&lt;check-lbr error-datasheet="skip"/&gt;
+&lt;b&gt;SOLDER PAD&lt;/b&gt;</description>
+<gates>
+<gate name="1" symbol="LSP" x="0" y="0"/>
+</gates>
+<devices>
+<device name="10" package="LP_1MM">
+<connects>
+<connect gate="1" pin="MP" pad="LP"/>
+</connects>
+<package3dinstances>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26779404/4"/>
+</package3dinstances>
+<technologies>
+<technology name="">
+<attribute name="BOM_FORCEGROUP" value="1"/>
+<attribute name="BOM_IGNORE" value="1"/>
+<attribute name="DATASHEET" value="" constant="no"/>
+<attribute name="SPICEPREFIX" value="X" constant="no"/>
+</technology>
+</technologies>
+</device>
+<device name="" package="LP_SMD">
+<connects>
+<connect gate="1" pin="MP" pad="AS1 AS2 AS3 LP" route="any"/>
+</connects>
+<package3dinstances>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26779405/4"/>
+</package3dinstances>
+<technologies>
+<technology name="">
+<attribute name="BOM_FORCEGROUP" value="1"/>
+<attribute name="BOM_IGNORE" value="1"/>
+<attribute name="DATASHEET" value="" constant="no"/>
+<attribute name="SPICEPREFIX" value="X" constant="no"/>
+</technology>
+</technologies>
+</device>
+<device name="NH25" package="LP_2,5">
+<connects>
+<connect gate="1" pin="MP" pad="LP"/>
+</connects>
+<package3dinstances>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:38651064/3"/>
+</package3dinstances>
+<technologies>
+<technology name="">
+<attribute name="BOM_FORCEGROUP" value="1"/>
+<attribute name="BOM_IGNORE" value="1"/>
+<attribute name="DATASHEET" value="" constant="no"/>
+<attribute name="SPICEPREFIX" value="X" constant="no"/>
+</technology>
+</technologies>
+</device>
+</devices>
+<spice>
+<pinmapping spiceprefix="X">
+<pinmap gate="1" pin="MP" pinorder="1"/>
+</pinmapping>
+<model name="ISO1G">
+* Elektrisch unsichtbare Platzhalter fuer strukturelle Bauteile (Sim-only)
+* ISOxG: jeder Pin 1 GOhm gegen GND (Testpunkte, Verbinder ohne Durchgang)
+* LINK1M: Durchverbindung 1 mOhm (Sicherung, XT60 - serielle Power-Pfade)
+.SUBCKT ISO1G 1
+R1 1 0 1e9
+.ENDS ISO1G
+.SUBCKT ISO2G 1 2
+R1 1 0 1e9
+R2 2 0 1e9
+.ENDS ISO2G
+.SUBCKT ISO4G 1 2 3 4
+R1 1 0 1e9
+R2 2 0 1e9
+R3 3 0 1e9
+R4 4 0 1e9
+.ENDS ISO4G
+.SUBCKT ISO6G 1 2 3 4 5 6
+R1 1 0 1e9
+R2 2 0 1e9
+R3 3 0 1e9
+R4 4 0 1e9
+R5 5 0 1e9
+R6 6 0 1e9
+.ENDS ISO6G
+.SUBCKT LINK1M 1 2
+R1 1 2 0.001
+.ENDS LINK1M</model>
+</spice>
+</deviceset>
 </devicesets>
 </library>
 <library name="1_Robo-Passiv">
@@ -2565,28 +3072,9 @@ Source: Sibalco Kycon KUSBVX-BS1N-xxx.pdf&lt;br&gt;
 &lt;author&gt;Created by Bodenseefische and extended by various other Teams&lt;/author&gt;
 &lt;p&gt;&lt;a href="https://ragm.cc/43rh3"&gt;Datasheets&lt;/a&gt; for all Devices in this libraray&lt;/p&gt;</description>
 <packages>
-<package name="C0603" urn="urn:adsk.eagle:footprint:26767763/3">
-<description>&lt;b&gt;Chip CAPACITOR 0603 EIA (1608 Metric)&lt;/b&gt;&lt;br&gt;
-&lt;a href="https://ragm.cc/Xg8SP"&gt;PAC-Datasheet&lt;/a&gt;</description>
-<wire x1="-1.7" y1="0.8" x2="1.7" y2="0.8" width="0" layer="39"/>
-<wire x1="1.7" y1="0.8" x2="1.7" y2="-0.8" width="0" layer="39"/>
-<wire x1="1.7" y1="-0.8" x2="-1.7" y2="-0.8" width="0" layer="39"/>
-<wire x1="-1.7" y1="-0.8" x2="-1.7" y2="0.8" width="0" layer="39"/>
-<wire x1="-0.35" y1="0.4" x2="0.35" y2="0.4" width="0.1016" layer="51"/>
-<wire x1="-0.35" y1="-0.4" x2="0.35" y2="-0.4" width="0.1016" layer="51"/>
-<wire x1="-0.1" y1="0.4" x2="0.1" y2="0.4" width="0.2" layer="21"/>
-<wire x1="-0.1" y1="-0.4" x2="0.1" y2="-0.4" width="0.2" layer="21"/>
-<smd name="1" x="-0.85" y="0" dx="1.1" dy="1" layer="1"/>
-<smd name="2" x="0.85" y="0" dx="1.1" dy="1" layer="1"/>
-<rectangle x1="-0.8382" y1="-0.4699" x2="-0.3381" y2="0.4801" layer="51"/>
-<rectangle x1="0.3302" y1="-0.4699" x2="0.8303" y2="0.4801" layer="51"/>
-<rectangle x1="-0.1999" y1="-0.3" x2="0.1999" y2="0.3" layer="35"/>
-<text x="0" y="1" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
-<text x="0" y="-1" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
-</package>
-<package name="C1206" urn="urn:adsk.eagle:footprint:26767770/3">
+<package name="C1206" urn="urn:adsk.eagle:footprint:26767770/2">
 <description>&lt;b&gt;Chip CAPACITOR 1206 EIA (3216 Metric)&lt;/b&gt;&lt;br&gt;
-&lt;a href="https://ragm.cc/1aljj"&gt;PAC-Datasheet&lt;/a&gt;</description>
+&lt;a href="https://r.fipsi.me/1aljj"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <wire x1="-2.5" y1="1.2" x2="2.5" y2="1.2" width="0" layer="39"/>
 <wire x1="2.5" y1="-1.2" x2="-2.5" y2="-1.2" width="0" layer="39"/>
 <wire x1="-2.5" y1="-1.2" x2="-2.5" y2="1.2" width="0" layer="39"/>
@@ -2603,28 +3091,9 @@ Source: Sibalco Kycon KUSBVX-BS1N-xxx.pdf&lt;br&gt;
 <text x="0" y="1.4" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
 <text x="0" y="-1.4" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
 </package>
-<package name="C0805" urn="urn:adsk.eagle:footprint:26767765/3">
-<description>&lt;b&gt;Chip CAPACITOR 0805 EIA (2012 Metric)&lt;/b&gt;&lt;br&gt;
-&lt;a href="https://ragm.cc/1kjWY"&gt;PAC-Datasheet&lt;/a&gt;</description>
-<wire x1="-1.8" y1="1.05" x2="1.8" y2="1.05" width="0" layer="39"/>
-<wire x1="1.8" y1="-1.05" x2="-1.8" y2="-1.05" width="0" layer="39"/>
-<wire x1="-1.8" y1="-1.05" x2="-1.8" y2="1.05" width="0" layer="39"/>
-<wire x1="-0.38" y1="0.65" x2="0.38" y2="0.65" width="0.1" layer="51"/>
-<wire x1="-0.35" y1="-0.65" x2="0.35" y2="-0.65" width="0.1" layer="51"/>
-<wire x1="1.8" y1="1.05" x2="1.8" y2="-1.05" width="0" layer="39"/>
-<wire x1="-0.1" y1="-0.65" x2="0.1" y2="-0.65" width="0.2" layer="21"/>
-<wire x1="-0.1" y1="0.65" x2="0.1" y2="0.65" width="0.2" layer="21"/>
-<smd name="1" x="-0.9" y="0" dx="1.2" dy="1.5" layer="1"/>
-<smd name="2" x="0.9" y="0" dx="1.2" dy="1.5" layer="1"/>
-<rectangle x1="-1.0922" y1="-0.7239" x2="-0.3421" y2="0.7262" layer="51"/>
-<rectangle x1="0.3556" y1="-0.7239" x2="1.1057" y2="0.7262" layer="51"/>
-<rectangle x1="-0.1001" y1="-0.4001" x2="0.1001" y2="0.4001" layer="35"/>
-<text x="0" y="1.2" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
-<text x="0" y="-1.2" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
-</package>
-<package name="R1206" urn="urn:adsk.eagle:footprint:26767764/3">
+<package name="R1206" urn="urn:adsk.eagle:footprint:26767764/2">
 <description>&lt;b&gt;Chip RESISTOR 1206 EIA (3216 Metric)&lt;/b&gt;&lt;br&gt;
-&lt;a href="https://ragm.cc/y54Ej"&gt;PAC-Datasheet&lt;/a&gt;</description>
+&lt;a href="https://r.fipsi.me/y54Ej"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <wire x1="0.9525" y1="-0.8128" x2="-0.9652" y2="-0.8128" width="0.2" layer="51"/>
 <wire x1="0.9525" y1="0.8128" x2="-0.9652" y2="0.8128" width="0.2" layer="51"/>
 <wire x1="-2.5" y1="1.2" x2="2.5" y2="1.2" width="0" layer="39"/>
@@ -2641,9 +3110,9 @@ Source: Sibalco Kycon KUSBVX-BS1N-xxx.pdf&lt;br&gt;
 <text x="0" y="1.4" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
 <text x="0" y="-1.4" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
 </package>
-<package name="R0603" urn="urn:adsk.eagle:footprint:26767756/3">
+<package name="R0603" urn="urn:adsk.eagle:footprint:26767756/2">
 <description>&lt;b&gt;Chip RESISTOR 0603 EIA (1608 Metric)&lt;/b&gt;&lt;br&gt;
-&lt;a href="https://ragm.cc/68V8Q"&gt;PAC-Datasheet&lt;/a&gt;</description>
+&lt;a href="https://r.fipsi.me/68V8Q"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <wire x1="-0.432" y1="-0.356" x2="0.432" y2="-0.356" width="0.2" layer="51"/>
 <wire x1="0.432" y1="0.356" x2="-0.432" y2="0.356" width="0.2" layer="51"/>
 <wire x1="-1.65" y1="0.85" x2="1.65" y2="0.85" width="0" layer="39"/>
@@ -2660,9 +3129,9 @@ Source: Sibalco Kycon KUSBVX-BS1N-xxx.pdf&lt;br&gt;
 <text x="0" y="1" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
 <text x="0" y="-1" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
 </package>
-<package name="R0805" urn="urn:adsk.eagle:footprint:26767761/3">
+<package name="R0805" urn="urn:adsk.eagle:footprint:26767761/2">
 <description>&lt;b&gt;Chip RESISTOR 0805 EIA (2012 Metric)&lt;/b&gt;&lt;br&gt;
-&lt;a href="https://ragm.cc/XgRQ3"&gt;PAC-Datasheet&lt;/a&gt;</description>
+&lt;a href="https://r.fipsi.me/XgRQ3"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <wire x1="-0.41" y1="0.635" x2="0.41" y2="0.635" width="0.2" layer="51"/>
 <wire x1="-0.41" y1="-0.635" x2="0.41" y2="-0.635" width="0.2" layer="51"/>
 <wire x1="-1.7" y1="1" x2="1.7" y2="1" width="0" layer="39"/>
@@ -2679,10 +3148,10 @@ Source: Sibalco Kycon KUSBVX-BS1N-xxx.pdf&lt;br&gt;
 <text x="0" y="1.2" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
 <text x="0" y="-1.2" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
 </package>
-<package name="0207/10" urn="urn:adsk.eagle:footprint:26767772/3">
+<package name="0207/10" urn="urn:adsk.eagle:footprint:26767772/2">
 <description>&lt;b&gt;RESISTOR&lt;/b&gt;&lt;p&gt;
 type 0207, grid 10 mm&lt;br&gt;
-&lt;a href="https://ragm.cc/comNI"&gt;PAC-Datasheet&lt;/a&gt;</description>
+&lt;a href="https://r.fipsi.me/comNI"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <wire x1="5.08" y1="0" x2="4.064" y2="0" width="0.6096" layer="51"/>
 <wire x1="-5.08" y1="0" x2="-4.064" y2="0" width="0.6096" layer="51"/>
 <wire x1="-3.175" y1="0.889" x2="-2.921" y2="1.143" width="0.1524" layer="21" curve="-90"/>
@@ -2712,56 +3181,303 @@ type 0207, grid 10 mm&lt;br&gt;
 <rectangle x1="3.175" y1="-0.3048" x2="4.0386" y2="0.3048" layer="21"/>
 <rectangle x1="-4.0386" y1="-0.3048" x2="-3.175" y2="0.3048" layer="21"/>
 </package>
+<package name="C0603" urn="urn:adsk.eagle:footprint:26767763/2">
+<description>&lt;b&gt;Chip CAPACITOR 0603 EIA (1608 Metric)&lt;/b&gt;&lt;br&gt;
+&lt;a href="https://r.fipsi.me/Xg8SP"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<wire x1="-1.7" y1="0.8" x2="1.7" y2="0.8" width="0" layer="39"/>
+<wire x1="1.7" y1="0.8" x2="1.7" y2="-0.8" width="0" layer="39"/>
+<wire x1="1.7" y1="-0.8" x2="-1.7" y2="-0.8" width="0" layer="39"/>
+<wire x1="-1.7" y1="-0.8" x2="-1.7" y2="0.8" width="0" layer="39"/>
+<wire x1="-0.35" y1="0.4" x2="0.35" y2="0.4" width="0.1016" layer="51"/>
+<wire x1="-0.35" y1="-0.4" x2="0.35" y2="-0.4" width="0.1016" layer="51"/>
+<wire x1="-0.1" y1="0.4" x2="0.1" y2="0.4" width="0.2" layer="21"/>
+<wire x1="-0.1" y1="-0.4" x2="0.1" y2="-0.4" width="0.2" layer="21"/>
+<smd name="1" x="-0.85" y="0" dx="1.1" dy="1" layer="1"/>
+<smd name="2" x="0.85" y="0" dx="1.1" dy="1" layer="1"/>
+<rectangle x1="-0.8382" y1="-0.4699" x2="-0.3381" y2="0.4801" layer="51"/>
+<rectangle x1="0.3302" y1="-0.4699" x2="0.8303" y2="0.4801" layer="51"/>
+<rectangle x1="-0.1999" y1="-0.3" x2="0.1999" y2="0.3" layer="35"/>
+<text x="0" y="1" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
+<text x="0" y="-1" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
+</package>
+<package name="C0805" urn="urn:adsk.eagle:footprint:26767765/2">
+<description>&lt;b&gt;Chip CAPACITOR 0805 EIA (2012 Metric)&lt;/b&gt;&lt;br&gt;
+&lt;a href="https://r.fipsi.me/1kjWY"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<wire x1="-1.8" y1="1.05" x2="1.8" y2="1.05" width="0" layer="39"/>
+<wire x1="1.8" y1="-1.05" x2="-1.8" y2="-1.05" width="0" layer="39"/>
+<wire x1="-1.8" y1="-1.05" x2="-1.8" y2="1.05" width="0" layer="39"/>
+<wire x1="-0.38" y1="0.65" x2="0.38" y2="0.65" width="0.1" layer="51"/>
+<wire x1="-0.35" y1="-0.65" x2="0.35" y2="-0.65" width="0.1" layer="51"/>
+<wire x1="1.8" y1="1.05" x2="1.8" y2="-1.05" width="0" layer="39"/>
+<wire x1="-0.1" y1="-0.65" x2="0.1" y2="-0.65" width="0.2" layer="21"/>
+<wire x1="-0.1" y1="0.65" x2="0.1" y2="0.65" width="0.2" layer="21"/>
+<smd name="1" x="-0.9" y="0" dx="1.2" dy="1.5" layer="1"/>
+<smd name="2" x="0.9" y="0" dx="1.2" dy="1.5" layer="1"/>
+<rectangle x1="-1.0922" y1="-0.7239" x2="-0.3421" y2="0.7262" layer="51"/>
+<rectangle x1="0.3556" y1="-0.7239" x2="1.1057" y2="0.7262" layer="51"/>
+<rectangle x1="-0.1001" y1="-0.4001" x2="0.1001" y2="0.4001" layer="35"/>
+<text x="0" y="1.2" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
+<text x="0" y="-1.2" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
+</package>
+<package name="E5-10" urn="urn:adsk.eagle:footprint:26767762/2">
+<description>&lt;b&gt;ELECTROLYTIC CAPACITOR&lt;/b&gt;&lt;p&gt;
+grid 5 mm, diameter 10 mm&lt;br&gt;
+&lt;a href="https://r.fipsi.me/PTgOv"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<wire x1="-1.143" y1="0" x2="-0.889" y2="0" width="0.1524" layer="21"/>
+<wire x1="-0.889" y1="0" x2="-0.889" y2="-1.143" width="0.1524" layer="21"/>
+<wire x1="-0.889" y1="-1.143" x2="-0.254" y2="-1.143" width="0.1524" layer="21"/>
+<wire x1="-0.254" y1="-1.143" x2="-0.254" y2="1.143" width="0.1524" layer="21"/>
+<wire x1="-0.254" y1="1.143" x2="-0.889" y2="1.143" width="0.1524" layer="21"/>
+<wire x1="-0.889" y1="1.143" x2="-0.889" y2="0" width="0.1524" layer="21"/>
+<wire x1="0.635" y1="0" x2="1.143" y2="0" width="0.1524" layer="21"/>
+<wire x1="-3.81" y1="1.651" x2="-3.81" y2="0.889" width="0.1524" layer="21"/>
+<wire x1="-3.429" y1="1.27" x2="-4.191" y2="1.27" width="0.1524" layer="21"/>
+<wire x1="1.143" y1="0" x2="1.651" y2="0" width="0.1524" layer="51"/>
+<wire x1="-1.651" y1="0" x2="-1.143" y2="0" width="0.1524" layer="51"/>
+<wire x1="0" y1="5.4" x2="0" y2="-5.4" width="0" layer="39" curve="-180"/>
+<wire x1="0" y1="-5.4" x2="0" y2="5.4" width="0" layer="39" curve="-180"/>
+<circle x="0" y="0" radius="5" width="0.15" layer="21"/>
+<pad name="+" x="-2.54" y="0" drill="1" diameter="2.54"/>
+<pad name="-" x="2.54" y="0" drill="1" diameter="2.54" shape="octagon"/>
+<text x="0" y="5.6" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
+<text x="0" y="-5.6" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
+<rectangle x1="0.254" y1="-1.143" x2="0.889" y2="1.143" layer="21"/>
+</package>
+<package name="E2,5-6,3" urn="urn:adsk.eagle:footprint:26767768/2">
+<description>&lt;b&gt;ELECTROLYTIC CAPACITOR&lt;/b&gt;&lt;p&gt;
+grid 2.54 mm, diameter 6.3 mm&lt;br&gt;
+&lt;a href="https://r.fipsi.me/ZOK6Z"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<wire x1="-2.032" y1="1.27" x2="-1.651" y2="1.27" width="0.1524" layer="21"/>
+<wire x1="-1.651" y1="0.889" x2="-1.651" y2="1.27" width="0.1524" layer="21"/>
+<wire x1="-1.651" y1="1.27" x2="-1.27" y2="1.27" width="0.1524" layer="21"/>
+<wire x1="-1.651" y1="1.27" x2="-1.651" y2="1.651" width="0.1524" layer="21"/>
+<wire x1="-1.651" y1="0" x2="-0.762" y2="0" width="0.1524" layer="51"/>
+<wire x1="-0.762" y1="0" x2="-0.762" y2="-1.27" width="0.1524" layer="51"/>
+<wire x1="-0.762" y1="-1.27" x2="-0.254" y2="-1.27" width="0.1524" layer="51"/>
+<wire x1="-0.254" y1="-1.27" x2="-0.254" y2="1.27" width="0.1524" layer="51"/>
+<wire x1="-0.254" y1="1.27" x2="-0.762" y2="1.27" width="0.1524" layer="51"/>
+<wire x1="-0.762" y1="1.27" x2="-0.762" y2="0" width="0.1524" layer="51"/>
+<wire x1="0.635" y1="0" x2="1.651" y2="0" width="0.1524" layer="51"/>
+<wire x1="-0.1" y1="3.6" x2="0.1" y2="-3.6" width="0" layer="39" curve="-180"/>
+<wire x1="0.1" y1="-3.6" x2="-0.1" y2="3.6" width="0" layer="39" curve="-180"/>
+<circle x="0" y="0" radius="3.15" width="0.15" layer="21"/>
+<pad name="-" x="1.27" y="0" drill="0.6" diameter="1.4" shape="octagon"/>
+<pad name="+" x="-1.27" y="0" drill="0.6" diameter="1.4"/>
+<text x="0" y="3.8" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
+<text x="0" y="-3.8" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
+<rectangle x1="0.254" y1="-1.27" x2="0.762" y2="1.27" layer="51"/>
+</package>
+<package name="E2-5" urn="urn:adsk.eagle:footprint:26767767/2">
+<description>&lt;b&gt;ELECTROLYTIC CAPACITOR&lt;/b&gt;&lt;p&gt;
+grid 2 mm, diameter 5 mm&lt;br&gt;
+&lt;a href="https://r.fipsi.me/QlnjQ"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<wire x1="-1.832" y1="1.27" x2="-1.451" y2="1.27" width="0.1524" layer="21"/>
+<wire x1="-1.451" y1="0.889" x2="-1.451" y2="1.27" width="0.1524" layer="21"/>
+<wire x1="-1.451" y1="1.27" x2="-1.07" y2="1.27" width="0.1524" layer="21"/>
+<wire x1="-1.451" y1="1.27" x2="-1.451" y2="1.651" width="0.1524" layer="21"/>
+<wire x1="-1.651" y1="0" x2="-0.762" y2="0" width="0.1524" layer="51"/>
+<wire x1="-0.762" y1="0" x2="-0.762" y2="-1.27" width="0.1524" layer="51"/>
+<wire x1="-0.762" y1="-1.27" x2="-0.254" y2="-1.27" width="0.1524" layer="51"/>
+<wire x1="-0.254" y1="-1.27" x2="-0.254" y2="1.27" width="0.1524" layer="51"/>
+<wire x1="-0.254" y1="1.27" x2="-0.762" y2="1.27" width="0.1524" layer="51"/>
+<wire x1="-0.762" y1="1.27" x2="-0.762" y2="0" width="0.1524" layer="51"/>
+<wire x1="0.635" y1="0" x2="1.651" y2="0" width="0.1524" layer="51"/>
+<wire x1="0" y1="2.9" x2="0" y2="-2.9" width="0" layer="39" curve="180"/>
+<wire x1="0" y1="-2.9" x2="0" y2="2.9" width="0" layer="39" curve="180"/>
+<circle x="0" y="0" radius="2.5" width="0.15" layer="21"/>
+<pad name="-" x="1" y="0" drill="0.6" diameter="1.4" shape="octagon"/>
+<pad name="+" x="-1" y="0" drill="0.6" diameter="1.4"/>
+<text x="0" y="3.1" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
+<text x="0" y="-3.1" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
+<rectangle x1="0.254" y1="-1.27" x2="0.762" y2="1.27" layer="51"/>
+</package>
+<package name="PANASONIC_D8" urn="urn:adsk.eagle:footprint:34883217/4">
+<description>&lt;b&gt;Panasonic Aluminium Electrolytic Capacitor VS-Serie Package D8&lt;/b&gt;&lt;br&gt;
+&lt;a href="https://r.fipsi.me/6wj1Q"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<wire x1="-3.25" y1="3.25" x2="1.55" y2="3.25" width="0.1016" layer="51"/>
+<wire x1="1.55" y1="3.25" x2="3.25" y2="1.55" width="0.1016" layer="51"/>
+<wire x1="3.25" y1="1.55" x2="3.25" y2="-1.55" width="0.1016" layer="51"/>
+<wire x1="3.25" y1="-1.55" x2="1.55" y2="-3.25" width="0.1016" layer="51"/>
+<wire x1="1.55" y1="-3.25" x2="-3.25" y2="-3.25" width="0.1016" layer="51"/>
+<wire x1="-3.25" y1="-3.25" x2="-3.25" y2="3.25" width="0.1016" layer="51"/>
+<wire x1="-3.25" y1="0.95" x2="-3.25" y2="3.25" width="0.1016" layer="21"/>
+<wire x1="-3.25" y1="3.25" x2="1.55" y2="3.25" width="0.1016" layer="21"/>
+<wire x1="1.55" y1="3.25" x2="3.25" y2="1.55" width="0.1016" layer="21"/>
+<wire x1="3.25" y1="1.55" x2="3.25" y2="0.95" width="0.1016" layer="21"/>
+<wire x1="3.25" y1="-0.95" x2="3.25" y2="-1.55" width="0.1016" layer="21"/>
+<wire x1="3.25" y1="-1.55" x2="1.55" y2="-3.25" width="0.1016" layer="21"/>
+<wire x1="1.55" y1="-3.25" x2="-3.25" y2="-3.25" width="0.1016" layer="21"/>
+<wire x1="-3.25" y1="-3.25" x2="-3.25" y2="-0.95" width="0.1016" layer="21"/>
+<wire x1="-2.95" y1="1.0008" x2="2.95" y2="1.0008" width="0.1016" layer="21" curve="-144.218434"/>
+<wire x1="-2.95" y1="-1.0008" x2="2.95" y2="-1.0008" width="0.1016" layer="21" curve="144.218434"/>
+<wire x1="-2.1" y1="2.25" x2="-2.1" y2="-2.2" width="0.1016" layer="51"/>
+<wire x1="-4.4" y1="1.1" x2="-3.6" y2="1.1" width="0" layer="39"/>
+<wire x1="-3.6" y1="1.1" x2="-3.6" y2="3.6" width="0" layer="39"/>
+<wire x1="-3.6" y1="3.6" x2="3.6" y2="3.6" width="0" layer="39"/>
+<wire x1="3.6" y1="3.6" x2="3.6" y2="1.1" width="0" layer="39"/>
+<wire x1="3.6" y1="1.1" x2="4.4" y2="1.1" width="0" layer="39"/>
+<wire x1="4.4" y1="1.1" x2="4.4" y2="-1.1" width="0" layer="39"/>
+<wire x1="4.4" y1="-1.1" x2="3.6" y2="-1.1" width="0" layer="39"/>
+<wire x1="3.6" y1="-1.1" x2="3.6" y2="-3.6" width="0" layer="39"/>
+<wire x1="3.6" y1="-3.6" x2="-3.6" y2="-3.6" width="0" layer="39"/>
+<wire x1="-3.6" y1="-3.6" x2="-3.6" y2="-1.1" width="0" layer="39"/>
+<wire x1="-3.6" y1="-1.1" x2="-4.4" y2="-1.1" width="0" layer="39"/>
+<wire x1="-4.4" y1="-1.1" x2="-4.4" y2="1.1" width="0" layer="39"/>
+<circle x="0" y="0" radius="3.1" width="0.1016" layer="51"/>
+<smd name="-" x="-2.5" y="0" dx="3.2" dy="1.6" layer="1"/>
+<smd name="+" x="2.5" y="0" dx="3.2" dy="1.6" layer="1"/>
+<text x="0" y="3.8" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
+<text x="0" y="-3.8" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
+<rectangle x1="-3.65" y1="-0.35" x2="-3.05" y2="0.35" layer="51"/>
+<rectangle x1="3.05" y1="-0.35" x2="3.65" y2="0.35" layer="51"/>
+<polygon width="0.1016" layer="51">
+<vertex x="-2.55" y="-1.65"/>
+<vertex x="-2.15" y="-2.15"/>
+<vertex x="-2.15" y="2.15"/>
+<vertex x="-2.150003125" y="2.15"/>
+<vertex x="-2.59999375" y="1.6"/>
+<vertex x="-2.9" y="0.90000625"/>
+<vertex x="-3.049996875" y="-0.000009375"/>
+<vertex x="-2.900003125" y="-0.949996875"/>
+</polygon>
+</package>
+<package name="PANASONIC_C" urn="urn:adsk.eagle:footprint:34692640/3">
+<description>&lt;b&gt;Panasonic Aluminium Electrolytic Capacitor VS-Serie Package C&lt;/b&gt;&lt;br&gt;
+&lt;a href="https://r.fipsi.me/bFR5D"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<wire x1="-2.6" y1="2.6" x2="1.25" y2="2.6" width="0.1016" layer="51"/>
+<wire x1="1.25" y1="2.6" x2="2.6" y2="1.25" width="0.1016" layer="51"/>
+<wire x1="2.6" y1="1.25" x2="2.6" y2="-1.25" width="0.1016" layer="51"/>
+<wire x1="2.6" y1="-1.25" x2="1.25" y2="-2.6" width="0.1016" layer="51"/>
+<wire x1="1.25" y1="-2.6" x2="-2.6" y2="-2.6" width="0.1016" layer="51"/>
+<wire x1="-2.6" y1="-2.6" x2="-2.6" y2="2.6" width="0.1016" layer="51"/>
+<wire x1="-2.6" y1="0.95" x2="-2.6" y2="2.6" width="0.1016" layer="21"/>
+<wire x1="-2.6" y1="2.6" x2="1.25" y2="2.6" width="0.1016" layer="21"/>
+<wire x1="1.25" y1="2.6" x2="2.6" y2="1.25" width="0.1016" layer="21"/>
+<wire x1="2.6" y1="1.25" x2="2.6" y2="0.95" width="0.1016" layer="21"/>
+<wire x1="2.6" y1="-0.95" x2="2.6" y2="-1.25" width="0.1016" layer="21"/>
+<wire x1="2.6" y1="-1.25" x2="1.25" y2="-2.6" width="0.1016" layer="21"/>
+<wire x1="1.25" y1="-2.6" x2="-2.6" y2="-2.6" width="0.1016" layer="21"/>
+<wire x1="-2.6" y1="-2.6" x2="-2.6" y2="-0.95" width="0.1016" layer="21"/>
+<wire x1="-2.3" y1="0.9008" x2="2.3" y2="0.9008" width="0.1016" layer="21" curve="-139.38667"/>
+<wire x1="-2.3" y1="-0.9008" x2="2.3" y2="-0.9008" width="0.1016" layer="21" curve="139.38667"/>
+<wire x1="-1.55" y1="1.85" x2="-1.55" y2="-1.85" width="0.1016" layer="51"/>
+<wire x1="-3.9" y1="1.1" x2="-3" y2="1.1" width="0" layer="39"/>
+<wire x1="-3" y1="1.1" x2="-3" y2="3" width="0" layer="39"/>
+<wire x1="-3" y1="3" x2="3" y2="3" width="0" layer="39"/>
+<wire x1="3" y1="3" x2="3" y2="1.1" width="0" layer="39"/>
+<wire x1="3" y1="1.1" x2="3.9" y2="1.1" width="0" layer="39"/>
+<wire x1="3.9" y1="1.1" x2="3.9" y2="-1.1" width="0" layer="39"/>
+<wire x1="3.9" y1="-1.1" x2="3" y2="-1.1" width="0" layer="39"/>
+<wire x1="3" y1="-1.1" x2="3" y2="-3" width="0" layer="39"/>
+<wire x1="3" y1="-3" x2="-3" y2="-3" width="0" layer="39"/>
+<wire x1="-3" y1="-3" x2="-3" y2="-1.1" width="0" layer="39"/>
+<wire x1="-3" y1="-1.1" x2="-3.9" y2="-1.1" width="0" layer="39"/>
+<wire x1="-3.9" y1="-1.1" x2="-3.9" y2="1.1" width="0" layer="39"/>
+<circle x="0" y="0" radius="2.45" width="0.1016" layer="51"/>
+<smd name="-" x="-2.15" y="0" dx="2.8" dy="1.6" layer="1"/>
+<smd name="+" x="2.15" y="0" dx="2.8" dy="1.6" layer="1"/>
+<text x="0" y="3.2" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
+<text x="0" y="-3.2" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
+<rectangle x1="-2.95" y1="-0.35" x2="-2.4" y2="0.35" layer="51"/>
+<rectangle x1="2.4" y1="-0.35" x2="2.95" y2="0.35" layer="51"/>
+<polygon width="0.1016" layer="51">
+<vertex x="-2.25" y="-0.75"/>
+<vertex x="-1.950003125" y="-1.349996875"/>
+<vertex x="-1.6" y="-1.8"/>
+<vertex x="-1.6" y="1.8"/>
+<vertex x="-2" y="1.349996875"/>
+<vertex x="-2.25000625" y="0.74998125"/>
+<vertex x="-2.449996875" y="0.05"/>
+</polygon>
+</package>
 </packages>
 <packages3d>
-<package3d name="C0603" urn="urn:adsk.eagle:package:26767782/4" type="model">
-<description>&lt;b&gt;Chip CAPACITOR 0603 EIA (1608 Metric)&lt;/b&gt;&lt;br&gt;
-&lt;a href="https://ragm.cc/Xg8SP"&gt;PAC-Datasheet&lt;/a&gt;</description>
-<packageinstances>
-<packageinstance name="C0603"/>
-</packageinstances>
-</package3d>
-<package3d name="C1206" urn="urn:adsk.eagle:package:26767789/4" type="model">
+<package3d name="C1206" urn="urn:adsk.eagle:package:26767789/3" type="model">
 <description>&lt;b&gt;Chip CAPACITOR 1206 EIA (3216 Metric)&lt;/b&gt;&lt;br&gt;
-&lt;a href="https://ragm.cc/1aljj"&gt;PAC-Datasheet&lt;/a&gt;</description>
+&lt;a href="https://r.fipsi.me/1aljj"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <packageinstances>
 <packageinstance name="C1206"/>
 </packageinstances>
 </package3d>
-<package3d name="C0805" urn="urn:adsk.eagle:package:26767784/4" type="model">
-<description>&lt;b&gt;Chip CAPACITOR 0805 EIA (2012 Metric)&lt;/b&gt;&lt;br&gt;
-&lt;a href="https://ragm.cc/1kjWY"&gt;PAC-Datasheet&lt;/a&gt;</description>
-<packageinstances>
-<packageinstance name="C0805"/>
-</packageinstances>
-</package3d>
-<package3d name="R1206" urn="urn:adsk.eagle:package:26767783/4" type="model">
+<package3d name="R1206" urn="urn:adsk.eagle:package:26767783/3" type="model">
 <description>&lt;b&gt;Chip RESISTOR 1206 EIA (3216 Metric)&lt;/b&gt;&lt;br&gt;
-&lt;a href="https://ragm.cc/y54Ej"&gt;PAC-Datasheet&lt;/a&gt;</description>
+&lt;a href="https://r.fipsi.me/y54Ej"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <packageinstances>
 <packageinstance name="R1206"/>
 </packageinstances>
 </package3d>
-<package3d name="R0603" urn="urn:adsk.eagle:package:26767774/4" type="model">
+<package3d name="R0603" urn="urn:adsk.eagle:package:26767774/3" type="model">
 <description>&lt;b&gt;Chip RESISTOR 0603 EIA (1608 Metric)&lt;/b&gt;&lt;br&gt;
-&lt;a href="https://ragm.cc/68V8Q"&gt;PAC-Datasheet&lt;/a&gt;</description>
+&lt;a href="https://r.fipsi.me/68V8Q"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <packageinstances>
 <packageinstance name="R0603"/>
 </packageinstances>
 </package3d>
-<package3d name="R0805" urn="urn:adsk.eagle:package:26767780/4" type="model">
+<package3d name="R0805" urn="urn:adsk.eagle:package:26767780/3" type="model">
 <description>&lt;b&gt;Chip RESISTOR 0805 EIA (2012 Metric)&lt;/b&gt;&lt;br&gt;
-&lt;a href="https://ragm.cc/XgRQ3"&gt;PAC-Datasheet&lt;/a&gt;</description>
+&lt;a href="https://r.fipsi.me/XgRQ3"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <packageinstances>
 <packageinstance name="R0805"/>
 </packageinstances>
 </package3d>
-<package3d name="0207/10" urn="urn:adsk.eagle:package:26767791/4" type="model">
+<package3d name="0207/10" urn="urn:adsk.eagle:package:26767791/3" type="model">
 <description>&lt;b&gt;RESISTOR&lt;/b&gt;&lt;p&gt;
 type 0207, grid 10 mm&lt;br&gt;
-&lt;a href="https://ragm.cc/comNI"&gt;PAC-Datasheet&lt;/a&gt;</description>
+&lt;a href="https://r.fipsi.me/comNI"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <packageinstances>
 <packageinstance name="0207/10"/>
+</packageinstances>
+</package3d>
+<package3d name="C0603" urn="urn:adsk.eagle:package:26767782/3" type="model">
+<description>&lt;b&gt;Chip CAPACITOR 0603 EIA (1608 Metric)&lt;/b&gt;&lt;br&gt;
+&lt;a href="https://r.fipsi.me/Xg8SP"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="C0603"/>
+</packageinstances>
+</package3d>
+<package3d name="C0805" urn="urn:adsk.eagle:package:26767784/3" type="model">
+<description>&lt;b&gt;Chip CAPACITOR 0805 EIA (2012 Metric)&lt;/b&gt;&lt;br&gt;
+&lt;a href="https://r.fipsi.me/1kjWY"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="C0805"/>
+</packageinstances>
+</package3d>
+<package3d name="E5-10" urn="urn:adsk.eagle:package:26767781/3" type="model">
+<description>&lt;b&gt;ELECTROLYTIC CAPACITOR&lt;/b&gt;&lt;p&gt;
+grid 5 mm, diameter 10 mm&lt;br&gt;
+&lt;a href="https://r.fipsi.me/PTgOv"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="E5-10"/>
+</packageinstances>
+</package3d>
+<package3d name="E2,5-6,3" urn="urn:adsk.eagle:package:26767787/4" type="model">
+<description>&lt;b&gt;ELECTROLYTIC CAPACITOR&lt;/b&gt;&lt;p&gt;
+grid 2.54 mm, diameter 6.3 mm&lt;br&gt;
+&lt;a href="https://r.fipsi.me/ZOK6Z"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="E2,5-6,3"/>
+</packageinstances>
+</package3d>
+<package3d name="E2-5" urn="urn:adsk.eagle:package:26767786/4" type="model">
+<description>&lt;b&gt;ELECTROLYTIC CAPACITOR&lt;/b&gt;&lt;p&gt;
+grid 2 mm, diameter 5 mm&lt;br&gt;
+&lt;a href="https://r.fipsi.me/QlnjQ"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="E2-5"/>
+</packageinstances>
+</package3d>
+<package3d name="PANASONIC_D8" urn="urn:adsk.eagle:package:34883218/4" type="model">
+<description>&lt;b&gt;Panasonic Aluminium Electrolytic Capacitor VS-Serie Package D8&lt;/b&gt;&lt;br&gt;
+&lt;a href="https://r.fipsi.me/6wj1Q"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="PANASONIC_D8"/>
+</packageinstances>
+</package3d>
+<package3d name="PANASONIC_C" urn="urn:adsk.eagle:package:34692646/3" type="model">
+<description>&lt;b&gt;Panasonic Aluminium Electrolytic Capacitor VS-Serie Package C&lt;/b&gt;&lt;br&gt;
+&lt;a href="https://r.fipsi.me/bFR5D"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="PANASONIC_C"/>
 </packageinstances>
 </package3d>
 </packages3d>
@@ -2786,11 +3502,25 @@ type 0207, grid 10 mm&lt;br&gt;
 <pin name="2" x="5.08" y="0" visible="off" length="short" direction="pas" swaplevel="1" rot="R180"/>
 <pin name="1" x="-5.08" y="0" visible="off" length="short" direction="pas" swaplevel="1"/>
 </symbol>
+<symbol name="CPOL">
+<wire x1="-1.905" y1="0.381" x2="1.905" y2="0.381" width="0.254" layer="94"/>
+<wire x1="1.905" y1="0.381" x2="1.905" y2="1.27" width="0.254" layer="94"/>
+<wire x1="-1.905" y1="1.27" x2="-1.905" y2="0.381" width="0.254" layer="94"/>
+<wire x1="-1.905" y1="1.27" x2="1.905" y2="1.27" width="0.254" layer="94"/>
+<text x="-0.5842" y="1.6764" size="1.27" layer="94" rot="R90">+</text>
+<rectangle x1="-2.032" y1="-1.27" x2="2.032" y2="-0.381" layer="94"/>
+<pin name="-" x="0" y="-5.08" visible="off" length="short" direction="pas" rot="R90"/>
+<pin name="+" x="0" y="5.08" visible="off" length="short" direction="pas" rot="R270"/>
+<wire x1="0" y1="2.54" x2="0" y2="1.27" width="0.1524" layer="94"/>
+<wire x1="0" y1="-2.54" x2="0" y2="-0.762" width="0.1524" layer="94"/>
+<text x="1.524" y="2.413" size="1.778" layer="95">&gt;NAME</text>
+<text x="1.524" y="-2.413" size="1.778" layer="96" align="top-left">&gt;VALUE</text>
+</symbol>
 </symbols>
 <devicesets>
 <deviceset name="C-EU_*-?" prefix="C">
 <description>&lt;B&gt;CAPACITOR&lt;/B&gt;, European symbol
-&lt;p&gt;&lt;a href="https://ragm.cc/bi0DA"&gt;Datasheets&lt;/a&gt;&lt;/p&gt;</description>
+&lt;p&gt;&lt;a href="https://r.fipsi.me/bi0DA"&gt;Datasheets&lt;/a&gt;&lt;/p&gt;</description>
 <gates>
 <gate name="G$1" symbol="C-EU" x="0" y="0"/>
 </gates>
@@ -2801,71 +3531,32 @@ type 0207, grid 10 mm&lt;br&gt;
 <connect gate="G$1" pin="2" pad="2"/>
 </connects>
 <package3dinstances>
-<package3dinstance package3d_urn="urn:adsk.eagle:package:26767782/4"/>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26767782/3"/>
 </package3dinstances>
 <technologies>
 <technology name="100N">
-<attribute name="DATASHEET" value="https://ragm.cc/bi0DA" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/bi0DA" constant="no"/>
 <attribute name="OC_CONRAD" value="445544 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="432210" constant="no"/>
 <attribute name="OC_MOUSER" value="603-CC603KRX7R7BB104" constant="no"/>
 <attribute name="OC_REICHELT" value="X7R-G0603 100N" constant="no"/>
-<attribute name="SPICEPREFIX" value="C" constant="no"/>
 <attribute name="VALUE" value="100n" constant="no"/>
 </technology>
-<technology name="10N">
-<attribute name="DATASHEET" value="https://ragm.cc/bi0DA" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="80-C0603C103J5RAUTO" constant="no"/>
-<attribute name="OC_REICHELT" value="GRM1885C1H103J" constant="no"/>
-<attribute name="SPICEPREFIX" value="C" constant="no"/>
-<attribute name="VALUE" value="10n" constant="no"/>
-</technology>
 <technology name="15N">
-<attribute name="DATASHEET" value="https://ragm.cc/bi0DA" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/bi0DA" constant="no"/>
 <attribute name="OC_CONRAD" value="1420384 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="1414618" constant="no"/>
 <attribute name="OC_MOUSER" value="80-C0603C153K5RACTM" constant="no"/>
 <attribute name="OC_REICHELT" value="KEM X7R0603 15N" constant="no"/>
-<attribute name="SPICEPREFIX" value="C" constant="no"/>
 <attribute name="VALUE" value="15n" constant="no"/>
 </technology>
 <technology name="1N">
-<attribute name="DATASHEET" value="https://ragm.cc/bi0DA" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/bi0DA" constant="no"/>
 <attribute name="OC_CONRAD" value="457853 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="722170" constant="no"/>
 <attribute name="OC_MOUSER" value="603-CC603KRX7R9BB102" constant="no"/>
 <attribute name="OC_REICHELT" value="X7R-G0603 1,0N" constant="no"/>
-<attribute name="SPICEPREFIX" value="C" constant="no"/>
 <attribute name="VALUE" value="1n" constant="no"/>
-</technology>
-<technology name="1U">
-<attribute name="DATASHEET" value="https://ragm.cc/bi0DA" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="" constant="no"/>
-<attribute name="OC_REICHELT" value="X7R-G0603 1,0/16" constant="no"/>
-<attribute name="SPICEPREFIX" value="C" constant="no"/>
-<attribute name="VALUE" value="1µ" constant="no"/>
-</technology>
-<technology name="2U2">
-<attribute name="DATASHEET" value="https://ragm.cc/bi0DA" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="81-GRM188Z71C225KE3J" constant="no"/>
-<attribute name="OC_REICHELT" value="GRM188Z71C225K" constant="no"/>
-<attribute name="SPICEPREFIX" value="C" constant="no"/>
-<attribute name="VALUE" value="2µ2" constant="no"/>
-</technology>
-<technology name="4U7">
-<attribute name="DATASHEET" value="https://ragm.cc/bi0DA" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="81-GRM188Z71C475KE1D" constant="no"/>
-<attribute name="OC_REICHELT" value="GRM188Z71C475K" constant="no"/>
-<attribute name="SPICEPREFIX" value="C" constant="no"/>
-<attribute name="VALUE" value="4µ7" constant="no"/>
 </technology>
 </technologies>
 </device>
@@ -2875,71 +3566,32 @@ type 0207, grid 10 mm&lt;br&gt;
 <connect gate="G$1" pin="2" pad="2"/>
 </connects>
 <package3dinstances>
-<package3dinstance package3d_urn="urn:adsk.eagle:package:26767789/4"/>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26767789/3"/>
 </package3dinstances>
 <technologies>
 <technology name="100N">
-<attribute name="DATASHEET" value="https://ragm.cc/bi0DA" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/bi0DA" constant="no"/>
 <attribute name="OC_CONRAD" value="445273 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="718646" constant="no"/>
 <attribute name="OC_MOUSER" value="603-CC206KRX7R9BB104" constant="no"/>
 <attribute name="OC_REICHELT" value="X7R-G1206 100N" constant="no"/>
-<attribute name="SPICEPREFIX" value="C" constant="no"/>
 <attribute name="VALUE" value="100n" constant="no"/>
 </technology>
 <technology name="15N">
-<attribute name="DATASHEET" value="https://ragm.cc/bi0DA" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/bi0DA" constant="no"/>
 <attribute name="OC_CONRAD" value="445409 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="1759352" constant="no"/>
 <attribute name="OC_MOUSER" value="603-CC126KRX7R9BB153" constant="no"/>
 <attribute name="OC_REICHELT" value="X7R-G1206 15N" constant="no"/>
-<attribute name="SPICEPREFIX" value="C" constant="no"/>
 <attribute name="VALUE" value="15n" constant="no"/>
 </technology>
 <technology name="1N">
-<attribute name="DATASHEET" value="https://ragm.cc/bi0DA" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/bi0DA" constant="no"/>
 <attribute name="OC_CONRAD" value="445423 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="1779513" constant="no"/>
 <attribute name="OC_MOUSER" value="603-CC206KKX7RDBB102" constant="no"/>
 <attribute name="OC_REICHELT" value="KEM X7R1206 1,0N " constant="no"/>
-<attribute name="SPICEPREFIX" value="C" constant="no"/>
 <attribute name="VALUE" value="1n" constant="no"/>
-</technology>
-<technology name="1U">
-<attribute name="DATASHEET" value="https://ragm.cc/bi0DA" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="" constant="no"/>
-<attribute name="OC_REICHELT" value="KEM X7R1206 1,0U" constant="no"/>
-<attribute name="SPICEPREFIX" value="C" constant="no"/>
-<attribute name="VALUE" value="1µ" constant="no"/>
-</technology>
-<technology name="22U-25V">
-<attribute name="DATASHEET" value="https://ragm.cc/bi0DA" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="187-CL31A226KAHNNNE" constant="no"/>
-<attribute name="OC_REICHELT" value="" constant="no"/>
-<attribute name="SPICEPREFIX" value="C" constant="no"/>
-<attribute name="VALUE" value="22µ/25V" constant="no"/>
-</technology>
-<technology name="2U2">
-<attribute name="DATASHEET" value="https://ragm.cc/bi0DA" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="187-CL31B225KOHNNNE" constant="no"/>
-<attribute name="OC_REICHELT" value="C1206C225K4RAC7800" constant="no"/>
-<attribute name="SPICEPREFIX" value="C" constant="no"/>
-<attribute name="VALUE" value="2µ2" constant="no"/>
-</technology>
-<technology name="4U7">
-<attribute name="DATASHEET" value="https://ragm.cc/bi0DA" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="187-CL31B475KAHNNNE" constant="no"/>
-<attribute name="OC_REICHELT" value="GRM31CR71H475K" constant="no"/>
-<attribute name="SPICEPREFIX" value="C" constant="no"/>
-<attribute name="VALUE" value="4µ7" constant="no"/>
 </technology>
 </technologies>
 </device>
@@ -2949,49 +3601,40 @@ type 0207, grid 10 mm&lt;br&gt;
 <connect gate="G$1" pin="2" pad="2"/>
 </connects>
 <package3dinstances>
-<package3dinstance package3d_urn="urn:adsk.eagle:package:26767784/4"/>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26767784/3"/>
 </package3dinstances>
 <technologies>
 <technology name="100N">
-<attribute name="DATASHEET" value="https://ragm.cc/bi0DA" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/bi0DA" constant="no"/>
 <attribute name="OC_CONRAD" value="445210 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="3019949" constant="no"/>
 <attribute name="OC_MOUSER" value="603-CC805KRX7R9BB104" constant="no"/>
 <attribute name="OC_REICHELT" value="X7R-G0805 100N" constant="no"/>
-<attribute name="SPICEPREFIX" value="C" constant="no"/>
 <attribute name="VALUE" value="100n" constant="no"/>
 </technology>
 <technology name="15N">
-<attribute name="DATASHEET" value="https://ragm.cc/bi0DA" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/bi0DA" constant="no"/>
 <attribute name="OC_CONRAD" value="445350 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="718658" constant="no"/>
 <attribute name="OC_MOUSER" value="603-CC805KRX7R9BB153" constant="no"/>
 <attribute name="OC_REICHELT" value="X7R-G0805 15N" constant="no"/>
-<attribute name="SPICEPREFIX" value="C" constant="no"/>
 <attribute name="VALUE" value="15n" constant="no"/>
 </technology>
 <technology name="1N">
-<attribute name="DATASHEET" value="https://ragm.cc/bi0DA" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/bi0DA" constant="no"/>
 <attribute name="OC_CONRAD" value="445270 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="3019871" constant="no"/>
 <attribute name="OC_MOUSER" value="603-CC805KRX7R9BB102" constant="no"/>
 <attribute name="OC_REICHELT" value="KEM X7R0805 1,0N" constant="no"/>
-<attribute name="SPICEPREFIX" value="C" constant="no"/>
 <attribute name="VALUE" value="1n" constant="no"/>
 </technology>
 </technologies>
 </device>
 </devices>
-<spice>
-<pinmapping spiceprefix="C">
-<pinmap gate="G$1" pin="1" pinorder="1"/>
-<pinmap gate="G$1" pin="2" pinorder="2"/>
-</pinmapping>
-</spice>
 </deviceset>
 <deviceset name="R-EU_*-?" prefix="R">
 <description>&lt;B&gt;RESISTOR&lt;/B&gt;, European symbol
-&lt;p&gt;&lt;a href="https://ragm.cc/ogWDb"&gt;Datasheets&lt;/a&gt;&lt;/p&gt;</description>
+&lt;p&gt;&lt;a href="https://r.fipsi.me/ogWDb"&gt;Datasheets&lt;/a&gt;&lt;/p&gt;</description>
 <gates>
 <gate name="G$1" symbol="R-EU" x="0" y="0"/>
 </gates>
@@ -3002,19 +3645,11 @@ type 0207, grid 10 mm&lt;br&gt;
 <connect gate="G$1" pin="2" pad="2"/>
 </connects>
 <package3dinstances>
-<package3dinstance package3d_urn="urn:adsk.eagle:package:26767774/4"/>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26767774/3"/>
 </package3dinstances>
 <technologies>
-<technology name="100">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="603-RC0603FR-07100RP" constant="no"/>
-<attribute name="OC_REICHELT" value="SMD-0603 100" constant="no"/>
-<attribute name="VALUE" value="100" constant="no"/>
-</technology>
 <technology name="100K">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_CONRAD" value="1585286 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="9233628" constant="no"/>
 <attribute name="OC_MOUSER" value="603-RC0603JR-07100KL" constant="no"/>
@@ -3022,7 +3657,7 @@ type 0207, grid 10 mm&lt;br&gt;
 <attribute name="VALUE" value="100k" constant="no"/>
 </technology>
 <technology name="10K">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_CONRAD" value="1585269 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="2693884" constant="no"/>
 <attribute name="OC_MOUSER" value="603-RC0603JR-0710KL" constant="no"/>
@@ -3030,7 +3665,7 @@ type 0207, grid 10 mm&lt;br&gt;
 <attribute name="VALUE" value="10k" constant="no"/>
 </technology>
 <technology name="180">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_CONRAD" value="1585245 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="9233288" constant="no"/>
 <attribute name="OC_MOUSER" value="603-RC0603JR-07180RL" constant="no"/>
@@ -3038,7 +3673,7 @@ type 0207, grid 10 mm&lt;br&gt;
 <attribute name="VALUE" value="180" constant="no"/>
 </technology>
 <technology name="1K">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_CONRAD" value="1585255 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="9233385" constant="no"/>
 <attribute name="OC_MOUSER" value="603-RC0603JR-071KL " constant="no"/>
@@ -3046,23 +3681,15 @@ type 0207, grid 10 mm&lt;br&gt;
 <attribute name="VALUE" value="1k" constant="no"/>
 </technology>
 <technology name="220">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_CONRAD" value="1585246 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="" constant="no"/>
 <attribute name="OC_MOUSER" value="RC0603JR-07220RL" constant="no"/>
 <attribute name="OC_REICHELT" value="SMD-0603 220" constant="no"/>
 <attribute name="VALUE" value="220" constant="no"/>
 </technology>
-<technology name="22K">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="603-RC0603JR-0722KL" constant="no"/>
-<attribute name="OC_REICHELT" value="SMD-0603 22K" constant="no"/>
-<attribute name="VALUE" value="22k" constant="no"/>
-</technology>
 <technology name="2K2">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_CONRAD" value="1583726 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="" constant="no"/>
 <attribute name="OC_MOUSER" value="603-RC0603JR-072K2L" constant="no"/>
@@ -3070,7 +3697,7 @@ type 0207, grid 10 mm&lt;br&gt;
 <attribute name="VALUE" value="2k2" constant="no"/>
 </technology>
 <technology name="330">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_CONRAD" value="1585249 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="" constant="no"/>
 <attribute name="OC_MOUSER" value="RC0603JR-07330RL" constant="no"/>
@@ -3078,23 +3705,15 @@ type 0207, grid 10 mm&lt;br&gt;
 <attribute name="VALUE" value="330" constant="no"/>
 </technology>
 <technology name="33K">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_CONRAD" value="1585277 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="1840591" constant="no"/>
 <attribute name="OC_MOUSER" value="603-RC0603JR-0733KL " constant="no"/>
 <attribute name="OC_REICHELT" value="SMD-0603 33K" constant="no"/>
 <attribute name="VALUE" value="33k" constant="no"/>
 </technology>
-<technology name="3K3">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="603-RC0603JR-073K3L" constant="no"/>
-<attribute name="OC_REICHELT" value="SMD-0603 3,3K" constant="no"/>
-<attribute name="VALUE" value="3k3" constant="no"/>
-</technology>
 <technology name="470">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_CONRAD" value="1584466 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="9233334" constant="no"/>
 <attribute name="OC_MOUSER" value="603-RC0603JR-07470RL" constant="no"/>
@@ -3102,44 +3721,12 @@ type 0207, grid 10 mm&lt;br&gt;
 <attribute name="VALUE" value="470" constant="no"/>
 </technology>
 <technology name="4K7">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_CONRAD" value="1585263 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="9233466" constant="no"/>
 <attribute name="OC_MOUSER" value="603-RC0603JR-074K7L" constant="no"/>
 <attribute name="OC_REICHELT" value="SMD-0603 4,7K" constant="no"/>
 <attribute name="VALUE" value="4k7" constant="no"/>
-</technology>
-<technology name="56">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
-<attribute name="OC_CONRAD" value="1585532 - 62" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="603-RC0603JR-0756RL" constant="no"/>
-<attribute name="OC_REICHELT" value="SMD-0603 56" constant="no"/>
-<attribute name="VALUE" value="56" constant="no"/>
-</technology>
-<technology name="5K1">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
-<attribute name="OC_CONRAD" value="1584279 - 62" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="603-RC0603JR-105K1L" constant="no"/>
-<attribute name="OC_REICHELT" value="VIS CRCW06035K1" constant="no"/>
-<attribute name="VALUE" value="5k1" constant="no"/>
-</technology>
-<technology name="6K8">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="603-RC0603JR-076K8L" constant="no"/>
-<attribute name="OC_REICHELT" value="SMD-0603 6,8K" constant="no"/>
-<attribute name="VALUE" value="6k8" constant="no"/>
-</technology>
-<technology name="82K">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="603-RC0603JR-0782KL" constant="no"/>
-<attribute name="OC_REICHELT" value="SMD-0603 82K" constant="no"/>
-<attribute name="VALUE" value="82k" constant="no"/>
 </technology>
 </technologies>
 </device>
@@ -3149,19 +3736,11 @@ type 0207, grid 10 mm&lt;br&gt;
 <connect gate="G$1" pin="2" pad="2"/>
 </connects>
 <package3dinstances>
-<package3dinstance package3d_urn="urn:adsk.eagle:package:26767780/4"/>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26767780/3"/>
 </package3dinstances>
 <technologies>
-<technology name="100">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="603-RC0805FR-10100RL" constant="no"/>
-<attribute name="OC_REICHELT" value="SMD-0805 100" constant="no"/>
-<attribute name="VALUE" value="100" constant="no"/>
-</technology>
 <technology name="100K">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_CONRAD" value="1585341 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="9234250" constant="no"/>
 <attribute name="OC_MOUSER" value="603-RC0805JR-07100KL" constant="no"/>
@@ -3169,7 +3748,7 @@ type 0207, grid 10 mm&lt;br&gt;
 <attribute name="VALUE" value="100k" constant="no"/>
 </technology>
 <technology name="10K">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_CONRAD" value="1585328 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="9234136" constant="no"/>
 <attribute name="OC_MOUSER" value="603-RC0805JR-0710KL " constant="no"/>
@@ -3177,7 +3756,7 @@ type 0207, grid 10 mm&lt;br&gt;
 <attribute name="VALUE" value="10k" constant="no"/>
 </technology>
 <technology name="180">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_CONRAD" value="1585308 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="9233911" constant="no"/>
 <attribute name="OC_MOUSER" value="603-RC0805JR-07180RL" constant="no"/>
@@ -3185,7 +3764,7 @@ type 0207, grid 10 mm&lt;br&gt;
 <attribute name="VALUE" value="180" constant="no"/>
 </technology>
 <technology name="1K">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_CONRAD" value="1585317 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="9234004" constant="no"/>
 <attribute name="OC_MOUSER" value="603-RC0805JR-071KL " constant="no"/>
@@ -3193,23 +3772,15 @@ type 0207, grid 10 mm&lt;br&gt;
 <attribute name="VALUE" value="1k" constant="no"/>
 </technology>
 <technology name="220">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_CONRAD" value="1584486 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="" constant="no"/>
 <attribute name="OC_MOUSER" value="RC0805JR-07220RL" constant="no"/>
 <attribute name="OC_REICHELT" value="SMD-0805 220" constant="no"/>
 <attribute name="VALUE" value="220" constant="no"/>
 </technology>
-<technology name="22K">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="603-RC0805JR-0722KL" constant="no"/>
-<attribute name="OC_REICHELT" value="SMD-0805 22,0K" constant="no"/>
-<attribute name="VALUE" value="22k" constant="no"/>
-</technology>
 <technology name="2K2">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_CONRAD" value="1584491 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="" constant="no"/>
 <attribute name="OC_MOUSER" value="RC0805JR-072K2L" constant="no"/>
@@ -3217,31 +3788,15 @@ type 0207, grid 10 mm&lt;br&gt;
 <attribute name="VALUE" value="2k2" constant="no"/>
 </technology>
 <technology name="330">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_CONRAD" value="1584487 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="" constant="no"/>
 <attribute name="OC_MOUSER" value="RC0805JR-07330RL" constant="no"/>
 <attribute name="OC_REICHELT" value="SMD-0805 330" constant="no"/>
 <attribute name="VALUE" value="330" constant="no"/>
 </technology>
-<technology name="33K">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="603-RC0805JR-0733KL" constant="no"/>
-<attribute name="OC_REICHELT" value="SMD-0805 33,0K" constant="no"/>
-<attribute name="VALUE" value="33k" constant="no"/>
-</technology>
-<technology name="3K3">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="603-RC0805JR-073K3L" constant="no"/>
-<attribute name="OC_REICHELT" value="SMD-0805 3,30K" constant="no"/>
-<attribute name="VALUE" value="3k3" constant="no"/>
-</technology>
 <technology name="470">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_CONRAD" value="1585314 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="9233962" constant="no"/>
 <attribute name="OC_MOUSER" value="603-RC0805JR-07470RL" constant="no"/>
@@ -3249,44 +3804,12 @@ type 0207, grid 10 mm&lt;br&gt;
 <attribute name="VALUE" value="470" constant="no"/>
 </technology>
 <technology name="4K7">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_CONRAD" value="1585322 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="9234098" constant="no"/>
 <attribute name="OC_MOUSER" value="603-RC0805JR-074K7L " constant="no"/>
 <attribute name="OC_REICHELT" value="SMD-0805 4,7K" constant="no"/>
 <attribute name="VALUE" value="4k7" constant="no"/>
-</technology>
-<technology name="56">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
-<attribute name="OC_CONRAD" value="1585843 - 62" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="603-RC0805JR-075K1L" constant="no"/>
-<attribute name="OC_REICHELT" value="SMD-0805 56,0" constant="no"/>
-<attribute name="VALUE" value="56" constant="no"/>
-</technology>
-<technology name="5K1">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
-<attribute name="OC_CONRAD" value="1585323 - 62" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="603-RC0805FR-7W5K1L" constant="no"/>
-<attribute name="OC_REICHELT" value="SPR-0805 5,10K" constant="no"/>
-<attribute name="VALUE" value="5k1" constant="no"/>
-</technology>
-<technology name="6K8">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="603-RC0805JR-076K8L" constant="no"/>
-<attribute name="OC_REICHELT" value="SMD-0805 6,80K" constant="no"/>
-<attribute name="VALUE" value="6k8" constant="no"/>
-</technology>
-<technology name="82K">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="603-RC0805JR-0782KL" constant="no"/>
-<attribute name="OC_REICHELT" value="SMD-0805 82,0K" constant="no"/>
-<attribute name="VALUE" value="82k" constant="no"/>
 </technology>
 </technologies>
 </device>
@@ -3296,19 +3819,11 @@ type 0207, grid 10 mm&lt;br&gt;
 <connect gate="G$1" pin="2" pad="2"/>
 </connects>
 <package3dinstances>
-<package3dinstance package3d_urn="urn:adsk.eagle:package:26767783/4"/>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26767783/3"/>
 </package3dinstances>
 <technologies>
-<technology name="100">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="RC1206JR-07100RL" constant="no"/>
-<attribute name="OC_REICHELT" value="SMD 1/4W 100" constant="no"/>
-<attribute name="VALUE" value="100" constant="no"/>
-</technology>
 <technology name="100K">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_CONRAD" value="1585396 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="9240764" constant="no"/>
 <attribute name="OC_MOUSER" value="603-RC1206JR-07100KL" constant="no"/>
@@ -3316,7 +3831,7 @@ type 0207, grid 10 mm&lt;br&gt;
 <attribute name="VALUE" value="100k" constant="no"/>
 </technology>
 <technology name="10K">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_CONRAD" value="1585388 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="9240640" constant="no"/>
 <attribute name="OC_MOUSER" value="603-RC1206JR-0710KL" constant="no"/>
@@ -3324,7 +3839,7 @@ type 0207, grid 10 mm&lt;br&gt;
 <attribute name="VALUE" value="10k" constant="no"/>
 </technology>
 <technology name="180">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_CONRAD" value="1585362 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="9240438" constant="no"/>
 <attribute name="OC_MOUSER" value="603-RC1206JR-07180RL" constant="no"/>
@@ -3332,55 +3847,15 @@ type 0207, grid 10 mm&lt;br&gt;
 <attribute name="VALUE" value="180" constant="no"/>
 </technology>
 <technology name="1K">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_CONRAD" value="1584217 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="9240527" constant="no"/>
 <attribute name="OC_MOUSER" value="603-RC1206JR-071KL" constant="no"/>
 <attribute name="OC_REICHELT" value="SMD 1/4W 1,0K" constant="no"/>
 <attribute name="VALUE" value="1k" constant="no"/>
 </technology>
-<technology name="220">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="603-RC1206JR-07220RL" constant="no"/>
-<attribute name="OC_REICHELT" value="SMD 1/4W 220" constant="no"/>
-<attribute name="VALUE" value="220" constant="no"/>
-</technology>
-<technology name="22K">
-<attribute name="DATASHEET" value="ogWDb" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="603-RC1206JR-0722KL" constant="no"/>
-<attribute name="OC_REICHELT" value="SMD 1/4W 22k" constant="no"/>
-<attribute name="VALUE" value="22k" constant="no"/>
-</technology>
-<technology name="2K2">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="603-RC1206JR-132K2L" constant="no"/>
-<attribute name="OC_REICHELT" value="SMD 1/4W 2,2K" constant="no"/>
-<attribute name="VALUE" value="2k2" constant="no"/>
-</technology>
-<technology name="33K">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="603-RC1206JR-0733KL" constant="no"/>
-<attribute name="OC_REICHELT" value="SMD 1/4W 33k" constant="no"/>
-<attribute name="VALUE" value="33k" constant="no"/>
-</technology>
-<technology name="3K3">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="603-RC1206JR-073k3L" constant="no"/>
-<attribute name="OC_REICHELT" value="SMD 1/4W 3,3K" constant="no"/>
-<attribute name="VALUE" value="3k3" constant="no"/>
-</technology>
 <technology name="470">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_CONRAD" value="1585370 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="9240489" constant="no"/>
 <attribute name="OC_MOUSER" value="603-RC1206JR-07470RL" constant="no"/>
@@ -3388,44 +3863,12 @@ type 0207, grid 10 mm&lt;br&gt;
 <attribute name="VALUE" value="470" constant="no"/>
 </technology>
 <technology name="4K7">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_CONRAD" value="1585382 - 62" constant="no"/>
 <attribute name="OC_FARNELL" value="9240608" constant="no"/>
 <attribute name="OC_MOUSER" value="603-RC1206JR-074K7L" constant="no"/>
 <attribute name="OC_REICHELT" value="SMD 1/4W 4,7k" constant="no"/>
 <attribute name="VALUE" value="4k7" constant="no"/>
-</technology>
-<technology name="56">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
-<attribute name="OC_CONRAD" value="2889520 - 62" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="603-RC1206JR-7W56RL " constant="no"/>
-<attribute name="OC_REICHELT" value="SMD 1/4W 56" constant="no"/>
-<attribute name="VALUE" value="56" constant="no"/>
-</technology>
-<technology name="5K1">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
-<attribute name="OC_CONRAD" value="1585654 - 62" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="603-RC1206JR-075K1L" constant="no"/>
-<attribute name="OC_REICHELT" value="SMD 1/4W 5,1K" constant="no"/>
-<attribute name="VALUE" value="5k1" constant="no"/>
-</technology>
-<technology name="6K8">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="603-RC1206JR-076k8L" constant="no"/>
-<attribute name="OC_REICHELT" value="SMD 1/4W 6,8k" constant="no"/>
-<attribute name="VALUE" value="6k8" constant="no"/>
-</technology>
-<technology name="82K">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
-<attribute name="OC_CONRAD" value="" constant="no"/>
-<attribute name="OC_FARNELL" value="" constant="no"/>
-<attribute name="OC_MOUSER" value="603-RC1206JR-0782KL" constant="no"/>
-<attribute name="OC_REICHELT" value="SMD 1/4W 82k" constant="no"/>
-<attribute name="VALUE" value="82k" constant="no"/>
 </technology>
 </technologies>
 </device>
@@ -3435,44 +3878,162 @@ type 0207, grid 10 mm&lt;br&gt;
 <connect gate="G$1" pin="2" pad="2"/>
 </connects>
 <package3dinstances>
-<package3dinstance package3d_urn="urn:adsk.eagle:package:26767791/4"/>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26767791/3"/>
 </package3dinstances>
 <technologies>
 <technology name="100K">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_FARNELL" value="9341129" constant="no"/>
 <attribute name="OC_REICHELT" value="METALL 100K" constant="no"/>
 <attribute name="VALUE" value="100k" constant="no"/>
 </technology>
 <technology name="10K">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_FARNELL" value="9341110" constant="no"/>
 <attribute name="OC_REICHELT" value="METALL 10,0K" constant="no"/>
 <attribute name="VALUE" value="10k" constant="no"/>
 </technology>
 <technology name="180">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_FARNELL" value="9341420" constant="no"/>
 <attribute name="OC_REICHELT" value="METALL 180" constant="no"/>
 <attribute name="VALUE" value="180" constant="no"/>
 </technology>
 <technology name="1K">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_FARNELL" value="9341102" constant="no"/>
 <attribute name="OC_REICHELT" value="METALL 1,00K" constant="no"/>
 <attribute name="VALUE" value="1k" constant="no"/>
 </technology>
 <technology name="470">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_FARNELL" value="9341943" constant="no"/>
 <attribute name="OC_REICHELT" value="METALL 470" constant="no"/>
 <attribute name="VALUE" value="470" constant="no"/>
 </technology>
 <technology name="4K7">
-<attribute name="DATASHEET" value="https://ragm.cc/ogWDb" constant="no"/>
+<attribute name="DATASHEET" value="https://r.fipsi.me/ogWDb" constant="no"/>
 <attribute name="OC_FARNELL" value="9341951" constant="no"/>
 <attribute name="OC_REICHELT" value="METALL 4,70K" constant="no"/>
 <attribute name="VALUE" value="4k7" constant="no"/>
+</technology>
+</technologies>
+</device>
+</devices>
+</deviceset>
+<deviceset name="CPOL-EU_*-?" prefix="C">
+<description>&lt;B&gt;POLARIZED CAPACITOR&lt;/B&gt;, European symbol
+&lt;p&gt;&lt;a href="https://r.fipsi.me/6vz9Y"&gt;Datasheets&lt;/a&gt;&lt;/p&gt;</description>
+<gates>
+<gate name="G$1" symbol="CPOL" x="0" y="0"/>
+</gates>
+<devices>
+<device name="E5-10" package="E5-10">
+<connects>
+<connect gate="G$1" pin="+" pad="+"/>
+<connect gate="G$1" pin="-" pad="-"/>
+</connects>
+<package3dinstances>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26767781/3"/>
+</package3dinstances>
+<technologies>
+<technology name="330U-35V">
+<attribute name="DATASHEET" value="https://r.fipsi.me/6vz9Y" constant="no"/>
+<attribute name="OC_CONRAD" value="800380081" constant="no"/>
+<attribute name="OC_FARNELL" value="1848548" constant="no"/>
+<attribute name="OC_MOUSER" value="667-ECA-1VHG331" constant="no"/>
+<attribute name="OC_REICHELT" value="NHG-A 330U 35" constant="no"/>
+<attribute name="VALUE" value="330µ/35V" constant="no"/>
+</technology>
+</technologies>
+</device>
+<device name="E2.5-6.3" package="E2,5-6,3">
+<connects>
+<connect gate="G$1" pin="+" pad="+"/>
+<connect gate="G$1" pin="-" pad="-"/>
+</connects>
+<package3dinstances>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26767787/4"/>
+</package3dinstances>
+<technologies>
+<technology name="100U-25V">
+<attribute name="DATASHEET" value="https://r.fipsi.me/6vz9Y" constant="no"/>
+<attribute name="OC_CONRAD" value="1471106 - 62" constant="no"/>
+<attribute name="OC_FARNELL" value="9692827" constant="no"/>
+<attribute name="OC_MOUSER" value="667-ECA-1EHG101" constant="no"/>
+<attribute name="OC_REICHELT" value="NHG-A 100U 25" constant="no"/>
+<attribute name="VALUE" value="100µ/25V" constant="no"/>
+</technology>
+<technology name="330U-10V">
+<attribute name="DATASHEET" value="https://r.fipsi.me/6vz9Y" constant="no"/>
+<attribute name="OC_CONRAD" value="1471112 - 62" constant="no"/>
+<attribute name="OC_FARNELL" value="" constant="no"/>
+<attribute name="OC_MOUSER" value="667-ECA-1AHG331" constant="no"/>
+<attribute name="OC_REICHELT" value="" constant="no"/>
+<attribute name="VALUE" value="330µ/10V" constant="no"/>
+</technology>
+<technology name="330U-6V3">
+<attribute name="DATASHEET" value="https://r.fipsi.me/6vz9Y" constant="no"/>
+<attribute name="OC_CONRAD" value="1480945 - 62" constant="no"/>
+<attribute name="OC_FARNELL" value="1219445" constant="no"/>
+<attribute name="OC_MOUSER" value="667-EEU-FM0J331" constant="no"/>
+<attribute name="OC_REICHELT" value="FM-A 330U 6,3" constant="no"/>
+<attribute name="VALUE" value="330µ/6V3" constant="no"/>
+</technology>
+</technologies>
+</device>
+<device name="E2-5" package="E2-5">
+<connects>
+<connect gate="G$1" pin="+" pad="+"/>
+<connect gate="G$1" pin="-" pad="-"/>
+</connects>
+<package3dinstances>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26767786/4"/>
+</package3dinstances>
+<technologies>
+<technology name="100U-16V">
+<attribute name="DATASHEET" value="https://r.fipsi.me/6vz9Y" constant="no"/>
+<attribute name="OC_CONRAD" value="1471024 - 62" constant="no"/>
+<attribute name="OC_FARNELL" value="1848536" constant="no"/>
+<attribute name="OC_MOUSER" value="667-ECA-1CHG101" constant="no"/>
+<attribute name="OC_REICHELT" value="NHG-A 100U 16" constant="no"/>
+<attribute name="VALUE" value="100µ/16V" constant="no"/>
+</technology>
+</technologies>
+</device>
+<device name="D8" package="PANASONIC_D8">
+<connects>
+<connect gate="G$1" pin="+" pad="+"/>
+<connect gate="G$1" pin="-" pad="-"/>
+</connects>
+<package3dinstances>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:34883218/4"/>
+</package3dinstances>
+<technologies>
+<technology name="100U-25V">
+<attribute name="DATASHEET" value="https://r.fipsi.me/6vz9Y" constant="no"/>
+<attribute name="OC_FARNELL" value="1973328" constant="no"/>
+<attribute name="OC_MOUSER" value="667-EEE-HA1E101XP" constant="no"/>
+<attribute name="OC_REICHELT" value="HA-V 100U 25" constant="no"/>
+<attribute name="VALUE" value="100µ/25V" constant="no"/>
+</technology>
+</technologies>
+</device>
+<device name="C" package="PANASONIC_C">
+<connects>
+<connect gate="G$1" pin="+" pad="+"/>
+<connect gate="G$1" pin="-" pad="-"/>
+</connects>
+<package3dinstances>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:34692646/3"/>
+</package3dinstances>
+<technologies>
+<technology name="22U-25V">
+<attribute name="DATASHEET" value="https://r.fipsi.me/6vz9Y" constant="no"/>
+<attribute name="OC_FARNELL" value="9695737" constant="no"/>
+<attribute name="OC_MOUSER" value="667-EEE-FK1E220R" constant="no"/>
+<attribute name="OC_REICHELT" value="FK-V 22U 25" constant="no"/>
+<attribute name="VALUE" value="22µ/25V" constant="no"/>
 </technology>
 </technologies>
 </device>
@@ -4131,7 +4692,7 @@ Marquardt&lt;br&gt;
 <description>&lt;b&gt;Roboter-AG BZM Markdorf Components library - Diode&lt;/b&gt;&lt;br&gt;
 &lt;author&gt;Created by Bodenseefische and extended by various other Teams&lt;/author&gt;</description>
 <packages>
-<package name="LED3MM-SMDL" urn="urn:adsk.eagle:footprint:26712334/2">
+<package name="LED3MM-SMDL@1" urn="urn:adsk.eagle:footprint:26712334/2">
 <description>Borad-Through 3mm LED SMD-Pads&lt;br&gt;
 &lt;a href="https://ragm.cc/tuTZQ"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <wire x1="1.5748" y1="-1.27" x2="1.5748" y2="1.27" width="0.254" layer="51"/>
@@ -4161,7 +4722,7 @@ Marquardt&lt;br&gt;
 <text x="0" y="4.3" size="1.27" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
 <text x="0" y="2.7" size="1.27" layer="27" font="vector" ratio="10" align="bottom-center">&gt;VALUE</text>
 </package>
-<package name="CHIPLED_0603" urn="urn:adsk.eagle:footprint:26712335/2">
+<package name="CHIPLED_0603@1" urn="urn:adsk.eagle:footprint:26712335/2">
 <description>&lt;b&gt;CHIPLED&lt;/b&gt;&lt;p&gt;
 &lt;a href="https://ragm.cc/PFAGG"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <wire x1="-0.45" y1="-0.4" x2="0.45" y2="-0.4" width="0.1016" layer="51"/>
@@ -4180,7 +4741,7 @@ Marquardt&lt;br&gt;
 <rectangle x1="-0.225" y1="0.225" x2="-0.075" y2="0.525" layer="21" rot="R90"/>
 <rectangle x1="-0.3" y1="-0.15" x2="0" y2="0.15" layer="21" rot="R90"/>
 </package>
-<package name="CHIPLED_0805" urn="urn:adsk.eagle:footprint:26712323/2">
+<package name="CHIPLED_0805@1" urn="urn:adsk.eagle:footprint:26712323/2">
 <description>&lt;b&gt;CHIPLED&lt;/b&gt;&lt;p&gt;
 &lt;a href="https://ragm.cc/TAmua"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <wire x1="-0.925" y1="-0.35" x2="-0.925" y2="0.35" width="0.1016" layer="51" curve="162.394521"/>
@@ -4209,7 +4770,7 @@ Marquardt&lt;br&gt;
 <rectangle x1="-0.8" y1="-0.6" x2="-0.5" y2="-0.3" layer="51" rot="R90"/>
 <rectangle x1="-1.125" y1="-0.5" x2="-0.8" y2="-0.425" layer="51" rot="R90"/>
 </package>
-<package name="CHIPLED_1206" urn="urn:adsk.eagle:footprint:26712332/2">
+<package name="CHIPLED_1206@1" urn="urn:adsk.eagle:footprint:26712332/2">
 <description>&lt;b&gt;CHIPLED&lt;/b&gt;&lt;p&gt;
 &lt;a href="https://ragm.cc/ieD4i"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <wire x1="-1.6" y1="-0.4" x2="-1.6" y2="0.4" width="0.1016" layer="51" curve="172.619069"/>
@@ -4236,7 +4797,7 @@ Marquardt&lt;br&gt;
 <rectangle x1="-0.725" y1="0.475" x2="-0.4" y2="0.9" layer="21" rot="R90"/>
 <rectangle x1="-0.35" y1="-0.175" x2="0" y2="0.175" layer="21" rot="R90"/>
 </package>
-<package name="LED3MM" urn="urn:adsk.eagle:footprint:26712331/3">
+<package name="LED3MM@1" urn="urn:adsk.eagle:footprint:26712331/3">
 <description>&lt;B&gt;LED&lt;/B&gt;&lt;p&gt;
 3 mm, round&lt;br&gt;
 &lt;a href="https://ragm.cc/GUrdL"&gt;PAC-Datasheet&lt;/a&gt;</description>
@@ -4266,7 +4827,7 @@ Marquardt&lt;br&gt;
 <text x="0" y="2.7" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
 <text x="0" y="-2.7" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
 </package>
-<package name="LED5MM" urn="urn:adsk.eagle:footprint:26712330/2">
+<package name="LED5MM@1" urn="urn:adsk.eagle:footprint:26712330/2">
 <description>&lt;B&gt;LED&lt;/B&gt;&lt;p&gt;
 5 mm, round&lt;br&gt;
 &lt;a href="https://ragm.cc/Fhuc6"&gt;PAC-Datasheet&lt;/a&gt;</description>
@@ -4286,7 +4847,7 @@ Marquardt&lt;br&gt;
 <text x="0" y="3.8" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
 <text x="0" y="-3.8" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
 </package>
-<package name="CHIPLED_1206_REV" urn="urn:adsk.eagle:footprint:33055001/2">
+<package name="CHIPLED_1206_REV@1" urn="urn:adsk.eagle:footprint:33055001/2">
 <description>&lt;b&gt;CHIPLED Reversed&lt;/b&gt;&lt;p&gt;
 &lt;a href="https://ragm.cc/0Pkgn"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <wire x1="-1.6" y1="-0.4" x2="-1.6" y2="0.4" width="0.1016" layer="51" curve="172.619069"/>
@@ -4312,7 +4873,7 @@ Marquardt&lt;br&gt;
 <rectangle x1="0.45" y1="-0.35" x2="2.15" y2="0.35" layer="51" rot="R90"/>
 <hole x="0" y="0" drill="1.7"/>
 </package>
-<package name="POINTLED_REV" urn="urn:adsk.eagle:footprint:40504901/1">
+<package name="POINTLED_REV@1" urn="urn:adsk.eagle:footprint:40504901/1">
 <description>&lt;b&gt;PointLED Reversed&lt;/b&gt;&lt;p&gt;
 &lt;a href="https://ragm.cc/M7f4J"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <hole x="0" y="0" drill="2.1"/>
@@ -4360,64 +4921,267 @@ Marquardt&lt;br&gt;
 <text x="0" y="-1.9" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
 <pad name="NC" x="0" y="0" drill="2.3" diameter="2.8" stop="no"/>
 </package>
+<package name="LED3MM-SMDL" urn="urn:adsk.eagle:footprint:26712334/2">
+<description>Borad-Through 3mm LED SMD-Pads&lt;br&gt;
+&lt;a href="https://r.fipsi.me/tuTZQ"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<wire x1="1.5748" y1="-1.27" x2="1.5748" y2="1.27" width="0.254" layer="51"/>
+<wire x1="-1.524" y1="0" x2="-1.1708" y2="0.9756" width="0.1524" layer="51" curve="-39.80361"/>
+<wire x1="-1.524" y1="0" x2="-1.1391" y2="-1.0125" width="0.1524" layer="51" curve="41.633208"/>
+<wire x1="1.1571" y1="0.9918" x2="1.524" y2="0" width="0.1524" layer="51" curve="-40.601165"/>
+<wire x1="1.1708" y1="-0.9756" x2="1.524" y2="0" width="0.1524" layer="51" curve="39.80361"/>
+<wire x1="0" y1="1.524" x2="1.2401" y2="0.8858" width="0.1524" layer="51" curve="-54.461337"/>
+<wire x1="-1.2192" y1="0.9144" x2="0" y2="1.524" width="0.1524" layer="51" curve="-53.130102"/>
+<wire x1="0" y1="-1.524" x2="1.203" y2="-0.9356" width="0.1524" layer="51" curve="52.126876"/>
+<wire x1="-1.203" y1="-0.9356" x2="0" y2="-1.524" width="0.1524" layer="51" curve="52.126876"/>
+<wire x1="0" y1="2.032" x2="1.561" y2="1.3009" width="0.254" layer="21" curve="-50.193108"/>
+<wire x1="-1.7929" y1="0.9562" x2="0" y2="2.032" width="0.254" layer="21" curve="-61.926949"/>
+<wire x1="0" y1="-2.032" x2="1.5512" y2="-1.3126" width="0.254" layer="21" curve="49.763022"/>
+<wire x1="-1.7643" y1="-1.0082" x2="0" y2="-2.032" width="0.254" layer="21" curve="60.255215"/>
+<wire x1="-2.032" y1="0" x2="-1.7891" y2="0.9634" width="0.254" layer="21" curve="-28.301701"/>
+<wire x1="-2.032" y1="0" x2="-1.7306" y2="-1.065" width="0.254" layer="21" curve="31.60822"/>
+<wire x1="-1.27" y1="0" x2="-1.27" y2="-3.175" width="0.254" layer="51"/>
+<wire x1="1.27" y1="0" x2="1.27" y2="-3.175" width="0.254" layer="51"/>
+<wire x1="-2.1" y1="-1.5" x2="-2.1" y2="-4.5" width="0" layer="39"/>
+<wire x1="-2.1" y1="-4.5" x2="2.1" y2="-4.5" width="0" layer="39"/>
+<wire x1="2.1" y1="-4.5" x2="2.1" y2="-1.5" width="0" layer="39"/>
+<wire x1="-2.1" y1="-1.5" x2="2.1" y2="-1.5" width="0" layer="39" curve="-251.075356"/>
+<hole x="0" y="0" drill="3"/>
+<smd name="A" x="-1.27" y="-3.175" dx="2" dy="1" layer="1" rot="R90"/>
+<smd name="K" x="1.27" y="-3.175" dx="2" dy="1" layer="1" rot="R90"/>
+<text x="0" y="4.3" size="1.27" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
+<text x="0" y="2.7" size="1.27" layer="27" font="vector" ratio="10" align="bottom-center">&gt;VALUE</text>
+</package>
+<package name="CHIPLED_0603" urn="urn:adsk.eagle:footprint:26712335/2">
+<description>&lt;b&gt;CHIPLED&lt;/b&gt;&lt;p&gt;
+&lt;a href="https://r.fipsi.me/PFAGG"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<wire x1="-0.45" y1="-0.4" x2="0.45" y2="-0.4" width="0.1016" layer="51"/>
+<wire x1="-0.45" y1="0.4" x2="0.45" y2="0.4" width="0.1016" layer="51"/>
+<wire x1="-1.6" y1="-0.8" x2="-1.6" y2="0.8" width="0" layer="39"/>
+<wire x1="-1.6" y1="0.8" x2="1.6" y2="0.8" width="0" layer="39"/>
+<wire x1="1.6" y1="0.8" x2="1.6" y2="-0.8" width="0" layer="39"/>
+<wire x1="1.6" y1="-0.8" x2="-1.6" y2="-0.8" width="0" layer="39"/>
+<smd name="C" x="-0.9" y="0" dx="0.8" dy="0.9" layer="1" rot="R90"/>
+<smd name="A" x="0.9" y="0" dx="0.8" dy="0.9" layer="1" rot="R90"/>
+<text x="0" y="1" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
+<text x="0" y="-1" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
+<rectangle x1="-1.1" y1="-0.2" x2="-0.2" y2="0.2" layer="51" rot="R90"/>
+<rectangle x1="0.2" y1="-0.2" x2="1.1" y2="0.2" layer="51" rot="R90"/>
+<rectangle x1="-0.225" y1="-0.525" x2="-0.075" y2="-0.225" layer="21" rot="R90"/>
+<rectangle x1="-0.225" y1="0.225" x2="-0.075" y2="0.525" layer="21" rot="R90"/>
+<rectangle x1="-0.3" y1="-0.15" x2="0" y2="0.15" layer="21" rot="R90"/>
+</package>
+<package name="CHIPLED_0805" urn="urn:adsk.eagle:footprint:26712323/2">
+<description>&lt;b&gt;CHIPLED&lt;/b&gt;&lt;p&gt;
+&lt;a href="https://r.fipsi.me/TAmua"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<wire x1="-0.925" y1="-0.35" x2="-0.925" y2="0.35" width="0.1016" layer="51" curve="162.394521"/>
+<wire x1="0.925" y1="-0.35" x2="0.925" y2="0.35" width="0.1016" layer="51" curve="-162.394521"/>
+<wire x1="-0.525" y1="0.575" x2="0.525" y2="0.575" width="0.1016" layer="51"/>
+<wire x1="0.5" y1="-0.575" x2="-0.925" y2="-0.575" width="0.1016" layer="51"/>
+<wire x1="2.2" y1="-0.9" x2="-2.2" y2="-0.9" width="0" layer="39"/>
+<wire x1="-2.2" y1="-0.9" x2="-2.2" y2="0.9" width="0" layer="39"/>
+<wire x1="-2.2" y1="0.9" x2="2.2" y2="0.9" width="0" layer="39"/>
+<wire x1="2.2" y1="0.9" x2="2.2" y2="-0.9" width="0" layer="39"/>
+<circle x="-0.85" y="-0.45" radius="0.103" width="0.1016" layer="51"/>
+<smd name="C" x="-1.2" y="0" dx="1.1" dy="1.25" layer="1" rot="R90"/>
+<smd name="A" x="1.2" y="0" dx="1.1" dy="1.25" layer="1" rot="R90"/>
+<text x="0" y="1.1" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
+<text x="0" y="-1.1" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
+<rectangle x1="-0.9125" y1="0.2125" x2="-0.5875" y2="0.7125" layer="51" rot="R90"/>
+<rectangle x1="-0.7" y1="-0.375" x2="-0.55" y2="-0.125" layer="51" rot="R90"/>
+<rectangle x1="-0.7" y1="0.125" x2="-0.55" y2="0.375" layer="51" rot="R90"/>
+<rectangle x1="-0.7875" y1="-0.0875" x2="-0.3875" y2="0.0875" layer="51" rot="R90"/>
+<rectangle x1="0.5875" y1="0.2125" x2="0.9125" y2="0.7125" layer="51" rot="R90"/>
+<rectangle x1="0.5875" y1="-0.7125" x2="0.9125" y2="-0.2125" layer="51" rot="R90"/>
+<rectangle x1="0.55" y1="0.125" x2="0.7" y2="0.375" layer="51" rot="R90"/>
+<rectangle x1="0.55" y1="-0.375" x2="0.7" y2="-0.125" layer="51" rot="R90"/>
+<rectangle x1="0.3875" y1="-0.0875" x2="0.7875" y2="0.0875" layer="51" rot="R90"/>
+<rectangle x1="-0.3" y1="-0.1" x2="-0.1" y2="0.1" layer="21" rot="R90"/>
+<rectangle x1="-0.8" y1="-0.6" x2="-0.5" y2="-0.3" layer="51" rot="R90"/>
+<rectangle x1="-1.125" y1="-0.5" x2="-0.8" y2="-0.425" layer="51" rot="R90"/>
+</package>
+<package name="CHIPLED_1206" urn="urn:adsk.eagle:footprint:26712332/2">
+<description>&lt;b&gt;CHIPLED&lt;/b&gt;&lt;p&gt;
+&lt;a href="https://r.fipsi.me/ieD4i"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<wire x1="-1.6" y1="-0.4" x2="-1.6" y2="0.4" width="0.1016" layer="51" curve="172.619069"/>
+<wire x1="0.95" y1="-0.8" x2="-0.95" y2="-0.8" width="0.1016" layer="51"/>
+<wire x1="-0.95" y1="0.8" x2="0.95" y2="0.8" width="0.1016" layer="51"/>
+<wire x1="3.1" y1="-1.2" x2="3.1" y2="1.2" width="0" layer="39"/>
+<wire x1="3.1" y1="1.2" x2="-3.1" y2="1.2" width="0" layer="39"/>
+<wire x1="-3.1" y1="1.2" x2="-3.1" y2="-1.2" width="0" layer="39"/>
+<wire x1="-3.1" y1="-1.2" x2="3.1" y2="-1.2" width="0" layer="39"/>
+<circle x="-1.425" y="-0.55" radius="0.1" width="0.1016" layer="51"/>
+<smd name="C" x="-1.9" y="0" dx="1.5" dy="1.75" layer="1" rot="R90"/>
+<smd name="A" x="1.9" y="0" dx="1.5" dy="1.75" layer="1" rot="R90"/>
+<text x="0" y="1.4" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
+<text x="0" y="-1.4" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
+<rectangle x1="-1.8375" y1="-0.6625" x2="-1.3375" y2="-0.5375" layer="51" rot="R90"/>
+<rectangle x1="-1.5" y1="-0.9" x2="-1.275" y2="-0.575" layer="51" rot="R90"/>
+<rectangle x1="-1.4" y1="-0.5" x2="-1.275" y2="-0.275" layer="51" rot="R90"/>
+<rectangle x1="-1.5" y1="-0.5" x2="-1.075" y2="-0.375" layer="51" rot="R90"/>
+<rectangle x1="-1.725" y1="0.425" x2="-1.225" y2="0.775" layer="51" rot="R90"/>
+<rectangle x1="-1.5875" y1="0.4875" x2="-0.9875" y2="0.6125" layer="51" rot="R90"/>
+<rectangle x1="-1.95" y1="-0.15" x2="-0.25" y2="0.15" layer="51" rot="R90"/>
+<rectangle x1="0.45" y1="-0.35" x2="2.15" y2="0.35" layer="51" rot="R90"/>
+<rectangle x1="-0.725" y1="-0.9" x2="-0.4" y2="-0.475" layer="21" rot="R90"/>
+<rectangle x1="-0.725" y1="0.475" x2="-0.4" y2="0.9" layer="21" rot="R90"/>
+<rectangle x1="-0.35" y1="-0.175" x2="0" y2="0.175" layer="21" rot="R90"/>
+</package>
+<package name="LED3MM" urn="urn:adsk.eagle:footprint:26712331/2">
+<description>&lt;B&gt;LED&lt;/B&gt;&lt;p&gt;
+3 mm, round&lt;br&gt;
+&lt;a href="https://r.fipsi.me/GUrdL"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<wire x1="1.5748" y1="-1.27" x2="1.5748" y2="1.27" width="0.254" layer="51"/>
+<wire x1="-1.524" y1="0" x2="-1.1708" y2="0.9756" width="0.1524" layer="51" curve="-39.80361"/>
+<wire x1="-1.524" y1="0" x2="-1.1391" y2="-1.0125" width="0.1524" layer="51" curve="41.633208"/>
+<wire x1="1.1571" y1="0.9918" x2="1.524" y2="0" width="0.1524" layer="51" curve="-40.601165"/>
+<wire x1="1.1708" y1="-0.9756" x2="1.524" y2="0" width="0.1524" layer="51" curve="39.80361"/>
+<wire x1="0" y1="1.524" x2="1.2401" y2="0.8858" width="0.1524" layer="21" curve="-54.461337"/>
+<wire x1="-1.2192" y1="0.9144" x2="0" y2="1.524" width="0.1524" layer="21" curve="-53.130102"/>
+<wire x1="0" y1="-1.524" x2="1.203" y2="-0.9356" width="0.1524" layer="21" curve="52.126876"/>
+<wire x1="-1.203" y1="-0.9356" x2="0" y2="-1.524" width="0.1524" layer="21" curve="52.126876"/>
+<wire x1="-0.635" y1="0" x2="0" y2="0.635" width="0.1524" layer="51" curve="-90"/>
+<wire x1="-1.016" y1="0" x2="0" y2="1.016" width="0.1524" layer="51" curve="-90"/>
+<wire x1="0" y1="-0.635" x2="0.635" y2="0" width="0.1524" layer="51" curve="90"/>
+<wire x1="0" y1="-1.016" x2="1.016" y2="0" width="0.1524" layer="51" curve="90"/>
+<wire x1="0" y1="2.032" x2="1.561" y2="1.3009" width="0.254" layer="21" curve="-50.193108"/>
+<wire x1="-1.7929" y1="0.9562" x2="0" y2="2.032" width="0.254" layer="21" curve="-61.926949"/>
+<wire x1="0" y1="-2.032" x2="1.5512" y2="-1.3126" width="0.254" layer="21" curve="49.763022"/>
+<wire x1="-1.7643" y1="-1.0082" x2="0" y2="-2.032" width="0.254" layer="21" curve="60.255215"/>
+<wire x1="-2.032" y1="0" x2="-1.7891" y2="0.9634" width="0.254" layer="51" curve="-28.301701"/>
+<wire x1="-2.032" y1="0" x2="-1.7306" y2="-1.065" width="0.254" layer="51" curve="31.60822"/>
+<wire x1="-2.5" y1="0" x2="2.5" y2="0" width="0" layer="39" curve="-180"/>
+<wire x1="2.5" y1="0" x2="-2.5" y2="0" width="0" layer="39" curve="-180"/>
+<pad name="A" x="-1.27" y="0" drill="0.8128" shape="octagon"/>
+<pad name="K" x="1.27" y="0" drill="0.8128" shape="octagon"/>
+<text x="0" y="2.7" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
+<text x="0" y="-2.7" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
+</package>
+<package name="LED5MM" urn="urn:adsk.eagle:footprint:26712330/2">
+<description>&lt;B&gt;LED&lt;/B&gt;&lt;p&gt;
+5 mm, round&lt;br&gt;
+&lt;a href="https://r.fipsi.me/Fhuc6"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<wire x1="2.54" y1="-1.905" x2="2.54" y2="1.905" width="0.2032" layer="21"/>
+<wire x1="2.54" y1="-1.905" x2="2.54" y2="1.905" width="0.254" layer="21" curve="-286.260205"/>
+<wire x1="-1.143" y1="0" x2="0" y2="1.143" width="0.1524" layer="51" curve="-90"/>
+<wire x1="0" y1="-1.143" x2="1.143" y2="0" width="0.1524" layer="51" curve="90"/>
+<wire x1="-1.651" y1="0" x2="0" y2="1.651" width="0.1524" layer="51" curve="-90"/>
+<wire x1="0" y1="-1.651" x2="1.651" y2="0" width="0.1524" layer="51" curve="90"/>
+<wire x1="-2.159" y1="0" x2="0" y2="2.159" width="0.1524" layer="51" curve="-90"/>
+<wire x1="0" y1="-2.159" x2="2.159" y2="0" width="0.1524" layer="51" curve="90"/>
+<wire x1="-3.6" y1="0" x2="3.6" y2="0" width="0" layer="39" curve="-180"/>
+<wire x1="3.6" y1="0" x2="-3.6" y2="0" width="0" layer="39" curve="-180"/>
+<circle x="0" y="0" radius="2.54" width="0.1524" layer="21"/>
+<pad name="A" x="-1.27" y="0" drill="0.8" shape="octagon"/>
+<pad name="K" x="1.27" y="0" drill="0.8" shape="octagon"/>
+<text x="0" y="3.8" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
+<text x="0" y="-3.8" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
+</package>
+<package name="CHIPLED_1206_REV" urn="urn:adsk.eagle:footprint:33055001/2">
+<description>&lt;b&gt;CHIPLED Reversed&lt;/b&gt;&lt;p&gt;
+&lt;a href="https://r.fipsi.me/0Pkgn"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<wire x1="-1.6" y1="-0.4" x2="-1.6" y2="0.4" width="0.1016" layer="51" curve="172.619069"/>
+<wire x1="0.95" y1="-0.8" x2="-0.95" y2="-0.8" width="0.1016" layer="51"/>
+<wire x1="-0.95" y1="0.8" x2="0.95" y2="0.8" width="0.1016" layer="51"/>
+<wire x1="2.6" y1="-1.2" x2="2.6" y2="1.2" width="0" layer="39"/>
+<wire x1="2.6" y1="1.2" x2="-2.6" y2="1.2" width="0" layer="39"/>
+<wire x1="-2.6" y1="1.2" x2="-2.6" y2="-1.2" width="0" layer="39"/>
+<wire x1="-2.6" y1="-1.2" x2="2.6" y2="-1.2" width="0" layer="39"/>
+<circle x="-1.425" y="-0.55" radius="0.1" width="0.1016" layer="51"/>
+<circle x="-2.55" y="1.25" radius="0.22360625" width="0" layer="21"/>
+<smd name="C" x="-1.6" y="0" dx="1.6" dy="1.4" layer="1" rot="R90"/>
+<smd name="A" x="1.6" y="0" dx="1.6" dy="1.4" layer="1" rot="R90"/>
+<text x="0" y="1.4" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
+<text x="0" y="-1.4" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
+<rectangle x1="-1.8375" y1="-0.6625" x2="-1.3375" y2="-0.5375" layer="51" rot="R90"/>
+<rectangle x1="-1.5" y1="-0.9" x2="-1.275" y2="-0.575" layer="51" rot="R90"/>
+<rectangle x1="-1.4" y1="-0.5" x2="-1.275" y2="-0.275" layer="51" rot="R90"/>
+<rectangle x1="-1.5" y1="-0.5" x2="-1.075" y2="-0.375" layer="51" rot="R90"/>
+<rectangle x1="-1.725" y1="0.425" x2="-1.225" y2="0.775" layer="51" rot="R90"/>
+<rectangle x1="-1.5875" y1="0.4875" x2="-0.9875" y2="0.6125" layer="51" rot="R90"/>
+<rectangle x1="-1.95" y1="-0.15" x2="-0.25" y2="0.15" layer="51" rot="R90"/>
+<rectangle x1="0.45" y1="-0.35" x2="2.15" y2="0.35" layer="51" rot="R90"/>
+<hole x="0" y="0" drill="1.7"/>
+</package>
+<package name="POINTLED_REV" urn="urn:adsk.eagle:footprint:40504901/1">
+<description>&lt;b&gt;PointLED Reversed&lt;/b&gt;&lt;p&gt;
+&lt;a href="https://r.fipsi.me/M7f4J"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<hole x="0" y="0" drill="2.1"/>
+<smd name="A" x="1.55" y="0.37" dx="0.5" dy="0.7" layer="1"/>
+<smd name="C" x="-1.55" y="-0.37" dx="0.5" dy="0.7" layer="1"/>
+<text x="0" y="1.6" size="1" layer="25" font="vector" ratio="10" align="bottom-center">&gt;NAME</text>
+<text x="0" y="-1.6" size="1" layer="27" font="vector" ratio="10" align="top-center">&gt;VALUE</text>
+<text x="-1.5" y="0.8" size="1" layer="21" font="vector" ratio="15" align="center">D</text>
+<text x="-0.5" y="0" size="0.5" layer="51" font="vector" ratio="15" align="center">D</text>
+<wire x1="-2.1" y1="1.4" x2="2.1" y2="1.4" width="0" layer="39"/>
+<wire x1="2.1" y1="1.4" x2="2.1" y2="-1.4" width="0" layer="39"/>
+<wire x1="2.1" y1="-1.4" x2="-2.1" y2="-1.4" width="0" layer="39"/>
+<wire x1="-2.1" y1="-1.4" x2="-2.1" y2="1.4" width="0" layer="39"/>
+<wire x1="-1.55" y1="-0.375" x2="-0.5" y2="-0.375" width="0.3" layer="51"/>
+<wire x1="1.55" y1="0.375" x2="0.5" y2="0.375" width="0.3" layer="51"/>
+<wire x1="-0.1" y1="0.1" x2="-0.1" y2="-0.1" width="0.1" layer="51"/>
+<wire x1="-0.1" y1="-0.1" x2="0.3" y2="-0.1" width="0.1" layer="51"/>
+<wire x1="-0.1" y1="0.1" x2="0.3" y2="0.1" width="0.1" layer="51"/>
+<circle x="0" y="0" radius="0.9055375" width="0.1" layer="51"/>
+<circle x="0.5" y="0" radius="0.2" width="0.1" layer="51"/>
+</package>
 </packages>
 <packages3d>
-<package3d name="LED3MM-SMDL" urn="urn:adsk.eagle:package:26712351/5" type="model">
+<package3d name="LED3MM-SMDL" urn="urn:adsk.eagle:package:26712351@1/5" type="model">
 <description>Borad-Through 3mm LED SMD-Pads&lt;br&gt;
 &lt;a href="https://ragm.cc/tuTZQ"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <packageinstances>
-<packageinstance name="LED3MM-SMDL"/>
+<packageinstance name="LED3MM-SMDL@1"/>
 </packageinstances>
 </package3d>
-<package3d name="CHIPLED_0603" urn="urn:adsk.eagle:package:26712352/4" type="model">
+<package3d name="CHIPLED_0603" urn="urn:adsk.eagle:package:26712352@1/4" type="model">
 <description>&lt;b&gt;CHIPLED&lt;/b&gt;&lt;p&gt;
 &lt;a href="https://ragm.cc/PFAGG"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <packageinstances>
-<packageinstance name="CHIPLED_0603"/>
+<packageinstance name="CHIPLED_0603@1"/>
 </packageinstances>
 </package3d>
-<package3d name="CHIPLED_0805" urn="urn:adsk.eagle:package:26712340/4" type="model">
+<package3d name="CHIPLED_0805" urn="urn:adsk.eagle:package:26712340@1/4" type="model">
 <description>&lt;b&gt;CHIPLED&lt;/b&gt;&lt;p&gt;
 &lt;a href="https://ragm.cc/TAmua"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <packageinstances>
-<packageinstance name="CHIPLED_0805"/>
+<packageinstance name="CHIPLED_0805@1"/>
 </packageinstances>
 </package3d>
-<package3d name="CHIPLED_1206" urn="urn:adsk.eagle:package:26712349/4" type="model">
+<package3d name="CHIPLED_1206" urn="urn:adsk.eagle:package:26712349@1/4" type="model">
 <description>&lt;b&gt;CHIPLED&lt;/b&gt;&lt;p&gt;
 &lt;a href="https://ragm.cc/ieD4i"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <packageinstances>
-<packageinstance name="CHIPLED_1206"/>
+<packageinstance name="CHIPLED_1206@1"/>
 </packageinstances>
 </package3d>
-<package3d name="LED3MM" urn="urn:adsk.eagle:package:26712348/5" type="model">
+<package3d name="LED3MM" urn="urn:adsk.eagle:package:26712348@1/4" type="model">
 <description>&lt;B&gt;LED&lt;/B&gt;&lt;p&gt;
 3 mm, round&lt;br&gt;
 &lt;a href="https://ragm.cc/GUrdL"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <packageinstances>
-<packageinstance name="LED3MM"/>
+<packageinstance name="LED3MM@1"/>
 </packageinstances>
 </package3d>
-<package3d name="LED5MM" urn="urn:adsk.eagle:package:26712347/3" type="model">
+<package3d name="LED5MM" urn="urn:adsk.eagle:package:26712347@1/3" type="model">
 <description>&lt;B&gt;LED&lt;/B&gt;&lt;p&gt;
 5 mm, round&lt;br&gt;
 &lt;a href="https://ragm.cc/Fhuc6"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <packageinstances>
-<packageinstance name="LED5MM"/>
+<packageinstance name="LED5MM@1"/>
 </packageinstances>
 </package3d>
-<package3d name="CHIPLED_1206_REV" urn="urn:adsk.eagle:package:33055003/3" type="model">
+<package3d name="CHIPLED_1206_REV" urn="urn:adsk.eagle:package:33055003@1/3" type="model">
 <description>&lt;b&gt;CHIPLED Reversed&lt;/b&gt;&lt;p&gt;
 &lt;a href="https://ragm.cc/0Pkgn"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <packageinstances>
-<packageinstance name="CHIPLED_1206_REV"/>
+<packageinstance name="CHIPLED_1206_REV@1"/>
 </packageinstances>
 </package3d>
-<package3d name="POINTLED_REV" urn="urn:adsk.eagle:package:40504902/2" type="model">
+<package3d name="POINTLED_REV" urn="urn:adsk.eagle:package:40504902@1/2" type="model">
 <description>&lt;b&gt;PointLED Reversed&lt;/b&gt;&lt;p&gt;
 &lt;a href="https://ragm.cc/M7f4J"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <packageinstances>
-<packageinstance name="POINTLED_REV"/>
+<packageinstance name="POINTLED_REV@1"/>
 </packageinstances>
 </package3d>
 <package3d name="VSMY2940RG" urn="urn:adsk.eagle:package:43137394/3" type="model">
@@ -4425,6 +5189,64 @@ Marquardt&lt;br&gt;
 &lt;a href="https://ragm.cc/sceEh"&gt;PAC-Datasheet&lt;/a&gt;</description>
 <packageinstances>
 <packageinstance name="VSMY2940RG"/>
+</packageinstances>
+</package3d>
+<package3d name="LED3MM-SMDL" urn="urn:adsk.eagle:package:26712351/5" type="model">
+<description>Borad-Through 3mm LED SMD-Pads&lt;br&gt;
+&lt;a href="https://r.fipsi.me/tuTZQ"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="LED3MM-SMDL"/>
+</packageinstances>
+</package3d>
+<package3d name="CHIPLED_0603" urn="urn:adsk.eagle:package:26712352/4" type="model">
+<description>&lt;b&gt;CHIPLED&lt;/b&gt;&lt;p&gt;
+&lt;a href="https://r.fipsi.me/PFAGG"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="CHIPLED_0603"/>
+</packageinstances>
+</package3d>
+<package3d name="CHIPLED_0805" urn="urn:adsk.eagle:package:26712340/4" type="model">
+<description>&lt;b&gt;CHIPLED&lt;/b&gt;&lt;p&gt;
+&lt;a href="https://r.fipsi.me/TAmua"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="CHIPLED_0805"/>
+</packageinstances>
+</package3d>
+<package3d name="CHIPLED_1206" urn="urn:adsk.eagle:package:26712349/4" type="model">
+<description>&lt;b&gt;CHIPLED&lt;/b&gt;&lt;p&gt;
+&lt;a href="https://r.fipsi.me/ieD4i"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="CHIPLED_1206"/>
+</packageinstances>
+</package3d>
+<package3d name="LED3MM" urn="urn:adsk.eagle:package:26712348/4" type="model">
+<description>&lt;B&gt;LED&lt;/B&gt;&lt;p&gt;
+3 mm, round&lt;br&gt;
+&lt;a href="https://r.fipsi.me/GUrdL"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="LED3MM"/>
+</packageinstances>
+</package3d>
+<package3d name="LED5MM" urn="urn:adsk.eagle:package:26712347/3" type="model">
+<description>&lt;B&gt;LED&lt;/B&gt;&lt;p&gt;
+5 mm, round&lt;br&gt;
+&lt;a href="https://r.fipsi.me/Fhuc6"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="LED5MM"/>
+</packageinstances>
+</package3d>
+<package3d name="CHIPLED_1206_REV" urn="urn:adsk.eagle:package:33055003/3" type="model">
+<description>&lt;b&gt;CHIPLED Reversed&lt;/b&gt;&lt;p&gt;
+&lt;a href="https://r.fipsi.me/0Pkgn"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="CHIPLED_1206_REV"/>
+</packageinstances>
+</package3d>
+<package3d name="POINTLED_REV" urn="urn:adsk.eagle:package:40504902/2" type="model">
+<description>&lt;b&gt;PointLED Reversed&lt;/b&gt;&lt;p&gt;
+&lt;a href="https://r.fipsi.me/M7f4J"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="POINTLED_REV"/>
 </packageinstances>
 </package3d>
 </packages3d>
@@ -4461,13 +5283,13 @@ Marquardt&lt;br&gt;
 <gate name="G$1" symbol="LED" x="0" y="0"/>
 </gates>
 <devices>
-<device name="3MM-SMD-L" package="LED3MM-SMDL">
+<device name="3MM-SMD-L" package="LED3MM-SMDL@1">
 <connects>
 <connect gate="G$1" pin="A" pad="A"/>
 <connect gate="G$1" pin="C" pad="K"/>
 </connects>
 <package3dinstances>
-<package3dinstance package3d_urn="urn:adsk.eagle:package:26712351/5"/>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26712351@1/5"/>
 </package3dinstances>
 <technologies>
 <technology name="RED">
@@ -4479,13 +5301,13 @@ Marquardt&lt;br&gt;
 </technology>
 </technologies>
 </device>
-<device name="0603" package="CHIPLED_0603">
+<device name="0603" package="CHIPLED_0603@1">
 <connects>
 <connect gate="G$1" pin="A" pad="A"/>
 <connect gate="G$1" pin="C" pad="C"/>
 </connects>
 <package3dinstances>
-<package3dinstance package3d_urn="urn:adsk.eagle:package:26712352/4"/>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26712352@1/4"/>
 </package3dinstances>
 <technologies>
 <technology name="BLUE">
@@ -4532,13 +5354,13 @@ Marquardt&lt;br&gt;
 </technology>
 </technologies>
 </device>
-<device name="0805" package="CHIPLED_0805">
+<device name="0805" package="CHIPLED_0805@1">
 <connects>
 <connect gate="G$1" pin="A" pad="A"/>
 <connect gate="G$1" pin="C" pad="C"/>
 </connects>
 <package3dinstances>
-<package3dinstance package3d_urn="urn:adsk.eagle:package:26712340/4"/>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26712340@1/4"/>
 </package3dinstances>
 <technologies>
 <technology name="BLUE">
@@ -4591,13 +5413,13 @@ Marquardt&lt;br&gt;
 </technology>
 </technologies>
 </device>
-<device name="1206" package="CHIPLED_1206">
+<device name="1206" package="CHIPLED_1206@1">
 <connects>
 <connect gate="G$1" pin="A" pad="A"/>
 <connect gate="G$1" pin="C" pad="C"/>
 </connects>
 <package3dinstances>
-<package3dinstance package3d_urn="urn:adsk.eagle:package:26712349/4"/>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26712349@1/4"/>
 </package3dinstances>
 <technologies>
 <technology name="BLUE">
@@ -4644,13 +5466,13 @@ Marquardt&lt;br&gt;
 </technology>
 </technologies>
 </device>
-<device name="3MM" package="LED3MM">
+<device name="3MM" package="LED3MM@1">
 <connects>
 <connect gate="G$1" pin="A" pad="A"/>
 <connect gate="G$1" pin="C" pad="K"/>
 </connects>
 <package3dinstances>
-<package3dinstance package3d_urn="urn:adsk.eagle:package:26712348/5"/>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26712348@1/4"/>
 </package3dinstances>
 <technologies>
 <technology name="BLUE">
@@ -4690,13 +5512,13 @@ Marquardt&lt;br&gt;
 </technology>
 </technologies>
 </device>
-<device name="5MM" package="LED5MM">
+<device name="5MM" package="LED5MM@1">
 <connects>
 <connect gate="G$1" pin="A" pad="A"/>
 <connect gate="G$1" pin="C" pad="K"/>
 </connects>
 <package3dinstances>
-<package3dinstance package3d_urn="urn:adsk.eagle:package:26712347/3"/>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26712347@1/3"/>
 </package3dinstances>
 <technologies>
 <technology name="BLUE">
@@ -4736,13 +5558,13 @@ Marquardt&lt;br&gt;
 </technology>
 </technologies>
 </device>
-<device name="21-25SURC" package="CHIPLED_1206_REV">
+<device name="21-25SURC" package="CHIPLED_1206_REV@1">
 <connects>
 <connect gate="G$1" pin="A" pad="A"/>
 <connect gate="G$1" pin="C" pad="C"/>
 </connects>
 <package3dinstances>
-<package3dinstance package3d_urn="urn:adsk.eagle:package:33055003/3"/>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:33055003@1/3"/>
 </package3dinstances>
 <technologies>
 <technology name="RED">
@@ -4752,13 +5574,13 @@ Marquardt&lt;br&gt;
 </technology>
 </technologies>
 </device>
-<device name="POINTLED-REV" package="POINTLED_REV">
+<device name="POINTLED-REV" package="POINTLED_REV@1">
 <connects>
 <connect gate="G$1" pin="A" pad="A"/>
 <connect gate="G$1" pin="C" pad="C"/>
 </connects>
 <package3dinstances>
-<package3dinstance package3d_urn="urn:adsk.eagle:package:40504902/2"/>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:40504902@1/2"/>
 </package3dinstances>
 <technologies>
 <technology name="RED">
@@ -4782,6 +5604,128 @@ Marquardt&lt;br&gt;
 <attribute name="OC_FARNELL" value="2504171" constant="no"/>
 <attribute name="OC_MOUSER" value="78-VSMY2940RG" constant="no"/>
 <attribute name="VALUE" value="IR" constant="no"/>
+</technology>
+</technologies>
+</device>
+</devices>
+</deviceset>
+<deviceset name="LED" prefix="LED" uservalue="yes">
+<description>&lt;check-lbr error-oc="skip"/&gt;
+&lt;b&gt;LIGHT-EMITTING DIODE&lt;/b&gt;
+&lt;p&gt;Div. LED-Packages&lt;/p&gt;</description>
+<gates>
+<gate name="G$1" symbol="LED" x="0" y="0"/>
+</gates>
+<devices>
+<device name="-3MM-SMD-L" package="LED3MM-SMDL">
+<connects>
+<connect gate="G$1" pin="A" pad="A"/>
+<connect gate="G$1" pin="C" pad="K"/>
+</connects>
+<package3dinstances>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26712351/5"/>
+</package3dinstances>
+<technologies>
+<technology name="">
+<attribute name="DATASHEET" value="https://r.fipsi.me/FuP01" constant="no"/>
+</technology>
+</technologies>
+</device>
+<device name="-0603" package="CHIPLED_0603">
+<connects>
+<connect gate="G$1" pin="A" pad="A"/>
+<connect gate="G$1" pin="C" pad="C"/>
+</connects>
+<package3dinstances>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26712352/4"/>
+</package3dinstances>
+<technologies>
+<technology name="">
+<attribute name="DATASHEET" value="https://r.fipsi.me/FuP01" constant="no"/>
+</technology>
+</technologies>
+</device>
+<device name="-0805" package="CHIPLED_0805">
+<connects>
+<connect gate="G$1" pin="A" pad="A"/>
+<connect gate="G$1" pin="C" pad="C"/>
+</connects>
+<package3dinstances>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26712340/4"/>
+</package3dinstances>
+<technologies>
+<technology name="">
+<attribute name="DATASHEET" value="https://r.fipsi.me/FuP01" constant="no"/>
+</technology>
+</technologies>
+</device>
+<device name="-1206" package="CHIPLED_1206">
+<connects>
+<connect gate="G$1" pin="A" pad="A"/>
+<connect gate="G$1" pin="C" pad="C"/>
+</connects>
+<package3dinstances>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26712349/4"/>
+</package3dinstances>
+<technologies>
+<technology name="">
+<attribute name="DATASHEET" value="https://r.fipsi.me/FuP01" constant="no"/>
+</technology>
+</technologies>
+</device>
+<device name="-3MM" package="LED3MM">
+<connects>
+<connect gate="G$1" pin="A" pad="A"/>
+<connect gate="G$1" pin="C" pad="K"/>
+</connects>
+<package3dinstances>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26712348/4"/>
+</package3dinstances>
+<technologies>
+<technology name="">
+<attribute name="DATASHEET" value="https://r.fipsi.me/FuP01" constant="no"/>
+</technology>
+</technologies>
+</device>
+<device name="-5MM" package="LED5MM">
+<connects>
+<connect gate="G$1" pin="A" pad="A"/>
+<connect gate="G$1" pin="C" pad="K"/>
+</connects>
+<package3dinstances>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26712347/3"/>
+</package3dinstances>
+<technologies>
+<technology name="">
+<attribute name="DATASHEET" value="https://r.fipsi.me/FuP01" constant="no"/>
+</technology>
+</technologies>
+</device>
+<device name="-1206-REV" package="CHIPLED_1206_REV">
+<connects>
+<connect gate="G$1" pin="A" pad="A"/>
+<connect gate="G$1" pin="C" pad="C"/>
+</connects>
+<package3dinstances>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:33055003/3"/>
+</package3dinstances>
+<technologies>
+<technology name="">
+<attribute name="DATASHEET" value="https://r.fipsi.me/EHaoM" constant="no"/>
+</technology>
+</technologies>
+</device>
+<device name="-POINTLED-REV" package="POINTLED_REV">
+<connects>
+<connect gate="G$1" pin="A" pad="A"/>
+<connect gate="G$1" pin="C" pad="C"/>
+</connects>
+<package3dinstances>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:40504902/2"/>
+</package3dinstances>
+<technologies>
+<technology name="">
+<attribute name="DATASHEET" value="https://r.fipsi.me/eDjFR" constant="no"/>
 </technology>
 </technologies>
 </device>
@@ -5672,6 +6616,299 @@ type 0207, grid 10 mm&lt;br&gt;
 </deviceset>
 </devicesets>
 </library>
+<library name="1_Robo-IC">
+<description>&lt;b&gt;Roboter-AG BZM Markdorf Components library - IC&lt;/b&gt;&lt;br&gt;
+&lt;author&gt;Created by Bodenseefische and extended by various other Teams&lt;/author&gt;</description>
+<packages>
+<package name="TSR-1" urn="urn:adsk.eagle:footprint:26714391/2">
+<description>&lt;p&gt;&lt;b&gt;Traco TSR-1&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Source: www.tracopower.com&lt;/i&gt;&lt;/p&gt;
+&lt;a href="https://r.fipsi.me/Azhy3"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<circle x="-5" y="-1.2" radius="0.44" width="0" layer="21"/>
+<circle x="-6.6" y="-1.9" radius="0.2" width="0" layer="21"/>
+<wire x1="-5.85" y1="-2" x2="-5.85" y2="5.6" width="0.2032" layer="21"/>
+<wire x1="-5.85" y1="5.6" x2="5.85" y2="5.6" width="0.2032" layer="21"/>
+<wire x1="5.85" y1="5.6" x2="5.85" y2="-2" width="0.2032" layer="21"/>
+<wire x1="5.85" y1="-2" x2="-5.85" y2="-2" width="0.2032" layer="21"/>
+<wire x1="6.3" y1="6" x2="6.3" y2="-2.4" width="0" layer="39"/>
+<wire x1="6.3" y1="-2.4" x2="-6.3" y2="-2.4" width="0" layer="39"/>
+<wire x1="-6.3" y1="-2.4" x2="-6.3" y2="6" width="0" layer="39"/>
+<wire x1="-6.3" y1="6" x2="6.3" y2="6" width="0" layer="39"/>
+<rectangle x1="-0.25" y1="-0.15" x2="0.25" y2="0.15" layer="51"/>
+<rectangle x1="-2.79" y1="-0.15" x2="-2.29" y2="0.15" layer="51"/>
+<rectangle x1="2.29" y1="-0.15" x2="2.79" y2="0.15" layer="51"/>
+<pad name="1" x="-2.54" y="0" drill="0.8" diameter="1.6764"/>
+<pad name="2" x="0" y="0" drill="0.8" diameter="1.6764"/>
+<pad name="3" x="2.54" y="0" drill="0.8" diameter="1.6764"/>
+<text x="-5.8" y="6.2" size="1" layer="25" font="vector" ratio="10">&gt;NAME</text>
+<text x="-5.8" y="-2.6" size="1" layer="27" font="vector" ratio="10" align="top-left">&gt;VALUE</text>
+</package>
+<package name="TSR-1SM" urn="urn:adsk.eagle:footprint:33729405/2">
+<description>&lt;p&gt;&lt;b&gt;Traco TSR-1SM&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Source: www.tracopower.com&lt;/i&gt;&lt;/p&gt;
+&lt;a href="https://r.fipsi.me/gnxTt"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<smd name="1" x="-5.6" y="5.08" dx="1.5" dy="1.5" layer="1" rot="R270"/>
+<smd name="5" x="-5.6" y="-5.08" dx="1.5" dy="1.5" layer="1" rot="R270"/>
+<smd name="7" x="5.6" y="-2.54" dx="1.5" dy="1.5" layer="1" rot="R270"/>
+<smd name="6" x="5.6" y="-5.08" dx="1.5" dy="1.5" layer="1" rot="R270"/>
+<smd name="9" x="5.6" y="2.54" dx="1.5" dy="1.5" layer="1" rot="R270"/>
+<smd name="10" x="5.6" y="5.08" dx="1.5" dy="1.5" layer="1" rot="R270"/>
+<wire x1="4.65" y1="7.6" x2="4.65" y2="-7.6" width="0.2" layer="21"/>
+<wire x1="4.65" y1="-7.6" x2="-4.65" y2="-7.6" width="0.2" layer="21"/>
+<wire x1="-4.65" y1="-7.6" x2="-4.65" y2="7.6" width="0.2" layer="21"/>
+<wire x1="-4.65" y1="7.6" x2="4.65" y2="7.6" width="0.2" layer="21"/>
+<wire x1="6.7" y1="8" x2="-6.7" y2="8" width="0" layer="39"/>
+<wire x1="-6.7" y1="8" x2="-6.7" y2="-8" width="0" layer="39"/>
+<wire x1="-6.7" y1="-8" x2="6.7" y2="-8" width="0" layer="39"/>
+<wire x1="6.7" y1="-8" x2="6.7" y2="8" width="0" layer="39"/>
+<text x="-6.4" y="8.2" size="1" layer="25" font="vector" ratio="10">&gt;NAME</text>
+<text x="0" y="0" size="1" layer="27" font="vector" ratio="10" rot="R270" align="center">&gt;VALUE</text>
+<circle x="-3.8" y="6.7" radius="0.44" width="0" layer="21"/>
+<circle x="-5.4" y="7.6" radius="0.2" width="0" layer="21"/>
+<rectangle x1="4.65" y1="2.04" x2="5.9" y2="3.04" layer="51"/>
+<rectangle x1="4.65" y1="4.58" x2="5.9" y2="5.58" layer="51"/>
+<rectangle x1="4.65" y1="-3.04" x2="5.9" y2="-2.04" layer="51"/>
+<rectangle x1="4.65" y1="-5.58" x2="5.9" y2="-4.58" layer="51"/>
+<rectangle x1="-5.9" y1="4.58" x2="-4.65" y2="5.58" layer="51"/>
+<rectangle x1="-5.9" y1="-5.58" x2="-4.65" y2="-4.58" layer="51"/>
+</package>
+</packages>
+<packages3d>
+<package3d name="TSR-1" urn="urn:adsk.eagle:package:26714421/3" type="model">
+<description>&lt;p&gt;&lt;b&gt;Traco TSR-1&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Source: www.tracopower.com&lt;/i&gt;&lt;/p&gt;
+&lt;a href="https://r.fipsi.me/Azhy3"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="TSR-1"/>
+</packageinstances>
+</package3d>
+<package3d name="TSR-1SM" urn="urn:adsk.eagle:package:33729407/3" type="model">
+<description>&lt;p&gt;&lt;b&gt;Traco TSR-1SM&lt;/b&gt;&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Source: www.tracopower.com&lt;/i&gt;&lt;/p&gt;
+&lt;a href="https://r.fipsi.me/gnxTt"&gt;PAC-Datasheet&lt;/a&gt;</description>
+<packageinstances>
+<packageinstance name="TSR-1SM"/>
+</packageinstances>
+</package3d>
+</packages3d>
+<symbols>
+<symbol name="V-REG">
+<wire x1="-7.62" y1="-5.08" x2="7.62" y2="-5.08" width="0.4064" layer="94"/>
+<wire x1="7.62" y1="-5.08" x2="7.62" y2="2.54" width="0.4064" layer="94"/>
+<wire x1="7.62" y1="2.54" x2="-7.62" y2="2.54" width="0.4064" layer="94"/>
+<wire x1="-7.62" y1="2.54" x2="-7.62" y2="-5.08" width="0.4064" layer="94"/>
+<text x="-7.62" y="5.715" size="1.778" layer="95">&gt;NAME</text>
+<text x="-7.62" y="3.175" size="1.778" layer="96">&gt;VALUE</text>
+<text x="-2.032" y="-4.318" size="1.524" layer="95">GND</text>
+<pin name="VI" x="-10.16" y="0" length="short" direction="in"/>
+<pin name="GND" x="0" y="-7.62" visible="pad" length="short" direction="pas" rot="R90"/>
+<pin name="VO" x="10.16" y="0" length="short" direction="pas" rot="R180"/>
+</symbol>
+</symbols>
+<devicesets>
+<deviceset name="TSR_1-*" prefix="IC">
+<description>&lt;b&gt;Switching Voltage Regulator&lt;/b&gt;
+&lt;h2&gt;TRACO TSR-1(SM) Series&lt;/h2&gt;
+&lt;p&gt;&lt;b&gt;Point-of-Load DC/DC-Converters
+&lt;p&gt;Vi max. 36 V;&amp;nbsp; Vo = (1.2 .. 15)V &amp;plusmn;2%;&amp;nbsp; Io = 0 .. 1 A&lt;/p&gt;
+&lt;p&gt;SIP-Package&lt;br /&gt;(drop-in replacement for 78xx linear voltage regulators in TO220-package, vertically assembled)&lt;/p&gt;
+&lt;p&gt;&lt;i&gt;Source: www.tracopower.com&lt;/p&gt;
+
+
+&lt;hr&gt;
+&lt;p&gt;Technologies:&lt;/p&gt;
+&lt;p&gt;&lt;pre&gt;TSR 1-   Vi (V)       Vo (V) &amp;plusmn;2%   Io = 0 .. 1 A
+&lt;s&gt;      &lt;/s&gt;   &lt;s&gt;          &lt;/s&gt;   &lt;s&gt;          &lt;/s&gt;
+24_      (       generic       )
+2412      4.6 .. 36    1.2
+2415      4.6 .. 36    1.5
+2418      4.6 .. 36    1.8
+2425      4.6 .. 36    2.5
+2433      4.75.. 36    3.3
+2450      6.5 .. 36    5.0
+2465      9.0 .. 36    6.5
+2490     12   .. 36    9.0
+24120    15   .. 36   12
+24150    18   .. 36   15
+&lt;/pre&gt;&lt;/p&gt;
+
+&lt;hr&gt;
+
+&lt;author&gt;&lt;p&gt;&lt;i&gt;Author: Dipl.-Ing. FH Rainer Bayer&lt;br /&gt;
+HHN Hochschule Heilbronn, rainer.bayer@hs-heilbronn.de&lt;br /&gt;
+Ingenieurb&amp;uuml;ro ing-rb, mail@ing-rb.de&lt;/p&gt;&lt;/author&gt;</description>
+<gates>
+<gate name="G$1" symbol="V-REG" x="0" y="0"/>
+</gates>
+<devices>
+<device name="" package="TSR-1">
+<connects>
+<connect gate="G$1" pin="GND" pad="2"/>
+<connect gate="G$1" pin="VI" pad="1"/>
+<connect gate="G$1" pin="VO" pad="3"/>
+</connects>
+<package3dinstances>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:26714421/3"/>
+</package3dinstances>
+<technologies>
+<technology name="2412">
+<attribute name="DATASHEET" value="https://r.fipsi.me/Kw6Aw" constant="no"/>
+<attribute name="OC_CONRAD" value="" constant="no"/>
+<attribute name="OC_DIGIKEY" value="" constant="no"/>
+<attribute name="OC_FARNELL" value="" constant="no"/>
+<attribute name="OC_MOUSER" value="495-TSR1-2412" constant="no"/>
+<attribute name="OC_REICHELT" value="TSR 1-2412" constant="no"/>
+</technology>
+<technology name="24120">
+<attribute name="DATASHEET" value="https://r.fipsi.me/Kw6Aw" constant="no"/>
+<attribute name="OC_CONRAD" value="" constant="no"/>
+<attribute name="OC_DIGIKEY" value="" constant="no"/>
+<attribute name="OC_FARNELL" value="" constant="no"/>
+<attribute name="OC_MOUSER" value="495-TSR-1-24120" constant="no"/>
+<attribute name="OC_REICHELT" value="TSR 1-24120" constant="no"/>
+</technology>
+<technology name="2415">
+<attribute name="DATASHEET" value="https://r.fipsi.me/Kw6Aw" constant="no"/>
+<attribute name="OC_CONRAD" value="" constant="no"/>
+<attribute name="OC_DIGIKEY" value="" constant="no"/>
+<attribute name="OC_FARNELL" value="" constant="no"/>
+<attribute name="OC_MOUSER" value="495-TSR-1-2415" constant="no"/>
+<attribute name="OC_REICHELT" value="TSR 1-2415" constant="no"/>
+</technology>
+<technology name="24150">
+<attribute name="DATASHEET" value="https://r.fipsi.me/Kw6Aw" constant="no"/>
+<attribute name="OC_CONRAD" value="" constant="no"/>
+<attribute name="OC_DIGIKEY" value="" constant="no"/>
+<attribute name="OC_FARNELL" value="" constant="no"/>
+<attribute name="OC_MOUSER" value="495-TSR-1-24150" constant="no"/>
+<attribute name="OC_REICHELT" value="TSR 1-24150" constant="no"/>
+</technology>
+<technology name="2418">
+<attribute name="DATASHEET" value="https://r.fipsi.me/Kw6Aw" constant="no"/>
+<attribute name="OC_CONRAD" value="" constant="no"/>
+<attribute name="OC_DIGIKEY" value="" constant="no"/>
+<attribute name="OC_FARNELL" value="" constant="no"/>
+<attribute name="OC_MOUSER" value="495-TSR1-2418" constant="no"/>
+<attribute name="OC_REICHELT" value="TSR 1-2418" constant="no"/>
+</technology>
+<technology name="2425">
+<attribute name="DATASHEET" value="https://r.fipsi.me/Kw6Aw" constant="no"/>
+<attribute name="OC_CONRAD" value="" constant="no"/>
+<attribute name="OC_DIGIKEY" value="" constant="no"/>
+<attribute name="OC_FARNELL" value="" constant="no"/>
+<attribute name="OC_MOUSER" value="495-TSR1-2425" constant="no"/>
+<attribute name="OC_REICHELT" value="TSR 1-2425" constant="no"/>
+</technology>
+<technology name="2433">
+<attribute name="DATASHEET" value="https://r.fipsi.me/Kw6Aw" constant="no"/>
+<attribute name="OC_CONRAD" value="156671 - 62" constant="no"/>
+<attribute name="OC_DIGIKEY" value="1951-2742-ND" constant="no"/>
+<attribute name="OC_FARNELL" value="1696319" constant="no"/>
+<attribute name="OC_MOUSER" value="495-TSR-1-2433" constant="no"/>
+<attribute name="OC_REICHELT" value="TSR 1-2433" constant="no"/>
+</technology>
+<technology name="2450">
+<attribute name="DATASHEET" value="https://r.fipsi.me/Kw6Aw" constant="no"/>
+<attribute name="OC_CONRAD" value="156673 - 62" constant="no"/>
+<attribute name="OC_DIGIKEY" value="1951-2747-ND" constant="no"/>
+<attribute name="OC_FARNELL" value="1696320" constant="no"/>
+<attribute name="OC_MOUSER" value="495-TSR-1-2450" constant="no"/>
+<attribute name="OC_REICHELT" value="TSR 1-2450" constant="no"/>
+</technology>
+<technology name="2465">
+<attribute name="DATASHEET" value="https://r.fipsi.me/Kw6Aw" constant="no"/>
+<attribute name="OC_CONRAD" value="" constant="no"/>
+<attribute name="OC_DIGIKEY" value="" constant="no"/>
+<attribute name="OC_FARNELL" value="" constant="no"/>
+<attribute name="OC_MOUSER" value="495-TSR-1-2465" constant="no"/>
+<attribute name="OC_REICHELT" value="TSR 1-2465" constant="no"/>
+</technology>
+<technology name="2490">
+<attribute name="DATASHEET" value="https://r.fipsi.me/Kw6Aw" constant="no"/>
+<attribute name="OC_CONRAD" value="" constant="no"/>
+<attribute name="OC_DIGIKEY" value="" constant="no"/>
+<attribute name="OC_FARNELL" value="" constant="no"/>
+<attribute name="OC_MOUSER" value="495-TSR-1-2490" constant="no"/>
+<attribute name="OC_REICHELT" value="TSR 1-2490" constant="no"/>
+</technology>
+</technologies>
+</device>
+<device name="SM" package="TSR-1SM">
+<connects>
+<connect gate="G$1" pin="GND" pad="7 9"/>
+<connect gate="G$1" pin="VI" pad="1"/>
+<connect gate="G$1" pin="VO" pad="5"/>
+</connects>
+<package3dinstances>
+<package3dinstance package3d_urn="urn:adsk.eagle:package:33729407/3"/>
+</package3dinstances>
+<technologies>
+<technology name="2412">
+<attribute name="DATASHEET" value="https://r.fipsi.me/Kw6Aw" constant="no"/>
+<attribute name="OC_CONRAD" value="" constant="no"/>
+<attribute name="OC_FARNELL" value="" constant="no"/>
+<attribute name="OC_MOUSER" value="495-TSR1-2412SM" constant="no"/>
+</technology>
+<technology name="24120">
+<attribute name="DATASHEET" value="https://r.fipsi.me/Kw6Aw" constant="no"/>
+<attribute name="OC_CONRAD" value="" constant="no"/>
+<attribute name="OC_FARNELL" value="" constant="no"/>
+<attribute name="OC_MOUSER" value="495-TSR1-24120SM" constant="no"/>
+</technology>
+<technology name="2415">
+<attribute name="DATASHEET" value="https://r.fipsi.me/Kw6Aw" constant="no"/>
+<attribute name="OC_CONRAD" value="" constant="no"/>
+<attribute name="OC_FARNELL" value="" constant="no"/>
+<attribute name="OC_MOUSER" value="495-TSR1-2415SM" constant="no"/>
+</technology>
+<technology name="24150">
+<attribute name="DATASHEET" value="https://r.fipsi.me/Kw6Aw" constant="no"/>
+<attribute name="OC_CONRAD" value="" constant="no"/>
+<attribute name="OC_FARNELL" value="" constant="no"/>
+<attribute name="OC_MOUSER" value="495-TSR1-24150SM" constant="no"/>
+</technology>
+<technology name="2418">
+<attribute name="DATASHEET" value="https://r.fipsi.me/Kw6Aw" constant="no"/>
+<attribute name="OC_CONRAD" value="" constant="no"/>
+<attribute name="OC_FARNELL" value="" constant="no"/>
+<attribute name="OC_MOUSER" value="495-TSR1-2418SM" constant="no"/>
+</technology>
+<technology name="2425">
+<attribute name="DATASHEET" value="https://r.fipsi.me/Kw6Aw" constant="no"/>
+<attribute name="OC_CONRAD" value="" constant="no"/>
+<attribute name="OC_FARNELL" value="" constant="no"/>
+<attribute name="OC_MOUSER" value="495-TSR1-2425SM" constant="no"/>
+</technology>
+<technology name="2433">
+<attribute name="DATASHEET" value="https://r.fipsi.me/Kw6Aw" constant="no"/>
+<attribute name="OC_CONRAD" value="1511323 - 62" constant="no"/>
+<attribute name="OC_FARNELL" value="3793975" constant="no"/>
+<attribute name="OC_MOUSER" value="495-TSR1-2433SM" constant="no"/>
+</technology>
+<technology name="2450">
+<attribute name="DATASHEET" value="https://r.fipsi.me/Kw6Aw" constant="no"/>
+<attribute name="OC_CONRAD" value="1511324 - 62" constant="no"/>
+<attribute name="OC_FARNELL" value="2848972" constant="no"/>
+<attribute name="OC_MOUSER" value="495-TSR1-2450SM" constant="no"/>
+</technology>
+<technology name="2465">
+<attribute name="DATASHEET" value="https://r.fipsi.me/Kw6Aw" constant="no"/>
+<attribute name="OC_CONRAD" value="" constant="no"/>
+<attribute name="OC_FARNELL" value="" constant="no"/>
+<attribute name="OC_MOUSER" value="495-TSR1-2465SM" constant="no"/>
+</technology>
+<technology name="2490">
+<attribute name="DATASHEET" value="https://r.fipsi.me/Kw6Aw" constant="no"/>
+<attribute name="OC_CONRAD" value="" constant="no"/>
+<attribute name="OC_FARNELL" value="" constant="no"/>
+<attribute name="OC_MOUSER" value="495-TSR1-2490SM" constant="no"/>
+</technology>
+</technologies>
+</device>
+</devices>
+</deviceset>
+</devicesets>
+</library>
 </libraries>
 <attributes>
 <attribute name="AENDERUNG1" value=""/>
@@ -5723,6 +6960,7 @@ type 0207, grid 10 mm&lt;br&gt;
 <schematic_group name="TEENSY3.6" style="continuous"/>
 <schematic_group name="BEDIENELEMENTE" style="continuous"/>
 <schematic_group name="USB1" style="continuous" grouprefs="TEENSY3.6"/>
+<schematic_group name="POWER" style="continuous"/>
 </groups>
 <parts>
 <part name="FRAME1" library="1_Robo-Classic" deviceset="RAHMEN_A4_8Z-19S_RAG" device=""/>
@@ -5741,9 +6979,9 @@ type 0207, grid 10 mm&lt;br&gt;
 <part name="SUPPLY3" library="1_Robo-Supply" deviceset="+3V3" device=""/>
 <part name="SUPPLY4" library="1_Robo-Supply" deviceset="+3V3" device=""/>
 <part name="SUPPLY5" library="1_Robo-Supply" deviceset="+3V3" device=""/>
-<part name="C1" library="1_Robo-Passiv" deviceset="C-EU_*-?" device="C1206" package3d_urn="urn:adsk.eagle:package:26767789/4" technology="100N" value="100n"/>
-<part name="C2" library="1_Robo-Passiv" deviceset="C-EU_*-?" device="C1206" package3d_urn="urn:adsk.eagle:package:26767789/4" technology="100N" value="100n"/>
-<part name="C3" library="1_Robo-Passiv" deviceset="C-EU_*-?" device="C1206" package3d_urn="urn:adsk.eagle:package:26767789/4" technology="100N" value="100n"/>
+<part name="C1" library="1_Robo-Passiv" deviceset="C-EU_*-?" device="C1206" package3d_urn="urn:adsk.eagle:package:26767789/3" technology="100N" value="100n"/>
+<part name="C2" library="1_Robo-Passiv" deviceset="C-EU_*-?" device="C1206" package3d_urn="urn:adsk.eagle:package:26767789/3" technology="100N" value="100n"/>
+<part name="C3" library="1_Robo-Passiv" deviceset="C-EU_*-?" device="C1206" package3d_urn="urn:adsk.eagle:package:26767789/3" technology="100N" value="100n"/>
 <part name="SUPPLY6" library="1_Robo-Supply" deviceset="+3V3" device=""/>
 <part name="SUPPLY7" library="1_Robo-Supply" deviceset="+3V3" device=""/>
 <part name="GND4" library="1_Robo-Supply" deviceset="GND" device=""/>
@@ -5752,11 +6990,11 @@ type 0207, grid 10 mm&lt;br&gt;
 <part name="SUPPLY8" library="1_Robo-Supply" deviceset="+3V3" device=""/>
 <part name="GND8" library="1_Robo-Supply" deviceset="GND" device=""/>
 <part name="SW1" library="1_Robo-Switch" deviceset="SW_SPST-NO-M" device="_SMD" package3d_urn="urn:adsk.eagle:package:26768761/2" value="BTN1"/>
-<part name="R1" library="1_Robo-Passiv" deviceset="R-EU_*-?" device="R1206" package3d_urn="urn:adsk.eagle:package:26767783/4" technology="10K" value="10k"/>
+<part name="R1" library="1_Robo-Passiv" deviceset="R-EU_*-?" device="R1206" package3d_urn="urn:adsk.eagle:package:26767783/3" technology="10K" value="10k"/>
 <part name="SUPPLY15" library="1_Robo-Supply" deviceset="+3V3" device=""/>
 <part name="GND7" library="1_Robo-Supply" deviceset="GND" device=""/>
 <part name="SW2" library="1_Robo-Switch" deviceset="SW_SPST-NO-M" device="_SMD" package3d_urn="urn:adsk.eagle:package:26768761/2" value="BTN2"/>
-<part name="R2" library="1_Robo-Passiv" deviceset="R-EU_*-?" device="R1206" package3d_urn="urn:adsk.eagle:package:26767783/4" technology="10K" value="10k"/>
+<part name="R2" library="1_Robo-Passiv" deviceset="R-EU_*-?" device="R1206" package3d_urn="urn:adsk.eagle:package:26767783/3" technology="10K" value="10k"/>
 <part name="SUPPLY9" library="1_Robo-Supply" deviceset="+3V3" device=""/>
 <part name="J3" library="1_Robo-Connect" deviceset="PSS-1X2" device="G" package3d_urn="urn:adsk.eagle:package:26685192/3" value="ENDMAX"/>
 <part name="J4" library="1_Robo-Connect" deviceset="PSS-1X2" device="G" package3d_urn="urn:adsk.eagle:package:26685192/3" value="ENDMIN"/>
@@ -5764,9 +7002,9 @@ type 0207, grid 10 mm&lt;br&gt;
 <part name="SUPPLY12" library="1_Robo-Supply" deviceset="+3V3" device=""/>
 <part name="GND9" library="1_Robo-Supply" deviceset="GND" device=""/>
 <part name="GND10" library="1_Robo-Supply" deviceset="GND" device=""/>
-<part name="R4" library="1_Robo-Passiv" deviceset="R-EU_*-?" device="R1206" package3d_urn="urn:adsk.eagle:package:26767783/4" technology="10K" value="10k"/>
-<part name="R5" library="1_Robo-Passiv" deviceset="R-EU_*-?" device="R1206" package3d_urn="urn:adsk.eagle:package:26767783/4" technology="10K" value="10k"/>
-<part name="LED11" library="1_Robo-Diode" deviceset="LED-*-?" device="0805" package3d_urn="urn:adsk.eagle:package:26712340/4" technology="WHITE" value="WHITE"/>
+<part name="R4" library="1_Robo-Passiv" deviceset="R-EU_*-?" device="R1206" package3d_urn="urn:adsk.eagle:package:26767783/3" technology="10K" value="10k"/>
+<part name="R5" library="1_Robo-Passiv" deviceset="R-EU_*-?" device="R1206" package3d_urn="urn:adsk.eagle:package:26767783/3" technology="10K" value="10k"/>
+<part name="LED11" library="1_Robo-Diode" deviceset="LED-*-?" device="0805" package3d_urn="urn:adsk.eagle:package:26712340@1/4" technology="WHITE" value="WHITE"/>
 <part name="SW4" library="1_Robo-Switch" deviceset="SW_SPDT" device="_MS-611A" package3d_urn="urn:adsk.eagle:package:26768764/4" value="S1"/>
 <part name="GND108" library="1_Robo-Supply" deviceset="GND" device=""/>
 <part name="GND129" library="1_Robo-Supply" deviceset="GND" device=""/>
@@ -5777,12 +7015,41 @@ type 0207, grid 10 mm&lt;br&gt;
 <part name="GND11" library="1_Robo-Supply" deviceset="GND" device=""/>
 <part name="GND12" library="1_Robo-Supply" deviceset="GND" device=""/>
 <part name="SUPPLY10" library="1_Robo-Supply" deviceset="+5V" device=""/>
-<part name="C4" library="1_Robo-Passiv" deviceset="C-EU_*-?" device="C1206" package3d_urn="urn:adsk.eagle:package:26767789/4" technology="100N" value="100n"/>
+<part name="C4" library="1_Robo-Passiv" deviceset="C-EU_*-?" device="C1206" package3d_urn="urn:adsk.eagle:package:26767789/3" technology="100N" value="100n"/>
 <part name="SKT1" library="2_Robo-Connect-Adjunct" deviceset="BL-1X*" device="" technology="50"/>
 <part name="SUPPLY13" library="1_Robo-Supply" deviceset="+3V3" device=""/>
 <part name="SUPPLY14" library="1_Robo-Supply" deviceset="+3V3" device=""/>
-<part name="C5" library="1_Robo-Passiv" deviceset="C-EU_*-?" device="C1206" package3d_urn="urn:adsk.eagle:package:26767789/4" technology="100N" value="100n"/>
+<part name="C5" library="1_Robo-Passiv" deviceset="C-EU_*-?" device="C1206" package3d_urn="urn:adsk.eagle:package:26767789/3" technology="100N" value="100n"/>
 <part name="GND13" library="1_Robo-Supply" deviceset="GND" device=""/>
+<part name="J7" library="1_Robo-Connect" deviceset="XT60?-M" device="UPB" package3d_urn="urn:adsk.eagle:package:26685200/5" value="AKKU"/>
+<part name="GND14" library="1_Robo-Supply" deviceset="GND" device=""/>
+<part name="SUPPLY16" library="1_Robo-Supply" deviceset="VBAT-3S" device=""/>
+<part name="R10" library="1_Robo-Passiv" deviceset="R-EU_*-?" device="R1206" package3d_urn="urn:adsk.eagle:package:26767783/3" technology="10K" value="10k"/>
+<part name="LED1" library="1_Robo-Diode" deviceset="LED" device="-1206" package3d_urn="urn:adsk.eagle:package:26712349/4" value="ORANGE">
+<attribute name="OC_REICHELT" value="LED EL 1206 OR"/>
+</part>
+<part name="GND43" library="1_Robo-Supply" deviceset="GND" device=""/>
+<part name="SUPPLY49" library="1_Robo-Supply" deviceset="VBAT-3S" device=""/>
+<part name="C9" library="1_Robo-Passiv" deviceset="CPOL-EU_*-?" device="E2.5-6.3" package3d_urn="urn:adsk.eagle:package:26767787/4" technology="100U-25V" value="100µ/25V"/>
+<part name="C11" library="1_Robo-Passiv" deviceset="C-EU_*-?" device="C1206" package3d_urn="urn:adsk.eagle:package:26767789/3" technology="100N" value="100n"/>
+<part name="C10" library="1_Robo-Passiv" deviceset="C-EU_*-?" device="C1206" package3d_urn="urn:adsk.eagle:package:26767789/3" technology="100N" value="100n"/>
+<part name="GND55" library="1_Robo-Supply" deviceset="GND" device=""/>
+<part name="IC3" library="1_Robo-IC" deviceset="TSR_1-*" device="" package3d_urn="urn:adsk.eagle:package:26714421/3" technology="2450" value="TSR_1-2450"/>
+<part name="SUPPLY52" library="1_Robo-Supply" deviceset="+5V" device=""/>
+<part name="C12" library="1_Robo-Passiv" deviceset="CPOL-EU_*-?" device="E2-5" package3d_urn="urn:adsk.eagle:package:26767786/4" technology="100U-16V" value="100µ/16V"/>
+<part name="SUPPLY17" library="1_Robo-Supply" deviceset="VBAT-3S" device=""/>
+<part name="SUPPLY18" library="1_Robo-Supply" deviceset="VBAT-3S" device=""/>
+<part name="LP1" library="1_Robo-Connect" deviceset="SOLDER-PAD" device="10" package3d_urn="urn:adsk.eagle:package:26779404/4"/>
+<part name="LP2" library="1_Robo-Connect" deviceset="SOLDER-PAD" device="10" package3d_urn="urn:adsk.eagle:package:26779404/4"/>
+<part name="LP3" library="1_Robo-Connect" deviceset="SOLDER-PAD" device="10" package3d_urn="urn:adsk.eagle:package:26779404/4"/>
+<part name="LP4" library="1_Robo-Connect" deviceset="SOLDER-PAD" device="10" package3d_urn="urn:adsk.eagle:package:26779404/4"/>
+<part name="LP5" library="1_Robo-Connect" deviceset="SOLDER-PAD" device="10" package3d_urn="urn:adsk.eagle:package:26779404/4"/>
+<part name="LP6" library="1_Robo-Connect" deviceset="SOLDER-PAD" device="10" package3d_urn="urn:adsk.eagle:package:26779404/4"/>
+<part name="LP7" library="1_Robo-Connect" deviceset="SOLDER-PAD" device="10" package3d_urn="urn:adsk.eagle:package:26779404/4"/>
+<part name="LP8" library="1_Robo-Connect" deviceset="SOLDER-PAD" device="10" package3d_urn="urn:adsk.eagle:package:26779404/4"/>
+<part name="LP9" library="1_Robo-Connect" deviceset="SOLDER-PAD" device="10" package3d_urn="urn:adsk.eagle:package:26779404/4"/>
+<part name="LP10" library="1_Robo-Connect" deviceset="SOLDER-PAD" device="10" package3d_urn="urn:adsk.eagle:package:26779404/4"/>
+<part name="LP11" library="1_Robo-Connect" deviceset="SOLDER-PAD" device="10" package3d_urn="urn:adsk.eagle:package:26779404/4"/>
 </parts>
 <sheets>
 <sheet>
@@ -5818,7 +7085,7 @@ type 0207, grid 10 mm&lt;br&gt;
 <attribute name="VALUE" x="228.6" y="137.16" size="1.778" layer="96"/>
 </instance>
 <instance part="MOD1" gate="-BASE" x="116.84" y="124.46" smashed="yes" grouprefs="TEENSY3.6">
-<attribute name="NAME" x="76.2" y="186.0804" size="1.778" layer="95" ratio="10" rot="SR0"/>
+<attribute name="NAME" x="78.74" y="181.0004" size="1.778" layer="95" ratio="10" rot="SR0"/>
 <attribute name="VALUE" x="76.2" y="60.6552" size="1.778" layer="96" ratio="10" rot="SR0"/>
 </instance>
 <instance part="SUPPLY1" gate="+3V3" x="218.44" y="175.26" smashed="yes" grouprefs="TFT-DISPLAY">
@@ -5827,63 +7094,63 @@ type 0207, grid 10 mm&lt;br&gt;
 <instance part="GND1" gate="GND" x="218.44" y="134.62" smashed="yes" grouprefs="TFT-DISPLAY">
 <attribute name="VALUE" x="215.9" y="132.08" size="1.778" layer="96"/>
 </instance>
-<instance part="IC1" gate="G$1" x="50.8" y="33.02" smashed="yes" grouprefs="MOTORTREIBER">
-<attribute name="NAME" x="45.72" y="43.815" size="1.778" layer="95"/>
-<attribute name="VALUE" x="45.72" y="17.78" size="1.778" layer="96"/>
+<instance part="IC1" gate="G$1" x="53.34" y="30.48" smashed="yes" grouprefs="MOTORTREIBER">
+<attribute name="NAME" x="48.26" y="41.275" size="1.778" layer="95"/>
+<attribute name="VALUE" x="48.26" y="15.24" size="1.778" layer="96"/>
 </instance>
-<instance part="IC2" gate="G$1" x="142.24" y="33.02" smashed="yes" grouprefs="MOTORTREIBER">
-<attribute name="NAME" x="137.16" y="43.815" size="1.778" layer="95"/>
-<attribute name="VALUE" x="137.16" y="17.78" size="1.778" layer="96"/>
+<instance part="IC2" gate="G$1" x="144.78" y="30.48" smashed="yes" grouprefs="MOTORTREIBER">
+<attribute name="NAME" x="139.7" y="41.275" size="1.778" layer="95"/>
+<attribute name="VALUE" x="139.7" y="15.24" size="1.778" layer="96"/>
 </instance>
-<instance part="J1" gate="G$1" x="86.36" y="33.02" smashed="yes" grouprefs="MOTORTREIBER">
-<attribute name="NAME" x="80.01" y="38.989" size="1.778" layer="95"/>
-<attribute name="VALUE" x="80.01" y="22.86" size="1.778" layer="96"/>
+<instance part="J1" gate="G$1" x="88.9" y="30.48" smashed="yes" grouprefs="MOTORTREIBER">
+<attribute name="NAME" x="82.55" y="36.449" size="1.778" layer="95"/>
+<attribute name="VALUE" x="82.55" y="20.32" size="1.778" layer="96"/>
 </instance>
-<instance part="J2" gate="G$1" x="177.8" y="33.02" smashed="yes" grouprefs="MOTORTREIBER">
-<attribute name="NAME" x="171.45" y="38.989" size="1.778" layer="95"/>
-<attribute name="VALUE" x="171.45" y="22.86" size="1.778" layer="96"/>
+<instance part="J2" gate="G$1" x="180.34" y="30.48" smashed="yes" grouprefs="MOTORTREIBER">
+<attribute name="NAME" x="173.99" y="36.449" size="1.778" layer="95"/>
+<attribute name="VALUE" x="173.99" y="20.32" size="1.778" layer="96"/>
 </instance>
-<instance part="GND2" gate="GND" x="68.58" y="17.78" smashed="yes" grouprefs="MOTORTREIBER">
-<attribute name="VALUE" x="66.04" y="15.24" size="1.778" layer="96"/>
+<instance part="GND2" gate="GND" x="71.12" y="17.78" smashed="yes" grouprefs="MOTORTREIBER">
+<attribute name="VALUE" x="68.58" y="15.24" size="1.778" layer="96"/>
 </instance>
-<instance part="GND3" gate="GND" x="160.02" y="17.78" smashed="yes" grouprefs="MOTORTREIBER">
-<attribute name="VALUE" x="157.48" y="15.24" size="1.778" layer="96"/>
+<instance part="GND3" gate="GND" x="162.56" y="17.78" smashed="yes" grouprefs="MOTORTREIBER">
+<attribute name="VALUE" x="160.02" y="15.24" size="1.778" layer="96"/>
 </instance>
-<instance part="SUPPLY2" gate="+3V3" x="167.64" y="40.64" smashed="yes" grouprefs="MOTORTREIBER">
-<attribute name="VALUE" x="167.64" y="43.815" size="1.778" layer="96" align="bottom-center"/>
+<instance part="SUPPLY2" gate="+3V3" x="170.18" y="38.1" smashed="yes" grouprefs="MOTORTREIBER">
+<attribute name="VALUE" x="170.18" y="41.275" size="1.778" layer="96" align="bottom-center"/>
 </instance>
-<instance part="SUPPLY3" gate="+3V3" x="76.2" y="40.64" smashed="yes" grouprefs="MOTORTREIBER">
-<attribute name="VALUE" x="76.2" y="43.815" size="1.778" layer="96" align="bottom-center"/>
+<instance part="SUPPLY3" gate="+3V3" x="78.74" y="38.1" smashed="yes" grouprefs="MOTORTREIBER">
+<attribute name="VALUE" x="78.74" y="41.275" size="1.778" layer="96" align="bottom-center"/>
 </instance>
-<instance part="SUPPLY4" gate="+3V3" x="114.3" y="40.64" smashed="yes" grouprefs="MOTORTREIBER">
-<attribute name="VALUE" x="114.3" y="43.815" size="1.778" layer="96" align="bottom-center"/>
+<instance part="SUPPLY4" gate="+3V3" x="116.84" y="38.1" smashed="yes" grouprefs="MOTORTREIBER">
+<attribute name="VALUE" x="116.84" y="41.275" size="1.778" layer="96" align="bottom-center"/>
 </instance>
-<instance part="SUPPLY5" gate="+3V3" x="22.86" y="40.64" smashed="yes" grouprefs="MOTORTREIBER">
-<attribute name="VALUE" x="22.86" y="43.815" size="1.778" layer="96" align="bottom-center"/>
+<instance part="SUPPLY5" gate="+3V3" x="25.4" y="38.1" smashed="yes" grouprefs="MOTORTREIBER">
+<attribute name="VALUE" x="25.4" y="41.275" size="1.778" layer="96" align="bottom-center"/>
 </instance>
-<instance part="C1" gate="G$1" x="10.16" y="30.48" smashed="yes" grouprefs="MOTORTREIBER">
-<attribute name="NAME" x="11.43" y="32.258" size="1.778" layer="95"/>
-<attribute name="VALUE" x="11.43" y="28.702" size="1.778" layer="96" align="top-left"/>
+<instance part="C1" gate="G$1" x="12.7" y="27.94" smashed="yes" grouprefs="MOTORTREIBER">
+<attribute name="NAME" x="13.97" y="29.718" size="1.778" layer="95"/>
+<attribute name="VALUE" x="13.97" y="26.162" size="1.778" layer="96" align="top-left"/>
 </instance>
-<instance part="C2" gate="G$1" x="101.6" y="30.48" smashed="yes" grouprefs="MOTORTREIBER">
-<attribute name="NAME" x="102.87" y="32.258" size="1.778" layer="95"/>
-<attribute name="VALUE" x="102.87" y="28.702" size="1.778" layer="96" align="top-left"/>
+<instance part="C2" gate="G$1" x="104.14" y="27.94" smashed="yes" grouprefs="MOTORTREIBER">
+<attribute name="NAME" x="105.41" y="29.718" size="1.778" layer="95"/>
+<attribute name="VALUE" x="105.41" y="26.162" size="1.778" layer="96" align="top-left"/>
 </instance>
 <instance part="C3" gate="G$1" x="198.12" y="152.4" smashed="yes" grouprefs="TFT-DISPLAY">
 <attribute name="NAME" x="199.39" y="154.178" size="1.778" layer="95"/>
 <attribute name="VALUE" x="199.39" y="150.622" size="1.778" layer="96" align="top-left"/>
 </instance>
-<instance part="SUPPLY6" gate="+3V3" x="10.16" y="40.64" smashed="yes" grouprefs="MOTORTREIBER">
-<attribute name="VALUE" x="10.16" y="43.815" size="1.778" layer="96" align="bottom-center"/>
+<instance part="SUPPLY6" gate="+3V3" x="12.7" y="38.1" smashed="yes" grouprefs="MOTORTREIBER">
+<attribute name="VALUE" x="12.7" y="41.275" size="1.778" layer="96" align="bottom-center"/>
 </instance>
-<instance part="SUPPLY7" gate="+3V3" x="101.6" y="40.64" smashed="yes" grouprefs="MOTORTREIBER">
-<attribute name="VALUE" x="101.6" y="43.815" size="1.778" layer="96" align="bottom-center"/>
+<instance part="SUPPLY7" gate="+3V3" x="104.14" y="38.1" smashed="yes" grouprefs="MOTORTREIBER">
+<attribute name="VALUE" x="104.14" y="41.275" size="1.778" layer="96" align="bottom-center"/>
 </instance>
-<instance part="GND4" gate="GND" x="101.6" y="20.32" smashed="yes" grouprefs="MOTORTREIBER">
-<attribute name="VALUE" x="99.06" y="17.78" size="1.778" layer="96"/>
+<instance part="GND4" gate="GND" x="104.14" y="17.78" smashed="yes" grouprefs="MOTORTREIBER">
+<attribute name="VALUE" x="101.6" y="15.24" size="1.778" layer="96"/>
 </instance>
-<instance part="GND5" gate="GND" x="10.16" y="20.32" smashed="yes" grouprefs="MOTORTREIBER">
-<attribute name="VALUE" x="7.62" y="17.78" size="1.778" layer="96"/>
+<instance part="GND5" gate="GND" x="12.7" y="17.78" smashed="yes" grouprefs="MOTORTREIBER">
+<attribute name="VALUE" x="10.16" y="15.24" size="1.778" layer="96"/>
 </instance>
 <instance part="GND6" gate="GND" x="198.12" y="139.7" smashed="yes" grouprefs="TFT-DISPLAY">
 <attribute name="VALUE" x="195.58" y="137.16" size="1.778" layer="96"/>
@@ -6006,6 +7273,56 @@ type 0207, grid 10 mm&lt;br&gt;
 <instance part="GND13" gate="GND" x="45.72" y="68.58" smashed="yes" grouprefs="TEENSY3.6">
 <attribute name="VALUE" x="43.18" y="66.04" size="1.778" layer="96"/>
 </instance>
+<instance part="SUPPLY17" gate="G$1" x="68.58" y="40.64" smashed="yes" grouprefs="MOTORTREIBER">
+<attribute name="VALUE" x="68.58" y="46.355" size="1.778" layer="96" align="bottom-center"/>
+</instance>
+<instance part="SUPPLY18" gate="G$1" x="160.02" y="40.64" smashed="yes" grouprefs="MOTORTREIBER">
+<attribute name="VALUE" x="160.02" y="46.355" size="1.778" layer="96" align="bottom-center"/>
+</instance>
+<instance part="LP1" gate="1" x="167.64" y="114.3" smashed="yes" rot="R270">
+<attribute name="NAME" x="172.72" y="114.681" size="1.778" layer="95" align="bottom-center"/>
+<attribute name="VALUE" x="170.561" y="114.3" size="1.778" layer="96" rot="R270" align="bottom-center"/>
+</instance>
+<instance part="LP2" gate="1" x="167.64" y="111.76" smashed="yes" rot="R270">
+<attribute name="NAME" x="172.72" y="112.141" size="1.778" layer="95" align="bottom-center"/>
+<attribute name="VALUE" x="170.561" y="111.76" size="1.778" layer="96" rot="R270" align="bottom-center"/>
+</instance>
+<instance part="LP3" gate="1" x="167.64" y="109.22" smashed="yes" rot="R270">
+<attribute name="NAME" x="172.72" y="109.601" size="1.778" layer="95" align="bottom-center"/>
+<attribute name="VALUE" x="170.561" y="109.22" size="1.778" layer="96" rot="R270" align="bottom-center"/>
+</instance>
+<instance part="LP4" gate="1" x="167.64" y="106.68" smashed="yes" rot="R270">
+<attribute name="NAME" x="172.72" y="107.061" size="1.778" layer="95" align="bottom-center"/>
+<attribute name="VALUE" x="170.561" y="106.68" size="1.778" layer="96" rot="R270" align="bottom-center"/>
+</instance>
+<instance part="LP5" gate="1" x="167.64" y="104.14" smashed="yes" rot="R270">
+<attribute name="NAME" x="172.72" y="104.521" size="1.778" layer="95" align="bottom-center"/>
+<attribute name="VALUE" x="170.561" y="104.14" size="1.778" layer="96" rot="R270" align="bottom-center"/>
+</instance>
+<instance part="LP6" gate="1" x="167.64" y="101.6" smashed="yes" rot="R270">
+<attribute name="NAME" x="172.72" y="101.981" size="1.778" layer="95" align="bottom-center"/>
+<attribute name="VALUE" x="170.561" y="101.6" size="1.778" layer="96" rot="R270" align="bottom-center"/>
+</instance>
+<instance part="LP7" gate="1" x="167.64" y="99.06" smashed="yes" rot="R270">
+<attribute name="NAME" x="172.72" y="99.441" size="1.778" layer="95" align="bottom-center"/>
+<attribute name="VALUE" x="170.561" y="99.06" size="1.778" layer="96" rot="R270" align="bottom-center"/>
+</instance>
+<instance part="LP8" gate="1" x="167.64" y="96.52" smashed="yes" rot="R270">
+<attribute name="NAME" x="172.72" y="96.901" size="1.778" layer="95" align="bottom-center"/>
+<attribute name="VALUE" x="170.561" y="96.52" size="1.778" layer="96" rot="R270" align="bottom-center"/>
+</instance>
+<instance part="LP9" gate="1" x="167.64" y="93.98" smashed="yes" rot="R270">
+<attribute name="NAME" x="172.72" y="94.361" size="1.778" layer="95" align="bottom-center"/>
+<attribute name="VALUE" x="170.561" y="93.98" size="1.778" layer="96" rot="R270" align="bottom-center"/>
+</instance>
+<instance part="LP10" gate="1" x="167.64" y="88.9" smashed="yes" rot="R270">
+<attribute name="NAME" x="172.72" y="89.281" size="1.778" layer="95" align="bottom-center"/>
+<attribute name="VALUE" x="170.561" y="88.9" size="1.778" layer="96" rot="R270" align="bottom-center"/>
+</instance>
+<instance part="LP11" gate="1" x="167.64" y="86.36" smashed="yes" rot="R270">
+<attribute name="NAME" x="172.72" y="86.741" size="1.778" layer="95" align="bottom-center"/>
+<attribute name="VALUE" x="170.561" y="86.36" size="1.778" layer="96" rot="R270" align="bottom-center"/>
+</instance>
 </instances>
 <busses>
 </busses>
@@ -6103,23 +7420,21 @@ type 0207, grid 10 mm&lt;br&gt;
 </segment>
 <segment>
 <pinref part="IC1" gate="G$1" pin="GND2"/>
-<wire x1="63.5" y1="38.1" x2="68.58" y2="38.1" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<wire x1="68.58" y1="38.1" x2="68.58" y2="22.86" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="66.04" y1="35.56" x2="71.12" y2="35.56" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="71.12" y1="35.56" x2="71.12" y2="20.32" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
 <pinref part="IC1" gate="G$1" pin="GND1"/>
-<wire x1="63.5" y1="22.86" x2="68.58" y2="22.86" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<wire x1="68.58" y1="22.86" x2="68.58" y2="20.32" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<junction x="68.58" y="22.86" grouprefs="MOTORTREIBER"/>
+<wire x1="66.04" y1="20.32" x2="71.12" y2="20.32" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<junction x="71.12" y="20.32" grouprefs="MOTORTREIBER"/>
 <pinref part="GND2" gate="GND" pin="GND"/>
 </segment>
 <segment>
 <pinref part="IC2" gate="G$1" pin="GND2"/>
-<wire x1="154.94" y1="38.1" x2="160.02" y2="38.1" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="157.48" y1="35.56" x2="162.56" y2="35.56" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
 <pinref part="GND3" gate="GND" pin="GND"/>
-<wire x1="160.02" y1="38.1" x2="160.02" y2="22.86" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="162.56" y1="35.56" x2="162.56" y2="20.32" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
 <pinref part="IC2" gate="G$1" pin="GND1"/>
-<wire x1="160.02" y1="22.86" x2="160.02" y2="20.32" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<wire x1="154.94" y1="22.86" x2="160.02" y2="22.86" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<junction x="160.02" y="22.86" grouprefs="MOTORTREIBER"/>
+<wire x1="157.48" y1="20.32" x2="162.56" y2="20.32" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<junction x="162.56" y="20.32" grouprefs="MOTORTREIBER"/>
 </segment>
 <segment>
 <pinref part="GND6" gate="GND" pin="GND"/>
@@ -6129,12 +7444,12 @@ type 0207, grid 10 mm&lt;br&gt;
 <segment>
 <pinref part="GND5" gate="GND" pin="GND"/>
 <pinref part="C1" gate="G$1" pin="2"/>
-<wire x1="10.16" y1="22.86" x2="10.16" y2="25.4" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="12.7" y1="20.32" x2="12.7" y2="22.86" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
 </segment>
 <segment>
 <pinref part="GND4" gate="GND" pin="GND"/>
 <pinref part="C2" gate="G$1" pin="2"/>
-<wire x1="101.6" y1="22.86" x2="101.6" y2="25.4" width="0.1524" layer="91"/>
+<wire x1="104.14" y1="20.32" x2="104.14" y2="22.86" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
 </segment>
 <segment>
 <pinref part="GND8" gate="GND" pin="GND"/>
@@ -6204,58 +7519,58 @@ type 0207, grid 10 mm&lt;br&gt;
 </segment>
 <segment>
 <pinref part="IC2" gate="G$1" pin="VDD"/>
-<wire x1="154.94" y1="25.4" x2="167.64" y2="25.4" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<wire x1="167.64" y1="25.4" x2="167.64" y2="38.1" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="157.48" y1="22.86" x2="170.18" y2="22.86" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="170.18" y1="22.86" x2="170.18" y2="35.56" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
 <pinref part="SUPPLY2" gate="+3V3" pin="+3V3"/>
 </segment>
 <segment>
 <pinref part="IC1" gate="G$1" pin="VDD"/>
-<wire x1="63.5" y1="25.4" x2="76.2" y2="25.4" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<wire x1="76.2" y1="25.4" x2="76.2" y2="38.1" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="66.04" y1="22.86" x2="78.74" y2="22.86" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="78.74" y1="22.86" x2="78.74" y2="35.56" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
 <pinref part="SUPPLY3" gate="+3V3" pin="+3V3"/>
 </segment>
 <segment>
 <pinref part="IC2" gate="G$1" pin="MS3"/>
-<wire x1="129.54" y1="33.02" x2="127" y2="33.02" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<wire x1="127" y1="33.02" x2="127" y2="35.56" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="132.08" y1="30.48" x2="129.54" y2="30.48" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="129.54" y1="30.48" x2="129.54" y2="33.02" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
 <pinref part="IC2" gate="G$1" pin="MS1"/>
-<wire x1="127" y1="35.56" x2="127" y2="38.1" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<wire x1="127" y1="38.1" x2="129.54" y2="38.1" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="129.54" y1="33.02" x2="129.54" y2="35.56" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="129.54" y1="35.56" x2="132.08" y2="35.56" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
 <pinref part="IC2" gate="G$1" pin="MS2"/>
-<wire x1="129.54" y1="35.56" x2="127" y2="35.56" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<junction x="127" y="35.56" grouprefs="MOTORTREIBER"/>
-<wire x1="127" y1="35.56" x2="114.3" y2="35.56" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<wire x1="114.3" y1="35.56" x2="114.3" y2="38.1" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="132.08" y1="33.02" x2="129.54" y2="33.02" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<junction x="129.54" y="33.02" grouprefs="MOTORTREIBER"/>
+<wire x1="129.54" y1="33.02" x2="116.84" y2="33.02" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="116.84" y1="33.02" x2="116.84" y2="35.56" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
 <pinref part="IC2" gate="G$1" pin="!SLP"/>
-<wire x1="129.54" y1="27.94" x2="127" y2="27.94" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<wire x1="127" y1="27.94" x2="127" y2="30.48" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<junction x="127" y="33.02" grouprefs="MOTORTREIBER"/>
+<wire x1="132.08" y1="25.4" x2="129.54" y2="25.4" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="129.54" y1="25.4" x2="129.54" y2="27.94" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<junction x="129.54" y="30.48" grouprefs="MOTORTREIBER"/>
 <pinref part="IC2" gate="G$1" pin="!RST"/>
-<wire x1="127" y1="30.48" x2="127" y2="33.02" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<wire x1="129.54" y1="30.48" x2="127" y2="30.48" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<junction x="127" y="30.48" grouprefs="MOTORTREIBER"/>
+<wire x1="129.54" y1="27.94" x2="129.54" y2="30.48" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="132.08" y1="27.94" x2="129.54" y2="27.94" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<junction x="129.54" y="27.94" grouprefs="MOTORTREIBER"/>
 <pinref part="SUPPLY4" gate="+3V3" pin="+3V3"/>
 </segment>
 <segment>
 <pinref part="IC1" gate="G$1" pin="!SLP"/>
-<wire x1="38.1" y1="27.94" x2="35.56" y2="27.94" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<wire x1="35.56" y1="27.94" x2="35.56" y2="30.48" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="40.64" y1="25.4" x2="38.1" y2="25.4" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="38.1" y1="25.4" x2="38.1" y2="27.94" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
 <pinref part="IC1" gate="G$1" pin="MS1"/>
-<wire x1="35.56" y1="30.48" x2="35.56" y2="33.02" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<wire x1="35.56" y1="33.02" x2="35.56" y2="35.56" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<wire x1="35.56" y1="35.56" x2="35.56" y2="38.1" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<wire x1="35.56" y1="38.1" x2="38.1" y2="38.1" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="38.1" y1="27.94" x2="38.1" y2="30.48" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="38.1" y1="30.48" x2="38.1" y2="33.02" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="38.1" y1="33.02" x2="38.1" y2="35.56" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="38.1" y1="35.56" x2="40.64" y2="35.56" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
 <pinref part="IC1" gate="G$1" pin="MS2"/>
-<wire x1="38.1" y1="35.56" x2="35.56" y2="35.56" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<junction x="35.56" y="35.56" grouprefs="MOTORTREIBER"/>
+<wire x1="40.64" y1="33.02" x2="38.1" y2="33.02" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<junction x="38.1" y="33.02" grouprefs="MOTORTREIBER"/>
 <pinref part="IC1" gate="G$1" pin="MS3"/>
-<wire x1="38.1" y1="33.02" x2="35.56" y2="33.02" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<junction x="35.56" y="33.02" grouprefs="MOTORTREIBER"/>
+<wire x1="40.64" y1="30.48" x2="38.1" y2="30.48" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<junction x="38.1" y="30.48" grouprefs="MOTORTREIBER"/>
 <pinref part="IC1" gate="G$1" pin="!RST"/>
-<wire x1="38.1" y1="30.48" x2="35.56" y2="30.48" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<junction x="35.56" y="30.48" grouprefs="MOTORTREIBER"/>
-<wire x1="35.56" y1="35.56" x2="22.86" y2="35.56" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<wire x1="22.86" y1="35.56" x2="22.86" y2="38.1" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="40.64" y1="27.94" x2="38.1" y2="27.94" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<junction x="38.1" y="27.94" grouprefs="MOTORTREIBER"/>
+<wire x1="38.1" y1="33.02" x2="25.4" y2="33.02" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="25.4" y1="33.02" x2="25.4" y2="35.56" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
 <pinref part="SUPPLY5" gate="+3V3" pin="+3V3"/>
 </segment>
 <segment>
@@ -6266,12 +7581,12 @@ type 0207, grid 10 mm&lt;br&gt;
 <segment>
 <pinref part="C1" gate="G$1" pin="1"/>
 <pinref part="SUPPLY6" gate="+3V3" pin="+3V3"/>
-<wire x1="10.16" y1="35.56" x2="10.16" y2="38.1" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="12.7" y1="33.02" x2="12.7" y2="35.56" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
 </segment>
 <segment>
 <pinref part="C2" gate="G$1" pin="1"/>
 <pinref part="SUPPLY7" gate="+3V3" pin="+3V3"/>
-<wire x1="101.6" y1="35.56" x2="101.6" y2="38.1" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="104.14" y1="33.02" x2="104.14" y2="35.56" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
 </segment>
 <segment>
 <pinref part="R1" gate="G$1" pin="2"/>
@@ -6319,88 +7634,76 @@ type 0207, grid 10 mm&lt;br&gt;
 </segment>
 <segment>
 <pinref part="IC2" gate="G$1" pin="!EN"/>
-<wire x1="129.54" y1="40.64" x2="127" y2="40.64" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<label x="127" y="40.64" size="1.27" layer="95" rot="R180" xref="yes" grouprefs="MOTORTREIBER"/>
+<wire x1="132.08" y1="38.1" x2="129.54" y2="38.1" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<label x="129.54" y="38.1" size="1.27" layer="95" rot="R180" xref="yes" grouprefs="MOTORTREIBER"/>
 </segment>
 <segment>
 <pinref part="IC1" gate="G$1" pin="!EN"/>
-<wire x1="38.1" y1="40.64" x2="35.56" y2="40.64" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<label x="35.56" y="40.64" size="1.27" layer="95" rot="R180" xref="yes" grouprefs="MOTORTREIBER"/>
+<wire x1="40.64" y1="38.1" x2="38.1" y2="38.1" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<label x="38.1" y="38.1" size="1.27" layer="95" rot="R180" xref="yes" grouprefs="MOTORTREIBER"/>
 </segment>
 </net>
 <net name="N$1" class="0">
 <segment>
 <pinref part="IC2" gate="G$1" pin="2B"/>
 <pinref part="J2" gate="G$1" pin="1"/>
-<wire x1="154.94" y1="35.56" x2="170.18" y2="35.56" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="157.48" y1="33.02" x2="172.72" y2="33.02" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
 </segment>
 </net>
 <net name="N$2" class="0">
 <segment>
 <pinref part="IC2" gate="G$1" pin="2A"/>
 <pinref part="J2" gate="G$1" pin="2"/>
-<wire x1="154.94" y1="33.02" x2="170.18" y2="33.02" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="157.48" y1="30.48" x2="172.72" y2="30.48" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
 </segment>
 </net>
 <net name="N$3" class="0">
 <segment>
 <pinref part="IC2" gate="G$1" pin="1A"/>
 <pinref part="J2" gate="G$1" pin="3"/>
-<wire x1="154.94" y1="30.48" x2="170.18" y2="30.48" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="157.48" y1="27.94" x2="172.72" y2="27.94" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
 </segment>
 </net>
 <net name="N$4" class="0">
 <segment>
 <pinref part="IC2" gate="G$1" pin="1B"/>
 <pinref part="J2" gate="G$1" pin="4"/>
-<wire x1="154.94" y1="27.94" x2="170.18" y2="27.94" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="157.48" y1="25.4" x2="172.72" y2="25.4" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
 </segment>
 </net>
 <net name="N$5" class="0">
 <segment>
 <pinref part="IC1" gate="G$1" pin="1B"/>
 <pinref part="J1" gate="G$1" pin="4"/>
-<wire x1="63.5" y1="27.94" x2="78.74" y2="27.94" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="66.04" y1="25.4" x2="81.28" y2="25.4" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
 </segment>
 </net>
 <net name="N$6" class="0">
 <segment>
 <pinref part="IC1" gate="G$1" pin="1A"/>
 <pinref part="J1" gate="G$1" pin="3"/>
-<wire x1="63.5" y1="30.48" x2="78.74" y2="30.48" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="66.04" y1="27.94" x2="81.28" y2="27.94" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
 </segment>
 </net>
 <net name="N$7" class="0">
 <segment>
 <pinref part="IC1" gate="G$1" pin="2A"/>
 <pinref part="J1" gate="G$1" pin="2"/>
-<wire x1="63.5" y1="33.02" x2="78.74" y2="33.02" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="66.04" y1="30.48" x2="81.28" y2="30.48" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
 </segment>
 </net>
 <net name="N$8" class="0">
 <segment>
 <pinref part="IC1" gate="G$1" pin="2B"/>
 <pinref part="J1" gate="G$1" pin="1"/>
-<wire x1="63.5" y1="35.56" x2="78.74" y2="35.56" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-</segment>
-</net>
-<net name="VMOT" class="0">
-<segment>
-<pinref part="IC1" gate="G$1" pin="VMOT"/>
-<wire x1="63.5" y1="40.64" x2="66.04" y2="40.64" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<label x="66.04" y="40.64" size="1.27" layer="95" xref="yes" grouprefs="MOTORTREIBER"/>
-</segment>
-<segment>
-<pinref part="IC2" gate="G$1" pin="VMOT"/>
-<wire x1="154.94" y1="40.64" x2="157.48" y2="40.64" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<label x="157.48" y="40.64" size="1.27" layer="95" xref="yes" grouprefs="MOTORTREIBER"/>
+<wire x1="66.04" y1="33.02" x2="81.28" y2="33.02" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
 </segment>
 </net>
 <net name="STEP1" class="0">
 <segment>
 <pinref part="IC2" gate="G$1" pin="STEP"/>
-<wire x1="129.54" y1="25.4" x2="127" y2="25.4" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<label x="127" y="25.4" size="1.27" layer="95" rot="R180" xref="yes" grouprefs="MOTORTREIBER"/>
+<wire x1="132.08" y1="22.86" x2="129.54" y2="22.86" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<label x="129.54" y="22.86" size="1.27" layer="95" rot="R180" xref="yes" grouprefs="MOTORTREIBER"/>
 </segment>
 <segment>
 <pinref part="MOD1" gate="-BASE" pin="14/PTD1"/>
@@ -6411,8 +7714,8 @@ type 0207, grid 10 mm&lt;br&gt;
 <net name="DIR1" class="0">
 <segment>
 <pinref part="IC2" gate="G$1" pin="DIR"/>
-<wire x1="129.54" y1="22.86" x2="124.46" y2="22.86" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<label x="124.46" y="22.86" size="1.27" layer="95" rot="R180" xref="yes" grouprefs="MOTORTREIBER"/>
+<wire x1="132.08" y1="20.32" x2="127" y2="20.32" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<label x="127" y="20.32" size="1.27" layer="95" rot="R180" xref="yes" grouprefs="MOTORTREIBER"/>
 </segment>
 <segment>
 <pinref part="MOD1" gate="-BASE" pin="15/PTC0"/>
@@ -6423,8 +7726,8 @@ type 0207, grid 10 mm&lt;br&gt;
 <net name="STEP0" class="0">
 <segment>
 <pinref part="IC1" gate="G$1" pin="STEP"/>
-<wire x1="38.1" y1="25.4" x2="35.56" y2="25.4" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<label x="35.56" y="25.4" size="1.27" layer="95" rot="R180" xref="yes" grouprefs="MOTORTREIBER"/>
+<wire x1="40.64" y1="22.86" x2="38.1" y2="22.86" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<label x="38.1" y="22.86" size="1.27" layer="95" rot="R180" xref="yes" grouprefs="MOTORTREIBER"/>
 </segment>
 <segment>
 <pinref part="MOD1" gate="-BASE" pin="22/PTC1"/>
@@ -6435,8 +7738,8 @@ type 0207, grid 10 mm&lt;br&gt;
 <net name="DIR0" class="0">
 <segment>
 <pinref part="IC1" gate="G$1" pin="DIR"/>
-<wire x1="38.1" y1="22.86" x2="33.02" y2="22.86" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
-<label x="33.02" y="22.86" size="1.27" layer="95" rot="R180" xref="yes" grouprefs="MOTORTREIBER"/>
+<wire x1="40.64" y1="20.32" x2="35.56" y2="20.32" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<label x="35.56" y="20.32" size="1.27" layer="95" rot="R180" xref="yes" grouprefs="MOTORTREIBER"/>
 </segment>
 <segment>
 <pinref part="MOD1" gate="-BASE" pin="23/PTC2"/>
@@ -6551,10 +7854,100 @@ type 0207, grid 10 mm&lt;br&gt;
 <junction x="60.96" y="83.82" grouprefs="TEENSY3.6"/>
 </segment>
 </net>
+<net name="VBAT-3S" class="0">
+<segment>
+<pinref part="IC1" gate="G$1" pin="VMOT"/>
+<wire x1="66.04" y1="38.1" x2="68.58" y2="38.1" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<pinref part="SUPPLY17" gate="G$1" pin="VBAT-3S"/>
+</segment>
+<segment>
+<pinref part="IC2" gate="G$1" pin="VMOT"/>
+<wire x1="157.48" y1="38.1" x2="160.02" y2="38.1" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<pinref part="SUPPLY18" gate="G$1" pin="VBAT-3S"/>
+</segment>
+</net>
+<net name="N$9" class="0">
+<segment>
+<pinref part="LP1" gate="1" pin="MP"/>
+<pinref part="MOD1" gate="-BASE" pin="24/PTE26"/>
+<wire x1="165.1" y1="114.3" x2="162.56" y2="114.3" width="0.1524" layer="91"/>
+</segment>
+</net>
+<net name="N$10" class="0">
+<segment>
+<pinref part="MOD1" gate="-BASE" pin="25/PTA5"/>
+<pinref part="LP2" gate="1" pin="MP"/>
+<wire x1="162.56" y1="111.76" x2="165.1" y2="111.76" width="0.1524" layer="91"/>
+</segment>
+</net>
+<net name="N$11" class="0">
+<segment>
+<pinref part="MOD1" gate="-BASE" pin="26/PTA14"/>
+<pinref part="LP3" gate="1" pin="MP"/>
+<wire x1="162.56" y1="109.22" x2="165.1" y2="109.22" width="0.1524" layer="91"/>
+</segment>
+</net>
+<net name="N$12" class="0">
+<segment>
+<pinref part="MOD1" gate="-BASE" pin="27/PTA15"/>
+<pinref part="LP4" gate="1" pin="MP"/>
+<wire x1="162.56" y1="106.68" x2="165.1" y2="106.68" width="0.1524" layer="91"/>
+</segment>
+</net>
+<net name="N$13" class="0">
+<segment>
+<pinref part="MOD1" gate="-BASE" pin="28/PTA16"/>
+<pinref part="LP5" gate="1" pin="MP"/>
+<wire x1="162.56" y1="104.14" x2="165.1" y2="104.14" width="0.1524" layer="91"/>
+</segment>
+</net>
+<net name="N$14" class="0">
+<segment>
+<pinref part="MOD1" gate="-BASE" pin="29/PTB18"/>
+<pinref part="LP6" gate="1" pin="MP"/>
+<wire x1="162.56" y1="101.6" x2="165.1" y2="101.6" width="0.1524" layer="91"/>
+</segment>
+</net>
+<net name="N$15" class="0">
+<segment>
+<pinref part="MOD1" gate="-BASE" pin="30/PTB19"/>
+<pinref part="LP7" gate="1" pin="MP"/>
+<wire x1="162.56" y1="99.06" x2="165.1" y2="99.06" width="0.1524" layer="91"/>
+</segment>
+</net>
+<net name="N$16" class="0">
+<segment>
+<pinref part="MOD1" gate="-BASE" pin="31/PTB10"/>
+<pinref part="LP8" gate="1" pin="MP"/>
+<wire x1="162.56" y1="96.52" x2="165.1" y2="96.52" width="0.1524" layer="91"/>
+</segment>
+</net>
+<net name="N$17" class="0">
+<segment>
+<pinref part="MOD1" gate="-BASE" pin="32/PTB11"/>
+<pinref part="LP9" gate="1" pin="MP"/>
+<wire x1="162.56" y1="93.98" x2="165.1" y2="93.98" width="0.1524" layer="91"/>
+</segment>
+</net>
+<net name="N$18" class="0">
+<segment>
+<pinref part="LP10" gate="1" pin="MP"/>
+<pinref part="MOD1" gate="-BASE" pin="33/PTE24"/>
+<wire x1="165.1" y1="88.9" x2="162.56" y2="88.9" width="0.1524" layer="91"/>
+</segment>
+</net>
+<net name="N$20" class="0">
+<segment>
+<pinref part="LP11" gate="1" pin="MP"/>
+<pinref part="MOD1" gate="-BASE" pin="34/PTE25"/>
+<wire x1="165.1" y1="86.36" x2="162.56" y2="86.36" width="0.1524" layer="91"/>
+</segment>
+</net>
 </nets>
 </sheet>
 <sheet>
 <plain>
+<text x="48.26" y="177.8" size="3.81" layer="97" grouprefs="POWER">POWER_IN</text>
 </plain>
 <instances>
 <instance part="FRAME2" gate="G$1" x="0" y="0" smashed="yes">
@@ -6580,10 +7973,141 @@ type 0207, grid 10 mm&lt;br&gt;
 <attribute name="PROJEKT" x="90.932" y="4.572" size="2.54" layer="95" font="fixed"/>
 <attribute name="LAST_DATE_TIME" x="245.872" y="0.635" size="1.778" layer="95" font="fixed"/>
 </instance>
+<instance part="J7" gate="G$1" x="15.24" y="154.94" smashed="yes" rot="MR0" grouprefs="POWER">
+<attribute name="NAME" x="17.78745" y="160.40938125" size="1.778" layer="95" rot="MR0"/>
+<attribute name="VALUE" x="17.7882" y="147.053709375" size="1.778" layer="96" rot="MR0"/>
+</instance>
+<instance part="GND14" gate="GND" x="22.86" y="147.32" smashed="yes" grouprefs="POWER">
+<attribute name="VALUE" x="20.32" y="144.78" size="1.778" layer="96"/>
+</instance>
+<instance part="SUPPLY16" gate="G$1" x="22.86" y="162.56" smashed="yes" grouprefs="POWER">
+<attribute name="VALUE" x="22.86" y="168.275" size="1.778" layer="96" align="bottom-center"/>
+</instance>
+<instance part="R10" gate="G$1" x="35.56" y="144.78" smashed="yes" rot="R90" grouprefs="POWER">
+<attribute name="NAME" x="34.036" y="144.78" size="1.778" layer="95" rot="R90" align="bottom-center"/>
+<attribute name="VALUE" x="37.084" y="144.78" size="1.778" layer="96" rot="R90" align="top-center"/>
+</instance>
+<instance part="LED1" gate="G$1" x="35.56" y="154.94" smashed="yes" grouprefs="POWER">
+<attribute name="NAME" x="37.592" y="154.94" size="1.778" layer="95" rot="R90" align="top-center"/>
+<attribute name="VALUE" x="30.861" y="154.94" size="1.778" layer="96" rot="R90" align="bottom-center"/>
+<attribute name="OC_REICHELT" x="35.56" y="154.94" size="1.27" layer="96" display="off"/>
+</instance>
+<instance part="GND43" gate="GND" x="35.56" y="134.62" smashed="yes" grouprefs="POWER">
+<attribute name="VALUE" x="33.02" y="132.08" size="1.778" layer="96"/>
+</instance>
+<instance part="SUPPLY49" gate="G$1" x="48.26" y="162.56" smashed="yes" grouprefs="POWER">
+<attribute name="VALUE" x="48.26" y="168.275" size="1.778" layer="96" align="bottom-center"/>
+</instance>
+<instance part="C9" gate="G$1" x="48.26" y="149.86" smashed="yes" grouprefs="POWER">
+<attribute name="NAME" x="49.784" y="152.273" size="1.778" layer="95"/>
+<attribute name="VALUE" x="49.784" y="147.447" size="1.778" layer="96" align="top-left"/>
+</instance>
+<instance part="C11" gate="G$1" x="93.98" y="149.86" smashed="yes" grouprefs="POWER">
+<attribute name="NAME" x="95.25" y="151.638" size="1.778" layer="95"/>
+<attribute name="VALUE" x="95.25" y="148.082" size="1.778" layer="96" align="top-left"/>
+</instance>
+<instance part="C10" gate="G$1" x="63.5" y="149.86" smashed="yes" grouprefs="POWER">
+<attribute name="NAME" x="64.77" y="151.638" size="1.778" layer="95"/>
+<attribute name="VALUE" x="64.77" y="148.082" size="1.778" layer="96" align="top-left"/>
+</instance>
+<instance part="GND55" gate="GND" x="78.74" y="137.16" smashed="yes" grouprefs="POWER">
+<attribute name="VALUE" x="76.2" y="134.62" size="1.778" layer="96"/>
+</instance>
+<instance part="IC3" gate="G$1" x="78.74" y="157.48" smashed="yes" grouprefs="POWER">
+<attribute name="NAME" x="71.12" y="163.195" size="1.778" layer="95"/>
+<attribute name="VALUE" x="71.12" y="160.655" size="1.778" layer="96"/>
+</instance>
+<instance part="SUPPLY52" gate="+5V" x="101.6" y="162.56" smashed="yes" grouprefs="POWER">
+<attribute name="VALUE" x="101.6" y="165.735" size="1.778" layer="96" align="bottom-center"/>
+</instance>
+<instance part="C12" gate="G$1" x="101.6" y="149.86" smashed="yes" grouprefs="POWER">
+<attribute name="NAME" x="103.124" y="152.273" size="1.778" layer="95"/>
+<attribute name="VALUE" x="103.124" y="147.447" size="1.778" layer="96" align="top-left"/>
+</instance>
 </instances>
 <busses>
 </busses>
 <nets>
+<net name="GND" class="0">
+<segment>
+<pinref part="J7" gate="G$1" pin="-"/>
+<wire x1="20.32" y1="152.4" x2="22.86" y2="152.4" width="0.1524" layer="91" grouprefs="POWER"/>
+<pinref part="GND14" gate="GND" pin="GND"/>
+<wire x1="22.86" y1="152.4" x2="22.86" y2="149.86" width="0.1524" layer="91" grouprefs="POWER"/>
+</segment>
+<segment>
+<pinref part="R10" gate="G$1" pin="1"/>
+<pinref part="GND43" gate="GND" pin="GND"/>
+<wire x1="35.56" y1="139.7" x2="35.56" y2="137.16" width="0.1524" layer="91" grouprefs="POWER"/>
+</segment>
+<segment>
+<wire x1="48.26" y1="142.24" x2="48.26" y2="144.78" width="0.1524" layer="91" grouprefs="POWER"/>
+<wire x1="78.74" y1="139.7" x2="78.74" y2="142.24" width="0.1524" layer="91" grouprefs="POWER"/>
+<wire x1="48.26" y1="142.24" x2="63.5" y2="142.24" width="0.1524" layer="91" grouprefs="POWER"/>
+<junction x="78.74" y="142.24" grouprefs="POWER"/>
+<wire x1="63.5" y1="142.24" x2="78.74" y2="142.24" width="0.1524" layer="91" grouprefs="POWER"/>
+<wire x1="93.98" y1="142.24" x2="93.98" y2="144.78" width="0.1524" layer="91" grouprefs="POWER"/>
+<wire x1="78.74" y1="142.24" x2="93.98" y2="142.24" width="0.1524" layer="91" grouprefs="POWER"/>
+<wire x1="63.5" y1="144.78" x2="63.5" y2="142.24" width="0.1524" layer="91" grouprefs="POWER"/>
+<junction x="63.5" y="142.24" grouprefs="POWER"/>
+<wire x1="78.74" y1="142.24" x2="78.74" y2="149.86" width="0.1524" layer="91" grouprefs="POWER"/>
+<wire x1="93.98" y1="142.24" x2="101.6" y2="142.24" width="0.1524" layer="91" grouprefs="POWER"/>
+<junction x="93.98" y="142.24" grouprefs="POWER"/>
+<wire x1="101.6" y1="144.78" x2="101.6" y2="142.24" width="0.1524" layer="91" grouprefs="POWER"/>
+<pinref part="C9" gate="G$1" pin="-"/>
+<pinref part="C11" gate="G$1" pin="2"/>
+<pinref part="C10" gate="G$1" pin="2"/>
+<pinref part="GND55" gate="GND" pin="GND"/>
+<pinref part="IC3" gate="G$1" pin="GND"/>
+<pinref part="C12" gate="G$1" pin="-"/>
+</segment>
+</net>
+<net name="N$19" class="0">
+<segment>
+<pinref part="LED1" gate="G$1" pin="C"/>
+<pinref part="R10" gate="G$1" pin="2"/>
+<wire x1="35.56" y1="152.4" x2="35.56" y2="149.86" width="0.1524" layer="91" grouprefs="POWER"/>
+</segment>
+</net>
+<net name="VBAT-3S" class="0">
+<segment>
+<wire x1="63.5" y1="154.94" x2="63.5" y2="157.48" width="0.1524" layer="91" grouprefs="POWER"/>
+<junction x="63.5" y="157.48" grouprefs="POWER"/>
+<wire x1="63.5" y1="157.48" x2="68.58" y2="157.48" width="0.1524" layer="91" grouprefs="POWER"/>
+<wire x1="48.26" y1="160.02" x2="48.26" y2="157.48" width="0.1524" layer="91" grouprefs="POWER"/>
+<wire x1="48.26" y1="157.48" x2="63.5" y2="157.48" width="0.1524" layer="91" grouprefs="POWER"/>
+<wire x1="48.26" y1="154.94" x2="48.26" y2="157.48" width="0.1524" layer="91" grouprefs="POWER"/>
+<junction x="48.26" y="157.48" grouprefs="POWER"/>
+<pinref part="SUPPLY49" gate="G$1" pin="VBAT-3S"/>
+<pinref part="C9" gate="G$1" pin="+"/>
+<pinref part="C10" gate="G$1" pin="1"/>
+<pinref part="IC3" gate="G$1" pin="VI"/>
+<pinref part="SUPPLY16" gate="G$1" pin="VBAT-3S"/>
+<wire x1="22.86" y1="160.02" x2="22.86" y2="157.48" width="0.1524" layer="91" grouprefs="POWER"/>
+<pinref part="J7" gate="G$1" pin="+"/>
+<wire x1="22.86" y1="157.48" x2="20.32" y2="157.48" width="0.1524" layer="91" grouprefs="POWER"/>
+<pinref part="LED1" gate="G$1" pin="A"/>
+<wire x1="22.86" y1="157.48" x2="35.56" y2="157.48" width="0.1524" layer="91" grouprefs="POWER"/>
+<junction x="22.86" y="157.48" grouprefs="POWER"/>
+<wire x1="48.26" y1="157.48" x2="35.56" y2="157.48" width="0.1524" layer="91"/>
+<junction x="35.56" y="157.48"/>
+</segment>
+</net>
+<net name="+5V" class="0">
+<segment>
+<wire x1="101.6" y1="157.48" x2="93.98" y2="157.48" width="0.1524" layer="91" grouprefs="POWER"/>
+<wire x1="101.6" y1="160.02" x2="101.6" y2="157.48" width="0.1524" layer="91" grouprefs="POWER"/>
+<wire x1="93.98" y1="154.94" x2="93.98" y2="157.48" width="0.1524" layer="91" grouprefs="POWER"/>
+<junction x="93.98" y="157.48" grouprefs="POWER"/>
+<wire x1="88.9" y1="157.48" x2="93.98" y2="157.48" width="0.1524" layer="91" grouprefs="POWER"/>
+<junction x="101.6" y="157.48" grouprefs="POWER"/>
+<wire x1="101.6" y1="157.48" x2="101.6" y2="154.94" width="0.1524" layer="91" grouprefs="POWER"/>
+<pinref part="C11" gate="G$1" pin="1"/>
+<pinref part="IC3" gate="G$1" pin="VO"/>
+<pinref part="SUPPLY52" gate="+5V" pin="+5V"/>
+<pinref part="C12" gate="G$1" pin="+"/>
+</segment>
+</net>
 </nets>
 </sheet>
 </sheets>
