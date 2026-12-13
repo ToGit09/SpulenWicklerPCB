@@ -1,0 +1,248 @@
+name: EAGLE Docu
+
+# Erzeugt aus allen .sch/.brd-Dateien im Repo:
+#   - Schaltplan- und Board-Renderings (SVG + PNG)
+#   - PDFs: Schaltplan, Board und eine Gesamt-Doku (Deckblatt, Schaltplan, Board, Stückliste, Prüfbericht)
+#   - Interaktive BOM (InteractiveHtmlBom)
+#   - Stückliste (CSV) und einen automatischen Prüfbericht
+# Auf main: Veröffentlichung auf dem Branch `eagle-docs` und auf GitHub Pages.
+# Bei Tags: zusätzlich ZIP-Anhang am Release.
+
+on:
+  push:
+    branches: ['**']
+    tags: ['**']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      hires:
+        description: 'HiRes-Renderings via eagle-runner erzeugen'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eagle-docu-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IBOM_VERSION: v2.12.0
+  PYTHON_VERSION: '3.12'
+
+jobs:
+  doku-hosted:
+    name: Doku rendern
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # für korrekte "Speicher-Datum"-Angaben pro Datei
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Systempakete (Cairo, Schriften)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libcairo2 fonts-dejavu-core
+
+      - name: Python-Pakete
+        run: |
+          pip install -r scripts/requirements.txt
+          pip install --no-deps "git+https://github.com/openscopeproject/InteractiveHtmlBom.git@${IBOM_VERSION}"
+
+      - name: Interaktive BOM
+        shell: bash
+        run: |
+          mkdir -p site/iBOM
+          mapfile -t boards < <(git ls-files '*.brd')
+          if [ ${#boards[@]} -eq 0 ]; then echo "Keine .brd-Dateien gefunden."; exit 0; fi
+          for b in "${boards[@]}"; do
+            echo "::group::iBOM $b"
+            INTERACTIVE_HTML_BOM_NO_DISPLAY=1 generate_interactive_bom "$b" \
+              --no-browser --dark-mode \
+              --dest-dir "$PWD/site/iBOM" --name-format '%f_ibom' \
+              --include-tracks --include-nets \
+              --highlight-pin1 selected \
+              --checkboxes 'Bestellt,Bestückt' \
+              --bom-view left-right --layer-view FB \
+              || echo "::warning file=$b::iBOM-Erzeugung fehlgeschlagen"
+            echo "::endgroup::"
+          done
+
+      - name: Schaltplan, Board, PDFs, Stückliste, Prüfbericht
+        shell: bash
+        run: |
+          mapfile -t files < <(git ls-files '*.sch' '*.brd')
+          if [ ${#files[@]} -eq 0 ]; then echo "Keine EAGLE-Dateien gefunden."; mkdir -p site; exit 0; fi
+          python3 scripts/eagle_render.py --out site --png-dpi 150 "${files[@]}"
+
+      - name: Upload Doku
+        uses: actions/upload-artifact@v6
+        with:
+          name: docu-hosted
+          path: site/
+          include-hidden-files: true
+          if-no-files-found: error
+
+  # Optional: selbstgehosteter Runner mit eagle-runner (Repo-Variable EAGLE_RUNNER_ENABLED=true,
+  # Runner-Label "eagle"). Dessen Ergebnisse überschreiben gleichnamige Dateien der Hosted-Doku.
+  doku-eagle:
+    name: eagle-runner Doku
+    if: vars.EAGLE_RUNNER_ENABLED == 'true'
+    continue-on-error: true
+    timeout-minutes: 30
+    runs-on: [self-hosted, eagle]
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: eagle-runner Doku
+        shell: bash
+        run: |
+          shopt -s nullglob
+          boards=($(find . -name '*.brd' -not -path './.git/*'))
+          for b in "${boards[@]}"; do
+            name="$(basename "$b")"
+            eagle-runner --default --json "${name%.*}"
+          done
+          command -v povray-cleanup >/dev/null 2>&1 && povray-cleanup || true
+
+      - name: Upload eagle-runner Doku
+        uses: actions/upload-artifact@v6
+        with:
+          name: eagle-runner-docu
+          path: |
+            renders/
+            pdfs/
+            3D/
+          if-no-files-found: ignore
+
+  doku-eagle-hires:
+    name: eagle-runner HiRes
+    if: vars.EAGLE_RUNNER_ENABLED == 'true' && inputs.hires == true
+    continue-on-error: true
+    timeout-minutes: 60
+    runs-on: [self-hosted, eagle]
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: eagle-runner HiRes Doku
+        shell: bash
+        run: |
+          shopt -s nullglob
+          boards=($(find . -name '*.brd' -not -path './.git/*'))
+          for b in "${boards[@]}"; do
+            name="$(basename "$b")"
+            eagle-runner --default -q -i "${name%.*}"
+          done
+          command -v povray-cleanup >/dev/null 2>&1 && povray-cleanup || true
+
+      - name: Upload eagle-runner HiRes Doku
+        uses: actions/upload-artifact@v6
+        with:
+          name: eagle-runner-docu-hires
+          path: |
+            renders/
+            pdfs/
+            3D/
+          if-no-files-found: ignore
+
+  publish:
+    name: Veröffentlichen (eagle-docs, Release)
+    needs: [doku-hosted, doku-eagle, doku-eagle-hires]
+    if: >-
+      always() &&
+      github.event_name != 'pull_request' &&
+      needs.doku-hosted.result == 'success' &&
+      (needs.doku-eagle.result == 'success' || needs.doku-eagle.result == 'skipped') &&
+      (needs.doku-eagle-hires.result == 'success' || needs.doku-eagle-hires.result == 'skipped') &&
+      (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Hosted-Doku laden
+        uses: actions/download-artifact@v7
+        with:
+          name: docu-hosted
+          path: site
+
+      - name: eagle-runner-Doku überlagern
+        uses: actions/download-artifact@v7
+        with:
+          name: eagle-runner-docu
+          path: site
+        continue-on-error: true
+
+      - name: eagle-runner-HiRes-Doku überlagern
+        uses: actions/download-artifact@v7
+        with:
+          name: eagle-runner-docu-hires
+          path: site
+        continue-on-error: true
+
+      - name: Inhalt
+        run: find site -type f | sort
+
+      - name: Upload Gesamt-Doku
+        uses: actions/upload-artifact@v6
+        with:
+          name: eagle-docu
+          path: site/
+          include-hidden-files: true
+
+      - name: Auf Branch eagle-docs veröffentlichen
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          work="$RUNNER_TEMP/eagle-docs"
+          cp -r site "$work"
+          cd "$work"
+          git init -q -b eagle-docs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "EAGLE-Doku für ${GITHUB_SHA::8}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" eagle-docs
+
+      - name: Pages-Artefakt
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/
+
+      - name: Doku an Release anhängen
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          (cd site && zip -qr "../eagle-docu-${GITHUB_REF_NAME}.zip" .)
+          gh release create "${GITHUB_REF_NAME}" "eagle-docu-${GITHUB_REF_NAME}.zip" \
+            --repo "${GITHUB_REPOSITORY}" --title "${GITHUB_REF_NAME}" \
+            --notes "EAGLE-Dokumentation: Renderings, PDFs, interaktive BOM, Stückliste, Prüfbericht" \
+            || gh release upload "${GITHUB_REF_NAME}" "eagle-docu-${GITHUB_REF_NAME}.zip" --repo "${GITHUB_REPOSITORY}" --clobber
+
+  # GitHub Pages: einmalig unter Settings → Pages → Source "GitHub Actions" aktivieren.
+  # Solange Pages nicht aktiv ist, schlägt nur dieser Job fehl (der Workflow bleibt grün).
+  pages:
+    name: GitHub Pages
+    needs: publish
+    if: always() && needs.publish.result == 'success' && github.ref == 'refs/heads/main'
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

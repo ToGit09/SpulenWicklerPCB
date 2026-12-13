@@ -1,0 +1,6 @@
+# Abhaengigkeiten fuer scripts/eagle_render.py (EAGLE-Doku-Pipeline)
+cairosvg>=2.7
+shapely>=2.0
+pypdf>=4.0
+# fuer InteractiveHtmlBom (wird separat mit --no-deps installiert)
+jsonschema>=4.0
