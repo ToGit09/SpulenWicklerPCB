@@ -3,13 +3,13 @@
 <eagle version="9.6.2">
 <drawing>
 <settings>
-<setting alwaysvectorfont="yes"/>
+<setting alwaysvectorfont="no"/>
 <setting verticaltext="up"/>
 </settings>
 <grid distance="0.5" unitdist="mm" unit="mm" style="lines" multiple="2" display="yes" altdistance="0.1" altunitdist="mm" altunit="mm"/>
 <layers>
 <layer number="1" name="Top" color="4" fill="1" visible="yes" active="yes"/>
-<layer number="2" name="Route2" color="16" fill="1" visible="yes" active="yes"/>
+<layer number="2" name="Route2" color="16" fill="1" visible="no" active="no"/>
 <layer number="3" name="Route3" color="17" fill="1" visible="no" active="no"/>
 <layer number="4" name="Route4" color="18" fill="1" visible="no" active="no"/>
 <layer number="5" name="Route5" color="19" fill="1" visible="no" active="no"/>
@@ -22,7 +22,7 @@
 <layer number="12" name="Route12" color="20" fill="1" visible="no" active="no"/>
 <layer number="13" name="Route13" color="21" fill="1" visible="no" active="no"/>
 <layer number="14" name="Route14" color="22" fill="1" visible="no" active="no"/>
-<layer number="15" name="Route15" color="23" fill="1" visible="yes" active="yes"/>
+<layer number="15" name="Route15" color="23" fill="1" visible="no" active="no"/>
 <layer number="16" name="Bottom" color="1" fill="1" visible="yes" active="yes"/>
 <layer number="17" name="Pads" color="2" fill="1" visible="yes" active="yes"/>
 <layer number="18" name="Vias" color="2" fill="1" visible="yes" active="yes"/>
@@ -998,18 +998,15 @@ grid 2 mm, diameter 5 mm&lt;br&gt;
 <clearance class="3" value="0.3"/>
 </class>
 </classes>
-<designrules name="RAG_DRC_4Layer_Eurocircuits">
+<designrules name="RAG_DRC_2Layer_Eurocircuits">
 <description language="de">
-
-
-
 
 &lt;p&gt;
 &lt;b&gt;RAG-EAGLE design rules&lt;/b&gt;&lt;br&gt;
 &lt;br&gt;
-Setup for &lt;b&gt;4-layer PatternClass6 BaseCopperO35 eCDefault&lt;/b&gt;
+Setup for &lt;b&gt;2-layer PatternClass6 BaseCopperO35 eCDefault&lt;/b&gt;
 &lt;p&gt;
- The option &lt;b&gt;Sizes-Minimum Drill&lt;/b&gt; is set to 0.3mm. This minimum drill endsize can be set lower if needed. Values below 0.25mm will result in a higher DrillClassification. For details see the Eurocircuits Classification overview.
+ The option &lt;b&gt;Sizes-Minimum Drill&lt;/b&gt; is set to 0.35mm. This minimum drill endsize can be set lower if needed. Values below 0.25mm will result in a higher DrillClassification. For details see the Eurocircuits Classification overview.
 &lt;p&gt;
 &lt;u&gt;Extra Notes:&lt;/u&gt;&lt;br&gt;
 - Round SMD pads as per IPC-7351A, corner radius is 25% of the shorter side of the pad but not more than 0.25mm&lt;br&gt;
@@ -1028,13 +1025,10 @@ If you need lower minimum values, please contact PCB representative.
 
 
 
-
-
-
 &lt;p&gt;
 &lt;b&gt;Eurocircuits-EAGLE design rules&lt;/b&gt;&lt;br&gt;
 &lt;br&gt;
-Setup for &lt;b&gt;4-layer PatternClass6 BaseCopperO18 eCDefault&lt;/b&gt;
+Setup for &lt;b&gt;2-layer PatternClass6 BaseCopperO18 eCDefault&lt;/b&gt;
 &lt;p&gt;
  The option &lt;b&gt;Sizes-Minimum Drill&lt;/b&gt; is set to 0.35mm. This minimum drill endsize can be set lower if needed. Values below 0.25mm will result in a higher DrillClassification. For details see the Eurocircuits Classification overview.
 &lt;p&gt;
@@ -1052,9 +1046,9 @@ If you need lower minimum values, please use a different Eurocircuits-EAGLE desi
 &lt;p&gt;
 Your Eurocircuits Team
 </description>
-<param name="layerSetup" value="(1+2*15+16)"/>
+<param name="layerSetup" value="(1*16)"/>
 <param name="mtCopper" value="0.035mm 0.035mm 0.035mm 0.035mm 0.035mm 0.035mm 0.035mm 0.035mm 0.035mm 0.035mm 0.035mm 0.035mm 0.035mm 0.035mm 0.035mm 0.035mm"/>
-<param name="mtIsolate" value="0.2mm 0.71mm 0.36mm 0.2mm 0.2mm 0.2mm 0.2mm 0.15mm 0.2mm 0.15mm 0.2mm 0.15mm 0.2mm 0.15mm 0.2mm"/>
+<param name="mtIsolate" value="1.55mm 0.71mm 0.36mm 0.2mm 0.2mm 0.2mm 0.2mm 0.15mm 0.2mm 0.15mm 0.2mm 0.15mm 0.2mm 0.15mm 0.2mm"/>
 <param name="mdWireWire" value="0.15mm"/>
 <param name="mdWirePad" value="0.15mm"/>
 <param name="mdWireVia" value="0.15mm"/>
@@ -1070,7 +1064,7 @@ Your Eurocircuits Team
 <param name="mdDrill" value="0.35mm"/>
 <param name="mdSmdStop" value="0mil"/>
 <param name="msWidth" value="0.15mm"/>
-<param name="msDrill" value="0.3mm"/>
+<param name="msDrill" value="0.35mm"/>
 <param name="msMicroVia" value="25mm"/>
 <param name="msBlindViaRatio" value="0.5"/>
 <param name="rvPadTop" value="0.25"/>
@@ -1895,17 +1889,12 @@ Your Eurocircuits Team
 <contactref element="C9" pad="+"/>
 <contactref element="C10" pad="1"/>
 <contactref element="IC3" pad="1"/>
-<polygon width="0.3" layer="2">
-<vertex x="-54" y="45.5"/>
-<vertex x="-54" y="-40.5"/>
-<vertex x="-48.5" y="-46"/>
-<vertex x="51.5" y="-46"/>
-<vertex x="57" y="-40.5"/>
-<vertex x="57" y="39.5"/>
-<vertex x="51" y="45.5"/>
-</polygon>
-<wire x1="40.73" y1="-25" x2="40.6" y2="-22" width="0" layer="19" extent="16-16"/>
+<wire x1="4.89" y1="-0.15" x2="4.39" y2="20.35" width="0" layer="19" extent="1-1"/>
+<wire x1="29" y1="-25.04" x2="4.89" y2="-0.15" width="0" layer="19" extent="1-1"/>
 <wire x1="26" y1="-32.1" x2="29" y2="-25.04" width="0" layer="19" extent="1-1"/>
+<wire x1="34.9" y1="-34" x2="26" y2="-32.1" width="0" layer="19" extent="1-1"/>
+<wire x1="40.73" y1="-25" x2="34.9" y2="-34" width="0" layer="19" extent="1-1"/>
+<wire x1="40.6" y1="-22" x2="40.73" y2="-25" width="0" layer="19" extent="16-16"/>
 </signal>
 <signal name="N$18">
 <contactref element="LP10" pad="LP"/>
@@ -1973,100 +1962,6 @@ Your Eurocircuits Team
 <mfgpreviewcolor name="coppercolor" color="0xFFFFBF00"/>
 <mfgpreviewcolor name="substratecolor" color="0xFF786E46"/>
 </mfgpreviewcolors>
-<errors>
-<approved hash="7,39,345235afc9afc852"/>
-<approved hash="7,39,e97de8801480157d"/>
-<approved hash="7,39,0fd00e2df22df3d0"/>
-<approved hash="7,39,cb61ca9c369c3761"/>
-<approved hash="7,39,64989e989b656165"/>
-<approved hash="7,39,3e1c3fe1c3e1c21c"/>
-<approved hash="7,39,e1f3e00e1c0e1df3"/>
-<approved hash="7,39,1fdb1a24e024e5db"/>
-<approved hash="7,39,ec07160713f8e9f8"/>
-<approved hash="7,39,ab06aefb54fb5106"/>
-<approved hash="18,29,c4eb361d9f1e56d8"/>
-<approved hash="18,29,74460bf7952f0736"/>
-<approved hash="18,29,8440afdbeb0ed1b3"/>
-<approved hash="18,29,ee0ece4dc969c926"/>
-<approved hash="18,29,5765becc4adf5f5f"/>
-<approved hash="18,29,21f025aba5a8a1f3"/>
-<approved hash="18,29,902d514169cea30b"/>
-<approved hash="18,29,4415659da3ac9e2a"/>
-<approved hash="18,29,4353278dad934d40"/>
-<approved hash="18,29,944fb08351d912a3"/>
-<approved hash="18,29,f5931c9ec0e59c72"/>
-<approved hash="18,29,ff93d580661e3f74"/>
-<approved hash="18,29,d28097141e89c2e9"/>
-<approved hash="18,29,52914e41b85da752"/>
-<approved hash="18,29,ae68b14cb5d75a73"/>
-<approved hash="18,29,e038ef836f80603b"/>
-<approved hash="18,29,92ba7bb566cd703f"/>
-<approved hash="18,29,b234ed3c82d26f85"/>
-<approved hash="18,29,0fc208761b841c30"/>
-<approved hash="18,29,d23bc8aeb111e67f"/>
-<approved hash="18,29,60e5899a53cebc99"/>
-<approved hash="18,29,a9b850016fb0ad06"/>
-<approved hash="18,29,cbe8d3b353b04beb"/>
-<approved hash="18,29,a3adae612e6223ae"/>
-<approved hash="18,29,3be67eaccd289462"/>
-<approved hash="18,29,46cd60074af11659"/>
-<approved hash="18,29,8acf7b0b666369ec"/>
-<approved hash="18,29,df91c745b77aa266"/>
-<approved hash="18,29,2797ca26934e8fdc"/>
-<approved hash="18,29,6250e1b82f8cc191"/>
-<approved hash="18,29,cabecda132a835b7"/>
-<approved hash="18,29,7f823d03321e1349"/>
-<approved hash="18,29,5e8c5ed16d556d08"/>
-<approved hash="18,29,184d5b58d59f7bab"/>
-<approved hash="18,29,228c22d113551308"/>
-<approved hash="18,30,fa25d1978d074316"/>
-<approved hash="18,30,c425eff0a8606616"/>
-<approved hash="18,30,9dfa36777dfa0e9b"/>
-<approved hash="18,30,d825f3277ab7b416"/>
-<approved hash="18,30,4eb1fe6477049869"/>
-<approved hash="18,30,188eaa4cee755006"/>
-<approved hash="18,30,dafc59db447d7877"/>
-<approved hash="18,30,da25f1ddc74d0916"/>
-<approved hash="18,30,da25f1001990d716"/>
-<approved hash="3,16,6d0719b319fd6d49"/>
-<approved hash="3,16,6f9ce468e5346ec0"/>
-<approved hash="3,16,a6e8443c05414ab7"/>
-<approved hash="3,16,784c87bb88137ce5"/>
-<approved hash="3,16,d4fbe40fe687d673"/>
-<approved hash="3,16,8df2504613705151"/>
-<approved hash="3,16,fc90046407bdff49"/>
-<approved hash="3,16,669361271e7e5650"/>
-<approved hash="3,16,50335343af3f6bf5"/>
-<approved hash="3,16,76f10305c1ce1926"/>
-<approved hash="3,16,1135ff05bcfdfadc"/>
-<approved hash="3,16,2c7598bf82692ef9"/>
-<approved hash="3,16,faac261821f8fd4c"/>
-<approved hash="3,16,64c906bd0a076873"/>
-<approved hash="3,16,74940060078b737f"/>
-<approved hash="3,16,755a01ae01847570"/>
-<approved hash="3,16,76f5a801a8617695"/>
-<approved hash="3,16,fdeb434307b91871"/>
-<approved hash="3,16,f4fd0100014185ad"/>
-<approved hash="3,16,cdec04181ab7d343"/>
-<approved hash="18,29,3b340e361cd95957"/>
-<approved hash="18,29,3e46ebdf8b80db3e"/>
-<approved hash="18,29,b90f8ed31b385bf0"/>
-<approved hash="18,29,90d48e4b18ea9e74"/>
-<approved hash="18,29,f73cee2eeb742d15"/>
-<approved hash="18,29,dc529e1578b524a4"/>
-<approved hash="18,29,2c7daec24ed4f643"/>
-<approved hash="18,29,75fa31dfb452ca5c"/>
-<approved hash="18,29,3a363a3bc14bc146"/>
-<approved hash="18,29,1aaaf3c2606572c2"/>
-<approved hash="18,29,d016f9c5a3c56562"/>
-<approved hash="18,29,fe5fff674d674c5f"/>
-<approved hash="18,29,4a515a1b3b9651da"/>
-<approved hash="18,29,be5cbf64b164b05c"/>
-<approved hash="18,29,de8bc2820bed65e2"/>
-<approved hash="18,29,b1838168af628efb"/>
-<approved hash="18,29,09dd31c6b187f994"/>
-<approved hash="18,29,56dc6681f9229a59"/>
-</errors>
 </board>
 </drawing>
 <compatibility>
