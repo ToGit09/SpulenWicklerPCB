@@ -11,8 +11,8 @@ Roboter-AG BZM · Bildungszentrum Markdorf
 [![EAGLE](https://img.shields.io/badge/EAGLE-9.6-f26f21)](#pipeline)
 
 [📘 Online-Doku](https://togit09.github.io/SpulenWicklerPCB/) ·
-[🔍 iBOM](https://togit09.github.io/SpulenWicklerPCB/iBOM/DasSwitchBoard_ibom.html) ·
-[✅ Prüfbericht](https://github.com/ToGit09/SpulenWicklerPCB/blob/eagle-docs/checks/DasSwitchBoard-checks.md)
+[🔍 iBOM](https://togit09.github.io/SpulenWicklerPCB/iBOM/SpulenwicklerInterface_ibom.html) ·
+[✅ Prüfbericht](https://github.com/ToGit09/SpulenWicklerPCB/blob/eagle-docs/checks/SpulenwicklerInterface-checks.md)
 
 </div>
 
@@ -22,7 +22,7 @@ Roboter-AG BZM · Bildungszentrum Markdorf
 
 | Board | Funktion |
 |---|---|
-| **DasSwitchBoard** | Teensy 3.6 als Steuerung, 2 × Pololu-A4988-Schrittmotortreiber für zwei Achsen und ein 2,4"-TFT-Touchdisplay am SPI-Bus zur Bedienung |
+| **SpulenwicklerInterface** | Teensy 3.6 als Steuerung, 2 × Pololu-A4988-Schrittmotortreiber für zwei Achsen und ein 2,4"-TFT-Touchdisplay am SPI-Bus zur Bedienung |
 
 ### Stückliste
 
@@ -34,40 +34,40 @@ Roboter-AG BZM · Bildungszentrum Markdorf
 
 ### Dokumente
 
-| | DasSwitchBoard |
+| | SpulenwicklerInterface |
 |---|---|
-| 📕 Gesamt-Doku (PDF) | [DasSwitchBoard-doku.pdf](https://github.com/ToGit09/SpulenWicklerPCB/raw/eagle-docs/pdfs/DasSwitchBoard-doku.pdf) |
-| 📐 Schaltplan (PDF) | [DasSwitchBoard-schematic.pdf](https://github.com/ToGit09/SpulenWicklerPCB/raw/eagle-docs/pdfs/DasSwitchBoard-schematic.pdf) |
-| 🟩 Board (PDF) | [DasSwitchBoard-board.pdf](https://github.com/ToGit09/SpulenWicklerPCB/raw/eagle-docs/pdfs/DasSwitchBoard-board.pdf) |
-| 🔍 Interaktive BOM | [öffnen](https://togit09.github.io/SpulenWicklerPCB/iBOM/DasSwitchBoard_ibom.html) · [Alternative](https://raw.githack.com/ToGit09/SpulenWicklerPCB/eagle-docs/iBOM/DasSwitchBoard_ibom.html) |
-| 📋 Stückliste (CSV) | [DasSwitchBoard-bom.csv](https://github.com/ToGit09/SpulenWicklerPCB/blob/eagle-docs/bom/DasSwitchBoard-bom.csv) |
-| ✅ Prüfbericht | [DasSwitchBoard-checks.md](https://github.com/ToGit09/SpulenWicklerPCB/blob/eagle-docs/checks/DasSwitchBoard-checks.md) |
+| 📕 Gesamt-Doku (PDF) | [SpulenwicklerInterface-doku.pdf](https://github.com/ToGit09/SpulenWicklerPCB/raw/eagle-docs/pdfs/SpulenwicklerInterface-doku.pdf) |
+| 📐 Schaltplan (PDF) | [SpulenwicklerInterface-schematic.pdf](https://github.com/ToGit09/SpulenWicklerPCB/raw/eagle-docs/pdfs/SpulenwicklerInterface-schematic.pdf) |
+| 🟩 Board (PDF) | [SpulenwicklerInterface-board.pdf](https://github.com/ToGit09/SpulenWicklerPCB/raw/eagle-docs/pdfs/SpulenwicklerInterface-board.pdf) |
+| 🔍 Interaktive BOM | [öffnen](https://togit09.github.io/SpulenWicklerPCB/iBOM/SpulenwicklerInterface_ibom.html) · [Alternative](https://raw.githack.com/ToGit09/SpulenWicklerPCB/eagle-docs/iBOM/SpulenwicklerInterface_ibom.html) |
+| 📋 Stückliste (CSV) | [SpulenwicklerInterface-bom.csv](https://github.com/ToGit09/SpulenWicklerPCB/blob/eagle-docs/bom/SpulenwicklerInterface-bom.csv) |
+| ✅ Prüfbericht | [SpulenwicklerInterface-checks.md](https://github.com/ToGit09/SpulenWicklerPCB/blob/eagle-docs/checks/SpulenwicklerInterface-checks.md) |
 
 > [!NOTE]
 > Das Board ist noch in Arbeit: Die A4988-Treiber sind im Schaltplan noch nicht verdrahtet, das Layout ist nicht
 > geroutet. Den aktuellen Stand zeigt der automatische
-> [Prüfbericht](https://github.com/ToGit09/SpulenWicklerPCB/blob/eagle-docs/checks/DasSwitchBoard-checks.md).
+> [Prüfbericht](https://github.com/ToGit09/SpulenWicklerPCB/blob/eagle-docs/checks/SpulenwicklerInterface-checks.md).
 
 ---
 
-## DasSwitchBoard
+## SpulenwicklerInterface
 
 | Oberseite | Unterseite |
 |:---:|:---:|
-| [![DasSwitchBoard Oberseite](https://raw.githubusercontent.com/ToGit09/SpulenWicklerPCB/eagle-docs/renders/DasSwitchBoard-top.png)](https://github.com/ToGit09/SpulenWicklerPCB/blob/eagle-docs/renders/DasSwitchBoard-top.svg) | [![DasSwitchBoard Unterseite](https://raw.githubusercontent.com/ToGit09/SpulenWicklerPCB/eagle-docs/renders/DasSwitchBoard-bottom.png)](https://github.com/ToGit09/SpulenWicklerPCB/blob/eagle-docs/renders/DasSwitchBoard-bottom.svg) |
+| [![SpulenwicklerInterface Oberseite](https://raw.githubusercontent.com/ToGit09/SpulenWicklerPCB/eagle-docs/renders/SpulenwicklerInterface-top.png)](https://github.com/ToGit09/SpulenWicklerPCB/blob/eagle-docs/renders/SpulenwicklerInterface-top.svg) | [![SpulenwicklerInterface Unterseite](https://raw.githubusercontent.com/ToGit09/SpulenWicklerPCB/eagle-docs/renders/SpulenwicklerInterface-bottom.png)](https://github.com/ToGit09/SpulenWicklerPCB/blob/eagle-docs/renders/SpulenwicklerInterface-bottom.svg) |
 
 <details>
 <summary><b>Schaltplan</b></summary>
 
 **Blatt 1 – Teensy 3.6, Touchdisplay (SPI) und Schrittmotortreiber**
-[![DasSwitchBoard Blatt 1](https://raw.githubusercontent.com/ToGit09/SpulenWicklerPCB/eagle-docs/renders/DasSwitchBoard-sheet1.png)](https://github.com/ToGit09/SpulenWicklerPCB/blob/eagle-docs/renders/DasSwitchBoard-sheet1.svg)
+[![SpulenwicklerInterface Blatt 1](https://raw.githubusercontent.com/ToGit09/SpulenWicklerPCB/eagle-docs/renders/SpulenwicklerInterface-sheet1.png)](https://github.com/ToGit09/SpulenWicklerPCB/blob/eagle-docs/renders/SpulenwicklerInterface-sheet1.svg)
 
 </details>
 
 <details>
 <summary><b>Layout</b> (alle Lagen, Luftlinien)</summary>
 
-[![DasSwitchBoard Layout](https://raw.githubusercontent.com/ToGit09/SpulenWicklerPCB/eagle-docs/renders/DasSwitchBoard-layout.png)](https://github.com/ToGit09/SpulenWicklerPCB/blob/eagle-docs/renders/DasSwitchBoard-layout.svg)
+[![SpulenwicklerInterface Layout](https://raw.githubusercontent.com/ToGit09/SpulenWicklerPCB/eagle-docs/renders/SpulenwicklerInterface-layout.png)](https://github.com/ToGit09/SpulenWicklerPCB/blob/eagle-docs/renders/SpulenwicklerInterface-layout.svg)
 
 </details>
 

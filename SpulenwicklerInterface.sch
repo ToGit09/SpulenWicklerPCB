@@ -6767,7 +6767,7 @@ Ingenieurb&amp;uuml;ro ing-rb, mail@ing-rb.de&lt;/p&gt;&lt;/author&gt;</descript
 <attribute name="DATUM3" value=""/>
 <attribute name="ERSATZ_FUER" value="DasSwitchBoard V1.0"/>
 <attribute name="ERSETZT_DURCH" value="DasSwitchBoard V2.0"/>
-<attribute name="ERSTELLER" value="Rafael Günther"/>
+<attribute name="ERSTELLER" value="Tobias Schauer"/>
 <attribute name="IGNORE_RENUMBER" value="TP"/>
 <attribute name="NAME1" value=""/>
 <attribute name="NAME2" value=""/>
