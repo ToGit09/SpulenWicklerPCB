@@ -6811,7 +6811,6 @@ Ingenieurb&amp;uuml;ro ing-rb, mail@ing-rb.de&lt;/p&gt;&lt;/author&gt;</descript
 </groups>
 <parts>
 <part name="FRAME1" library="1_Robo-Classic" deviceset="RAHMEN_A4_8Z-19S_RAG" device=""/>
-<part name="FRAME2" library="1_Robo-Classic" deviceset="RAHMEN_A4_8Z-19S_RAG" device=""/>
 <part name="DISPLAY1" library="1_Robo-Modul" deviceset="2.4_TFT_TOUCHDISPLAY" device="" package3d_urn="urn:adsk.eagle:package:26717916/7"/>
 <part name="SUPPLY1" library="1_Robo-Supply" deviceset="+3V3" device=""/>
 <part name="GND1" library="1_Robo-Supply" deviceset="GND" device=""/>
@@ -8034,39 +8033,6 @@ Ingenieurb&amp;uuml;ro ing-rb, mail@ing-rb.de&lt;/p&gt;&lt;/author&gt;</descript
 <label x="73.66" y="91.44" size="1.27" layer="95" xref="yes"/>
 </segment>
 </net>
-</nets>
-</sheet>
-<sheet>
-<plain>
-</plain>
-<instances>
-<instance part="FRAME2" gate="G$1" x="0" y="0" smashed="yes">
-<attribute name="SHEET" x="275.59" y="0.635" size="1.778" layer="95"/>
-<attribute name="DRAWING_NAME" x="245.872" y="6.35" size="1.778" layer="95" font="fixed"/>
-<attribute name="AENDERUNG1" x="0.635" y="3.81" size="1.778" layer="95" font="fixed"/>
-<attribute name="AENDERUNG2" x="0.635" y="6.35" size="1.778" layer="95" font="fixed"/>
-<attribute name="AENDERUNG3" x="0.635" y="8.89" size="1.778" layer="95" font="fixed"/>
-<attribute name="BEARBEITET" x="63.627" y="0.762" size="1.778" layer="95" font="fixed"/>
-<attribute name="PRUEFER" x="63.627" y="6.35" size="1.778" layer="95" font="fixed"/>
-<attribute name="DATUM1" x="26.035" y="3.81" size="1.778" layer="95" font="fixed"/>
-<attribute name="DATUM2" x="26.035" y="6.35" size="1.778" layer="95" font="fixed"/>
-<attribute name="DATUM3" x="26.035" y="8.89" size="1.778" layer="95" font="fixed"/>
-<attribute name="ERSATZ_FUER" x="99.568" y="0.635" size="1.778" layer="95" font="fixed"/>
-<attribute name="ERSETZT_DURCH" x="152.146" y="0.635" size="1.778" layer="95" font="fixed"/>
-<attribute name="ERSTELLER" x="218.44" y="6.35" size="1.778" layer="95" font="fixed"/>
-<attribute name="PRUEF_DATUM" x="63.627" y="3.81" size="1.778" layer="95" font="fixed"/>
-<attribute name="NAME1" x="38.735" y="3.81" size="1.778" layer="95" font="fixed"/>
-<attribute name="NAME2" x="38.735" y="6.35" size="1.778" layer="95" font="fixed"/>
-<attribute name="NAME3" x="38.735" y="8.89" size="1.778" layer="95" font="fixed"/>
-<attribute name="URSPRUNG" x="151.892" y="8.255" size="1.778" layer="95" font="fixed"/>
-<attribute name="VERSION" x="218.44" y="0.635" size="1.778" layer="95" font="fixed"/>
-<attribute name="PROJEKT" x="90.932" y="4.572" size="2.54" layer="95" font="fixed"/>
-<attribute name="LAST_DATE_TIME" x="245.872" y="0.635" size="1.778" layer="95" font="fixed"/>
-</instance>
-</instances>
-<busses>
-</busses>
-<nets>
 </nets>
 </sheet>
 </sheets>
