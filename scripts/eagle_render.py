@@ -77,6 +77,15 @@ def parse_len(v, default=0.0):
     return {"mm": x, "mil": x * 0.0254, "in": x * 25.4, "inch": x * 25.4}[unit]
 
 
+def lib_key(el):
+    """Library-Schluessel eines Bauteils (part/element): Name + URN.
+
+    Eine lokale und eine verwaltete Library duerfen in EAGLE denselben Namen tragen; nur die
+    URN unterscheidet sie.
+    """
+    return el.get("library"), el.get("library_urn") or ""
+
+
 def parse_rot(rot):
     rot = rot or "R0"
     mirror = "M" in rot
@@ -279,16 +288,22 @@ class Svg:
         else:
             y0 = capf / 2 - (n - 1) * pitch / 2
         tsp = []
+        over = ""       # Ueberstriche als Linien, cairosvg unterstuetzt text-decoration nicht
+        mono = family == MONO
         for i, ln in enumerate(lines):
-            deco = ""
-            if ln.startswith("!") and len(ln) > 1:
-                ln = ln.replace("!", "")
-                deco = ' text-decoration="overline"'
-            tsp.append(f'<tspan x="0" y="{y0 + i * pitch:.3f}"{deco}>{esc(ln)}</tspan>')
+            ln, spans = split_overline(ln)
+            yb = y0 + i * pitch
+            tsp.append(f'<tspan x="0" y="{yb:.3f}">{esc(ln)}</tspan>')
+            xs = {"left": 0, "center": -0.5, "right": -1}[ha] * text_width(ln, size, mono)
+            for s0, s1 in spans:
+                xa, xb = xs + text_width(ln[:s0], size, mono), xs + text_width(ln[:s1], size, mono)
+                yo = yb - capf - 0.12 * fs
+                over += (f'<line x1="{xa:.3f}" y1="{yo:.3f}" x2="{xb:.3f}" y2="{yo:.3f}" stroke="{col}" '
+                         f'stroke-width="{0.07 * fs:.3f}"/>')
         sx = -1 if mg else 1
         self.out.append(f'<g transform="translate({cx:.3f} {cy:.3f}) rotate({-a:.2f}) scale({sx} 1)">'
                         f'<text font-size="{fs:.3f}" fill="{col}" text-anchor="{anchor}" font-family="{family}" '
-                        f'font-weight="{weight}"{extra}>{"".join(tsp)}</text></g>')
+                        f'font-weight="{weight}"{extra}>{"".join(tsp)}</text>{over}</g>')
 
     def raw(self, s):
         self.out.append(s)
@@ -315,9 +330,51 @@ def text_layout(angle, mirror, spin, align):
     return a, ha, va
 
 
-def text_width(text, size):
-    lines = str(text).split("\n")
-    return max(len(s) for s in lines) * size * FONT_SCALE * 0.62
+# Zeichenbreiten von DejaVu Sans in 1/1000 em, Zeichen 32..126
+CHAR_W = (
+    318, 401, 460, 838, 636, 950, 780, 275, 390, 390, 500, 838, 318, 361, 318, 337, 636, 636, 636,
+    636, 636, 636, 636, 636, 636, 636, 337, 337, 838, 838, 838, 531, 1000, 684, 686, 698, 770, 632,
+    575, 775, 752, 295, 295, 656, 557, 863, 748, 787, 603, 787, 695, 635, 611, 732, 684, 989, 685,
+    611, 685, 390, 337, 390, 838, 500, 500, 613, 635, 550, 635, 615, 352, 635, 634, 278, 278, 579,
+    278, 974, 634, 612, 635, 635, 411, 521, 392, 634, 592, 818, 592, 592, 525, 636, 337, 636, 838,
+)
+
+
+def split_overline(line):
+    """EAGLE: '!' schaltet den Ueberstrich um. Liefert (text ohne '!', [(start, ende), ...])."""
+    if "!" not in line or len(line) < 2:
+        return line, []
+    out, spans, start = "", [], None
+    for ch in line:
+        if ch != "!":
+            out += ch
+        elif start is None:
+            start = len(out)
+        else:
+            spans.append((start, len(out)))
+            start = None
+    if start is not None:
+        spans.append((start, len(out)))
+    return out, [s for s in spans if s[1] > s[0]]
+
+
+def text_width(text, size, mono=False):
+    def width(s):
+        if mono:
+            return 602 * len(s)
+        return sum(CHAR_W[ord(c) - 32] if 32 <= ord(c) < 127 else 640 for c in s)
+    return max(width(split_overline(s)[0]) for s in str(text).split("\n")) / 1000 * size * FONT_SCALE
+
+
+def text_box(x, y, text, size, angle, ha, va, linedist=50, mono=False):
+    """Eckpunkte des Textfeldes in Weltkoordinaten."""
+    w = text_width(text, size, mono)
+    h = size + str(text).count("\n") * size * (1 + linedist / 100.0)
+    x0 = {"left": 0, "center": -w / 2, "right": -w}[ha]
+    y0 = {"bottom": 0, "center": -h / 2, "top": -h}[va]
+    c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+    return [(x + px * c - py * s, y + px * s + py * c)
+            for px, py in ((x0, y0), (x0 + w, y0), (x0 + w, y0 + h), (x0, y0 + h))]
 
 
 # --------------------------------------------------------------------------------------
@@ -338,6 +395,7 @@ SCH_COL = {
     "name": "#1b2631",
     "value": "#4d5656",
     "info": "#34495e",
+    "group": "#95a5a6",
     "default": "#34495e",
 }
 SCH_LAYER = {91: "net", 92: "bus", 93: "pin", 94: "symbol", 95: "name", 96: "value", 97: "info", 98: "info"}
@@ -353,14 +411,14 @@ class Schematic:
         self.libs = {}
         libs = self.sch.find("libraries")
         for lib in (libs if libs is not None else []):
-            self.libs[lib.get("name")] = lib
+            self.libs[(lib.get("name"), lib.get("urn") or "")] = lib
         self.symbols = {}
         self.devicesets = {}
-        for ln, lib in self.libs.items():
+        for lk, lib in self.libs.items():
             for s in lib.iter("symbol"):
-                self.symbols[(ln, s.get("name"))] = s
+                self.symbols[(lk, s.get("name"))] = s
             for ds in lib.iter("deviceset"):
-                self.devicesets[(ln, ds.get("name"))] = ds
+                self.devicesets[(lk, ds.get("name"))] = ds
         self.globals = {}
         ga = self.sch.find("attributes")
         if ga is not None:
@@ -376,7 +434,7 @@ class Schematic:
 
     # -- Bibliotheksdaten -----------------------------------------------------------------
     def deviceset(self, part):
-        return self.devicesets.get((part.get("library"), part.get("deviceset")))
+        return self.devicesets.get((lib_key(part), part.get("deviceset")))
 
     def device(self, part):
         ds = self.deviceset(part)
@@ -409,6 +467,13 @@ class Schematic:
         name = name.replace("*", tech) if "*" in name else name
         name = name.replace("?", dev) if "?" in name else name + dev
         return name
+
+    def shown_value(self, part):
+        """Wert, wie EAGLE ihn im Schaltplan zeigt: leer, wenn der Anwender ihn selbst setzen muss."""
+        ds = self.deviceset(part)
+        if not part.get("value") and ds is not None and ds.get("uservalue") == "yes":
+            return ""
+        return self.value(part)
 
     def part_attrs(self, part):
         attrs = {}
@@ -446,7 +511,7 @@ class Schematic:
             for inst in sh.findall("instances/instance"):
                 part = self.parts.get(inst.get("part"))
                 g = self.gate(part, inst.get("gate")) if part is not None else None
-                sym = self.symbols.get((part.get("library"), g.get("symbol"))) if g is not None else None
+                sym = self.symbols.get((lib_key(part), g.get("symbol"))) if g is not None else None
                 if self.is_frame_symbol(sym):
                     xf = Xf(fnum(inst.get("x")), fnum(inst.get("y")), inst.get("rot"))
                     pts = []
@@ -478,7 +543,7 @@ class Schematic:
             ctx["NAME"] = part.get("name")
             ctx["PART"] = part.get("name")
             ctx["GATE"] = gname or ""
-            ctx["VALUE"] = self.value(part)
+            ctx["VALUE"] = self.shown_value(part)
             nets = sorted({n for (p, g, pin), n in self.pin_net.items() if p == part.get("name")})
             ctx["TP_SIGNAL_NAME"] = ", ".join(nets)
         return ctx
@@ -497,23 +562,32 @@ class Schematic:
         plain = sh.find("plain")
         if plain is not None:
             for el in plain:
+                dr.in_groups(el)
                 if el.tag == "frame":
                     dr.frame(el, Xf())
                 else:
                     dr.element(el, Xf(), lambda t: sub(t, ctx_glob))
         for inst in sh.findall("instances/instance"):
             part = self.parts.get(inst.get("part"))
+            dr.in_groups(inst)
             if part is None:
                 continue
             g = self.gate(part, inst.get("gate"))
             if g is None:
                 continue
-            sym = self.symbols.get((part.get("library"), g.get("symbol")))
+            sym = self.symbols.get((lib_key(part), g.get("symbol")))
             if sym is None:
                 continue
             is_frame = self.is_frame_symbol(sym)
+            dr.cells = []
             ctx = self.subst_ctx(page_no, page_total, part, g.get("name"))
             xf = Xf(fnum(inst.get("x")), fnum(inst.get("y")), inst.get("rot"))
+            if is_frame:
+                # senkrechte Linien des Schriftfelds begrenzen die Texte
+                for el in sym.findall("wire"):
+                    (xa, ya), (xb, yb) = prim_points(el, xf)
+                    if abs(xa - xb) < 0.01:
+                        dr.cells.append((xa, min(ya, yb), max(ya, yb)))
             smashed = inst.get("smashed") == "yes"
             inst_attrs = {a.get("name").upper() for a in inst.findall("attribute")}
             skip = set()
@@ -544,9 +618,11 @@ class Schematic:
                 if not txt:
                     continue
                 dr.text_el(a, Xf(), txt, layer=int(a.get("layer", 95)), color="frame_text" if is_frame else None)
+        dr.cells = []
         for net in sh.findall("nets/net"):
             for seg in net.findall("segment"):
                 for el in seg:
+                    dr.in_groups(el)
                     if el.tag == "wire":
                         dr.wire(el, Xf(), cls="net")
                     elif el.tag == "junction":
@@ -556,10 +632,13 @@ class Schematic:
         for bus in sh.findall("busses/bus"):
             for seg in bus.findall("segment"):
                 for el in seg:
+                    dr.in_groups(el)
                     if el.tag == "wire":
                         dr.wire(el, Xf(), cls="bus")
                     elif el.tag == "label":
                         dr.label(el, bus.get("name"), xref=el.get("xref") == "yes", cls="bus")
+        dr.in_groups(None)
+        dr.groups(self.sch.findall("groups/schematic_group"))
         if frame is not None:
             x1, y1, x2, y2 = frame
             m = 1.5
@@ -599,6 +678,10 @@ def bbox_of(pts):
     return min(xs), min(ys), max(xs), max(ys)
 
 
+DASH = {"longdash": ' stroke-dasharray="2 1"', "shortdash": ' stroke-dasharray="0.8 0.8"',
+        "dashdot": ' stroke-dasharray="2 0.6 0.4 0.6"'}
+
+
 class Drawer:
     """Schaltplan-Primitive sammeln (Weltkoordinaten) und in SVG ausgeben."""
 
@@ -606,6 +689,9 @@ class Drawer:
         self.C = colors
         self.ops = []   # (z, callable(svg))
         self.pts = []
+        self.cells = []     # senkrechte Zellgrenzen (x, y1, y2) des Schriftfelds
+        self.cur_groups = []
+        self.group_pts = collections.defaultdict(list)
 
     def col(self, layer, override=None):
         if override:
@@ -615,6 +701,36 @@ class Drawer:
     def add(self, z, fn, pts):
         self.ops.append((z, len(self.ops), fn))
         self.pts.extend(pts)
+        for g in self.cur_groups:
+            self.group_pts[g].extend(pts)
+
+    def in_groups(self, el):
+        """Folgende Primitive gehoeren zu den Schaltplangruppen dieses Elements."""
+        self.cur_groups = (el.get("grouprefs") or "").split() if el is not None else []
+
+    def groups(self, defs, grid=2.54):
+        """Rahmen und Namen der Schaltplangruppen; wie in EAGLE im Raster um den Inhalt gelegt."""
+        parents = {g.get("name"): (g.get("grouprefs") or "").split() for g in defs}
+
+        def depth(n, seen=()):
+            return 0 if n in seen else 1 + max([depth(p, seen + (n,)) for p in parents.get(n, [])], default=0)
+
+        c = self.C["group"]
+        for g in sorted(defs, key=lambda e: -depth(e.get("name"))):  # innere zuerst
+            name = g.get("name")
+            if not self.group_pts.get(name):
+                continue
+            x1, y1, x2, y2 = bbox_of(self.group_pts[name])
+            x1, y1 = (math.floor(v / grid - 0.5 + 1e-6) * grid for v in (x1, y1))
+            x2, y2 = (math.ceil(v / grid + 1 - 1e-6) * grid for v in (x2, y2))
+            dash = DASH.get(g.get("style"), "")
+            xm, yt, size = (x1 + x2) / 2, y2 + 0.5, 1.6
+            self.cur_groups = parents[name]
+            self.add(1, lambda s, r=(x1, y1, x2, y2), d=dash: s.rect(*r, stroke=c, w=0.2, extra=d),
+                     [(x1, y1), (x2, y2)])
+            self.add(5, lambda s, a=(xm, yt, name, size): s.text(*a, c, 0, "center", "bottom"),
+                     text_box(xm, yt, name, size, 0, "center", "bottom"))
+        self.cur_groups = []
 
     def bbox(self, margin=5):
         if not self.pts:
@@ -636,8 +752,7 @@ class Drawer:
         b = xf(fnum(el.get("x2")), fnum(el.get("y2")))
         curve = fnum(el.get("curve"))
         style = el.get("style", "continuous")
-        dash = {"longdash": ' stroke-dasharray="2 1"', "shortdash": ' stroke-dasharray="0.8 0.8"',
-                "dashdot": ' stroke-dasharray="2 0.6 0.4 0.6"'}.get(style, "")
+        dash = DASH.get(style, "")
         z = 3 if cls in ("net", "bus") else 2
         if curve:
             if xf.total_mirror:
@@ -693,9 +808,15 @@ class Drawer:
         c = self.col(layer, color)
         ld = fnum(el.get("distance"), 50)
         fam = MONO if el.get("font") == "fixed" else FONT
-        w = text_width(txt, size)
+        mono = fam == MONO
+        if a == 0 and ha == "left":
+            # im Schriftfeld: zu lange Texte verkleinern statt ueber die Zelle hinausragen zu lassen
+            room = min([cx - x - 0.5 for cx, y1, y2 in self.cells if cx > x + 0.5 and y1 < y + size / 2 < y2],
+                       default=None)
+            if room is not None:
+                size *= min(1.0, room / text_width(txt, size, mono))
         self.add(5, lambda s: s.text(x, y, txt, size, c, a, ha, va, family=fam, linedist=ld),
-                 [(x - w, y - size), (x + w, y + size)] if len(txt) < 40 else [(x, y)])
+                 text_box(x, y, txt, size, a, ha, va, ld, mono))
 
     def junction(self, x, y):
         self.add(6, lambda s: s.circle(x, y, 0.55, fill=self.C["junction"]), [(x, y)])
@@ -757,7 +878,8 @@ class Drawer:
         horiz = abs(dx) >= abs(dy)
         name = re.sub(r"@.*$", "", el.get("name", ""))
         if vis in ("pin", "both") and name and L > 0:
-            nx_, ny_ = ex + dx * 0.9, ey + dy * 0.9
+            gap = 1.7 if func in ("clk", "dotclk") else 0.9     # Platz fuer das Takt-Dreieck
+            nx_, ny_ = ex + dx * gap, ey + dy * gap
             if horiz:
                 a, ha = 0, ("left" if dx > 0 else "right")
             else:
@@ -883,7 +1005,7 @@ class Board:
         libs = self.brd.find("libraries")
         for lib in (libs if libs is not None else []):
             for pkg in lib.iter("package"):
-                self.pkgs[(lib.get("name"), pkg.get("name"))] = pkg
+                self.pkgs[((lib.get("name"), lib.get("urn") or ""), pkg.get("name"))] = pkg
         self.elements = list(self.brd.find("elements"))
         self.signals = list(self.brd.find("signals"))
         self.contact_net = {}
@@ -946,7 +1068,7 @@ class Board:
                 elif el.tag == "polygon":
                     self.polys.append((net, el))
         for e in self.elements:
-            pkg = self.pkgs.get((e.get("library"), e.get("package")))
+            pkg = self.pkgs.get((lib_key(e), e.get("package")))
             xf = Xf(fnum(e.get("x")), fnum(e.get("y")), e.get("rot"))
             self.elem_centers.append((e.get("name"), fnum(e.get("x")), fnum(e.get("y"))))
             smashed = e.get("smashed") == "yes"
@@ -1343,7 +1465,7 @@ def run_checks(sch, brd):
             for g in ds.iter("gate"):
                 if (name, g.get("name")) in placed:
                     continue
-                sym = sch.symbols.get((p.get("library"), g.get("symbol")))
+                sym = sch.symbols.get((lib_key(p), g.get("symbol")))
                 pins = [pn for pn in (sym.findall("pin") if sym is not None else [])]
                 pwr = [pn.get("name") for pn in pins if pn.get("direction") in ("pwr", "sup")]
                 if pwr:
@@ -1556,7 +1678,7 @@ def title_page(proj, sch, brd_top_svg, meta, contents, commit, repo):
         out.append(f'<text x="24" y="{y}" font-family="{FONT}" font-size="3.4" fill="{S["ink"]}">{esc(c)}</text>')
         y += 5.5
     if brd_top_svg:
-        body, _ = embed(brd_top_svg, 150, 30, 130, 150)
+        body, _ = embed(brd_top_svg, 150, 72, 130, 108)  # unterhalb des Titels
         out.append(body)
     return page_svg("".join(out))
 
