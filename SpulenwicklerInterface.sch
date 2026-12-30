@@ -6881,6 +6881,10 @@ Ingenieurb&amp;uuml;ro ing-rb, mail@ing-rb.de&lt;/p&gt;&lt;/author&gt;</descript
 <part name="GND43" library="1_Robo-Supply" deviceset="GND" device=""/>
 <part name="SUPPLY49" library="1_Robo-Supply" deviceset="VBAT-3S" device=""/>
 <part name="C9" library="1_Robo-Passiv" deviceset="CPOL-EU_*-?" device="E2.5-6.3" package3d_urn="urn:adsk.eagle:package:26767787/4" technology="100U-25V" value="100µ/25V"/>
+<part name="C13" library="1_Robo-Passiv" deviceset="CPOL-EU_*-?" device="E2.5-6.3" package3d_urn="urn:adsk.eagle:package:26767787/4" technology="100U-25V" value="100µ/25V"/>
+<part name="C14" library="1_Robo-Passiv" deviceset="CPOL-EU_*-?" device="E2.5-6.3" package3d_urn="urn:adsk.eagle:package:26767787/4" technology="100U-25V" value="100µ/25V"/>
+<part name="GND22" library="1_Robo-Supply" deviceset="GND" device=""/>
+<part name="GND23" library="1_Robo-Supply" deviceset="GND" device=""/>
 <part name="C11" library="1_Robo-Passiv" deviceset="C-EU_*-?" device="C1206" package3d_urn="urn:adsk.eagle:package:26767789/4" technology="100N" value="100n"/>
 <part name="C10" library="1_Robo-Passiv" deviceset="C-EU_*-?" device="C1206" package3d_urn="urn:adsk.eagle:package:26767789/4" technology="100N" value="100n"/>
 <part name="GND55" library="1_Robo-Supply" deviceset="GND" device=""/>
@@ -6894,7 +6898,7 @@ Ingenieurb&amp;uuml;ro ing-rb, mail@ing-rb.de&lt;/p&gt;&lt;/author&gt;</descript
 <part name="C7" library="1_Robo-Passiv" deviceset="C-EU_*-?" device="C1206" package3d_urn="urn:adsk.eagle:package:26767789/4" technology="100N" value="100n"/>
 <part name="GND17" library="1_Robo-Supply" deviceset="GND" device=""/>
 <part name="GND18" library="1_Robo-Supply" deviceset="GND" device=""/>
-<part name="SW3" library="1_Robo-Switch" deviceset="SW_SPST-NO-M" device="_SMD" package3d_urn="urn:adsk.eagle:package:26768761/2" value="BTN2"/>
+<part name="SW3" library="1_Robo-Switch" deviceset="SW_SPST-NO-M" device="_SMD" package3d_urn="urn:adsk.eagle:package:26768761/2" value="BTN3"/>
 <part name="R7" library="1_Robo-Passiv" deviceset="R-EU_*-?" device="R1206" package3d_urn="urn:adsk.eagle:package:26767783/4" technology="10K" value="10k"/>
 <part name="SUPPLY14" library="1_Robo-Supply" deviceset="+3V3" device=""/>
 <part name="C8" library="1_Robo-Passiv" deviceset="C-EU_*-?" device="C1206" package3d_urn="urn:adsk.eagle:package:26767789/4" technology="100N" value="100n"/>
@@ -7109,11 +7113,25 @@ Ingenieurb&amp;uuml;ro ing-rb, mail@ing-rb.de&lt;/p&gt;&lt;/author&gt;</descript
 <instance part="SUPPLY13" gate="+3V3" x="78.74" y="129.54" smashed="yes" grouprefs="RP_PICO">
 <attribute name="VALUE" x="78.74" y="132.715" size="1.778" layer="96" align="bottom-center"/>
 </instance>
+<instance part="C13" gate="G$1" x="48.26" y="50.8" smashed="yes" rot="R270" grouprefs="MOTORTREIBER">
+<attribute name="NAME" x="42.545" y="53.086" size="1.778" layer="95"/>
+<attribute name="VALUE" x="49.53" y="53.086" size="1.778" layer="96"/>
+</instance>
+<instance part="GND22" gate="GND" x="43.18" y="45.72" smashed="yes" grouprefs="MOTORTREIBER">
+<attribute name="VALUE" x="35.9" y="45.085" size="1.778" layer="96"/>
+</instance>
+<instance part="C14" gate="G$1" x="134.62" y="50.8" smashed="yes" rot="R270" grouprefs="MOTORTREIBER">
+<attribute name="NAME" x="128.905" y="53.086" size="1.778" layer="95"/>
+<attribute name="VALUE" x="135.89" y="53.086" size="1.778" layer="96"/>
+</instance>
+<instance part="GND23" gate="GND" x="129.54" y="45.72" smashed="yes" grouprefs="MOTORTREIBER">
+<attribute name="VALUE" x="122.26" y="45.085" size="1.778" layer="96"/>
+</instance>
 <instance part="SUPPLY17" gate="G$1" x="66.04" y="43.18" smashed="yes" grouprefs="MOTORTREIBER">
-<attribute name="VALUE" x="66.04" y="48.895" size="1.778" layer="96" align="bottom-center"/>
+<attribute name="VALUE" x="64.77" y="48.895" size="1.778" layer="96"/>
 </instance>
 <instance part="SUPPLY18" gate="G$1" x="152.4" y="43.18" smashed="yes" grouprefs="MOTORTREIBER">
-<attribute name="VALUE" x="152.4" y="48.895" size="1.778" layer="96" align="bottom-center"/>
+<attribute name="VALUE" x="151.13" y="48.895" size="1.778" layer="96"/>
 </instance>
 <instance part="LP10" gate="1" x="25.4" y="124.46" smashed="yes" rot="R90" grouprefs="RP_PICO">
 <attribute name="NAME" x="20.32" y="124.079" size="1.778" layer="95" rot="R180" align="bottom-center"/>
@@ -7348,6 +7366,16 @@ Ingenieurb&amp;uuml;ro ing-rb, mail@ing-rb.de&lt;/p&gt;&lt;/author&gt;</descript
 </segment>
 </net>
 <net name="GND" class="0">
+<segment>
+<pinref part="C13" gate="G$1" pin="-"/>
+<pinref part="GND22" gate="GND" pin="GND"/>
+<wire x1="43.18" y1="50.8" x2="43.18" y2="48.26" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+</segment>
+<segment>
+<pinref part="C14" gate="G$1" pin="-"/>
+<pinref part="GND23" gate="GND" pin="GND"/>
+<wire x1="129.54" y1="50.8" x2="129.54" y2="48.26" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+</segment>
 <segment>
 <pinref part="GND1" gate="GND" pin="GND"/>
 <wire x1="121.92" y1="68.58" x2="121.92" y2="73.66" width="0.1524" layer="91" grouprefs="TFT-DISPLAY"/>
@@ -7877,11 +7905,28 @@ Ingenieurb&amp;uuml;ro ing-rb, mail@ing-rb.de&lt;/p&gt;&lt;/author&gt;</descript
 <pinref part="IC1" gate="G$1" pin="VMOT"/>
 <wire x1="63.5" y1="40.64" x2="66.04" y2="40.64" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
 <pinref part="SUPPLY17" gate="G$1" pin="VBAT-3S"/>
+<wire x1="53.34" y1="50.8" x2="63.5" y2="50.8" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="63.5" y1="50.8" x2="63.5" y2="40.64" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<junction x="63.5" y="40.64" grouprefs="MOTORTREIBER"/>
+<pinref part="C13" gate="G$1" pin="+"/>
 </segment>
 <segment>
 <pinref part="IC2" gate="G$1" pin="VMOT"/>
 <wire x1="149.86" y1="40.64" x2="152.4" y2="40.64" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
 <pinref part="SUPPLY18" gate="G$1" pin="VBAT-3S"/>
+<wire x1="139.7" y1="50.8" x2="149.86" y2="50.8" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<wire x1="149.86" y1="50.8" x2="149.86" y2="40.64" width="0.1524" layer="91" grouprefs="MOTORTREIBER"/>
+<junction x="149.86" y="40.64" grouprefs="MOTORTREIBER"/>
+<pinref part="C14" gate="G$1" pin="+"/>
+</segment>
+<segment>
+<wire x1="119.38" y1="160.02" x2="119.38" y2="157.48" width="0.1524" layer="91" grouprefs="POWER1"/>
+<wire x1="119.38" y1="157.48" x2="116.84" y2="157.48" width="0.1524" layer="91" grouprefs="POWER1"/>
+<wire x1="119.38" y1="157.48" x2="132.08" y2="157.48" width="0.1524" layer="91" grouprefs="POWER1"/>
+<junction x="119.38" y="157.48" grouprefs="POWER1"/>
+<pinref part="J7" gate="G$1" pin="+"/>
+<pinref part="SUPPLY16" gate="G$1" pin="VBAT-3S"/>
+<pinref part="LED1" gate="G$1" pin="A"/>
 </segment>
 <segment>
 <wire x1="160.02" y1="154.94" x2="160.02" y2="157.48" width="0.1524" layer="91" grouprefs="POWER1"/>
@@ -7891,13 +7936,6 @@ Ingenieurb&amp;uuml;ro ing-rb, mail@ing-rb.de&lt;/p&gt;&lt;/author&gt;</descript
 <wire x1="144.78" y1="157.48" x2="160.02" y2="157.48" width="0.1524" layer="91" grouprefs="POWER1"/>
 <wire x1="144.78" y1="154.94" x2="144.78" y2="157.48" width="0.1524" layer="91" grouprefs="POWER1"/>
 <junction x="144.78" y="157.48" grouprefs="POWER1"/>
-<wire x1="119.38" y1="160.02" x2="119.38" y2="157.48" width="0.1524" layer="91" grouprefs="POWER1"/>
-<wire x1="119.38" y1="157.48" x2="116.84" y2="157.48" width="0.1524" layer="91" grouprefs="POWER1"/>
-<wire x1="119.38" y1="157.48" x2="132.08" y2="157.48" width="0.1524" layer="91" grouprefs="POWER1"/>
-<junction x="119.38" y="157.48" grouprefs="POWER1"/>
-<pinref part="J7" gate="G$1" pin="+"/>
-<pinref part="SUPPLY16" gate="G$1" pin="VBAT-3S"/>
-<pinref part="LED1" gate="G$1" pin="A"/>
 <pinref part="SUPPLY49" gate="G$1" pin="VBAT-3S"/>
 <pinref part="C9" gate="G$1" pin="+"/>
 <pinref part="C10" gate="G$1" pin="1"/>
