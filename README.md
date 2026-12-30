@@ -22,7 +22,7 @@ Roboter-AG BZM · Bildungszentrum Markdorf
 
 | Board | Funktion |
 |---|---|
-| **SpulenwicklerInterface** | Teensy 3.6 als Steuerung, 2 × Pololu-A4988-Schrittmotortreiber für zwei Achsen und ein 2,4"-TFT-Touchdisplay am SPI-Bus zur Bedienung |
+| **Spulenwickler Interface** | Teensy 3.6 als Steuerung, 2 × Pololu-A4988-Schrittmotortreiber für zwei Achsen und ein 2,4"-TFT-Touchdisplay am SPI-Bus zur Bedienung |
 
 ### Stückliste
 
@@ -34,7 +34,7 @@ Roboter-AG BZM · Bildungszentrum Markdorf
 
 ### Dokumente
 
-| | SpulenwicklerInterface |
+| | Spulenwickler Interface |
 |---|---|
 | 📕 Gesamt-Doku (PDF) | [SpulenwicklerInterface-doku.pdf](https://github.com/ToGit09/SpulenWicklerPCB/raw/eagle-docs/pdfs/SpulenwicklerInterface-doku.pdf) |
 | 📐 Schaltplan (PDF) | [SpulenwicklerInterface-schematic.pdf](https://github.com/ToGit09/SpulenWicklerPCB/raw/eagle-docs/pdfs/SpulenwicklerInterface-schematic.pdf) |
@@ -50,7 +50,7 @@ Roboter-AG BZM · Bildungszentrum Markdorf
 
 ---
 
-## SpulenwicklerInterface
+## Spulenwickler Interface
 
 | Oberseite | Unterseite |
 |:---:|:---:|

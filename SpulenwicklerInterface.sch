@@ -6765,18 +6765,18 @@ Ingenieurb&amp;uuml;ro ing-rb, mail@ing-rb.de&lt;/p&gt;&lt;/author&gt;</descript
 <attribute name="DATUM1" value=""/>
 <attribute name="DATUM2" value=""/>
 <attribute name="DATUM3" value=""/>
-<attribute name="ERSATZ_FUER" value="DasSwitchBoard V1.0"/>
-<attribute name="ERSETZT_DURCH" value="DasSwitchBoard V2.0"/>
+<attribute name="ERSATZ_FUER" value="Spulenwickler Interface V1.0"/>
+<attribute name="ERSETZT_DURCH" value="Spulenwickler Interface V2.0"/>
 <attribute name="ERSTELLER" value="Tobias Schauer"/>
 <attribute name="IGNORE_RENUMBER" value="TP"/>
 <attribute name="NAME1" value=""/>
 <attribute name="NAME2" value=""/>
 <attribute name="NAME3" value=""/>
 <attribute name="ORGANISATION" value="Roboter-AG Bildungszentrum Markdorf"/>
-<attribute name="PROJEKT" value="DasSwitchBoard"/>
+<attribute name="PROJEKT" value="Spulenwickler Interface"/>
 <attribute name="PRUEFER" value=""/>
 <attribute name="PRUEF_DATUM" value=""/>
-<attribute name="URSPRUNG" value="DasSwitchBoard V1.0"/>
+<attribute name="URSPRUNG" value="Spulenwickler Interface V1.0"/>
 <attribute name="VERSION" value="V2.0"/>
 </attributes>
 <variantdefs>
