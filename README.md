@@ -2,7 +2,7 @@
 
 # 🧵 SpulenWicklerPCB
 
-**Steuerplatine für einen Spulenwickler: Teensy 3.6, zwei Schrittmotortreiber und Touchdisplay**
+**Steuerplatine für einen Spulenwickler: Raspberry Pi Pico, zwei Schrittmotortreiber und Touchdisplay**
 
 Roboter-AG BZM · Bildungszentrum Markdorf
 
@@ -22,15 +22,24 @@ Roboter-AG BZM · Bildungszentrum Markdorf
 
 | Board | Funktion |
 |---|---|
-| **Spulenwickler Interface** | Teensy 3.6 als Steuerung, 2 × Pololu-A4988-Schrittmotortreiber für zwei Achsen und ein 2,4"-TFT-Touchdisplay am SPI-Bus zur Bedienung |
+| **Spulenwickler Interface** | Raspberry Pi Pico als Steuerung, 2 × Pololu-A4988-Schrittmotortreiber für zwei Achsen, ein 2,4"-TFT-Touchdisplay am SPI-Bus, 3 Taster und 2 Schalter zur Bedienung, 2 Endschalter-Eingänge, Versorgung aus einem 3S-Akku |
 
 ### Stückliste
 
 | Bauteil | Wert | Bibliothek |
 |---|---|---|
-| MOD1 | Teensy 3.6 | 1_Robo-Modul |
+| U$1 | Raspberry Pi Pico | RaspberryPi_Pico |
 | IC1, IC2 | Pololu A4988 (1182) | pololu-stepper-driver |
+| IC3 | TSR 1-2450 (5-V-Schaltregler) | 1_Robo-IC |
 | DISPLAY1 | 2,4" TFT-Touchdisplay | 1_Robo-Modul |
+| J1, J2 | PSS 4-polig, Motoren | 1_Robo-Connect |
+| J3, J4 | PSS 2-polig, Endschalter ENDMAX und ENDMIN | 1_Robo-Connect |
+| J5, J6 | USB-B (Programmierung), PSS 2-polig (USB-Daten) | 1_Robo-Connect |
+| J7 | XT60, Akku 3S | 1_Robo-Connect |
+| SW1–SW3 | Taster | 1_Robo-Switch |
+| SW4, SW5 | Schiebeschalter MS-611A | 1_Robo-Switch |
+
+Widerstände, Kondensatoren und LEDs stehen in der vollständigen Stückliste (CSV, siehe unten).
 
 ### Dokumente
 
@@ -44,8 +53,8 @@ Roboter-AG BZM · Bildungszentrum Markdorf
 | ✅ Prüfbericht | [SpulenwicklerInterface-checks.md](https://github.com/ToGit09/SpulenWicklerPCB/blob/eagle-docs/checks/SpulenwicklerInterface-checks.md) |
 
 > [!NOTE]
-> Das Board ist noch in Arbeit: Die A4988-Treiber sind im Schaltplan noch nicht verdrahtet, das Layout ist nicht
-> geroutet. Den aktuellen Stand zeigt der automatische
+> Schaltplan und Layout sind vollständig verdrahtet und geroutet, das Board wurde aber noch nicht gefertigt und
+> getestet. Den aktuellen Stand zeigt der automatische
 > [Prüfbericht](https://github.com/ToGit09/SpulenWicklerPCB/blob/eagle-docs/checks/SpulenwicklerInterface-checks.md).
 
 ---
@@ -59,7 +68,7 @@ Roboter-AG BZM · Bildungszentrum Markdorf
 <details>
 <summary><b>Schaltplan</b></summary>
 
-**Blatt 1 – Teensy 3.6, Touchdisplay (SPI) und Schrittmotortreiber**
+**Blatt 1 – Raspberry Pi Pico, Touchdisplay (SPI), Schrittmotortreiber, Bedienelemente und Versorgung**
 [![SpulenwicklerInterface Blatt 1](https://raw.githubusercontent.com/ToGit09/SpulenWicklerPCB/eagle-docs/renders/SpulenwicklerInterface-sheet1.png)](https://github.com/ToGit09/SpulenWicklerPCB/blob/eagle-docs/renders/SpulenwicklerInterface-sheet1.svg)
 
 </details>
